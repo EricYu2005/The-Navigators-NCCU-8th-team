@@ -1500,7 +1500,7 @@ function renderWishlistView() {
       <div class="dosage-row">
         <div class="dosage-row-top">
           <span>${d.name}：合計 <strong>${d.totalAmount} ${d.unit}</strong>（建議量 ${d.recommended}${d.unit} / 安全上限 ${d.ul}${d.unit}）</span>
-          <span style="font-size:0.74rem; padding:2px 8px; border-radius:999px; background:${badgeBg}; color:${badgeColor};">${d.statusLabel}</span>
+          <span class="dosage-status-pill status-${d.status}" style="font-size:0.74rem; padding:2px 8px; border-radius:999px; font-weight:800; background:${badgeBg}; color:${badgeColor};">${d.statusLabel}</span>
         </div>
         <div class="dosage-bar-track">
           <div class="dosage-bar-fill ${barClass}" style="width:${widthPct}%;"></div>

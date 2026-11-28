@@ -6488,14 +6488,119 @@ html[data-theme="dark"] .kpi-stat-card.optimized-highlight .kpi-number {
   color: #5EEAD4 !important;
 }
 
-html[data-theme="dark"] .redundancy-alert-box {
-  background: rgba(225, 29, 72, 0.14) !important;
-  border-color: rgba(251, 113, 133, 0.35) !important;
+html[data-theme="dark"] .analysis-acc-card.acc-tone-danger {
+  border-color: rgba(251, 113, 133, 0.45) !important;
 }
 
-html[data-theme="dark"] .redundancy-title,
+html[data-theme="dark"] .analysis-acc-card.acc-tone-warn {
+  border-color: rgba(251, 191, 36, 0.42) !important;
+}
+
+html[data-theme="dark"] .analysis-acc-card.acc-tone-safe {
+  border-color: rgba(52, 211, 153, 0.42) !important;
+}
+
+html[data-theme="dark"] .analysis-acc-header:hover {
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+
+html[data-theme="dark"] .analysis-acc-body {
+  background: #0B1220 !important;
+  border-top-color: #1E293B !important;
+}
+
+html[data-theme="dark"] .acc-icon-box {
+  background: #0F172A !important;
+  border-color: #334155 !important;
+}
+
+html[data-theme="dark"] .acc-icon-box .icon-svg-sm,
+html[data-theme="dark"] .acc-chevron {
+  stroke: #94A3B8 !important;
+}
+
+html[data-theme="dark"] .acc-icon-danger {
+  background: rgba(225, 29, 72, 0.16) !important;
+  border-color: rgba(251, 113, 133, 0.45) !important;
+}
+
+html[data-theme="dark"] .acc-icon-danger .icon-svg-sm {
+  stroke: #FDA4AF !important;
+}
+
+html[data-theme="dark"] .acc-icon-warn {
+  background: rgba(245, 158, 11, 0.16) !important;
+  border-color: rgba(251, 191, 36, 0.45) !important;
+}
+
+html[data-theme="dark"] .acc-icon-warn .icon-svg-sm {
+  stroke: #FCD34D !important;
+}
+
+html[data-theme="dark"] .acc-icon-safe {
+  background: rgba(16, 185, 129, 0.16) !important;
+  border-color: rgba(52, 211, 153, 0.45) !important;
+}
+
+html[data-theme="dark"] .acc-icon-safe .icon-svg-sm {
+  stroke: #34D399 !important;
+}
+
+html[data-theme="dark"] .acc-badge-safe {
+  background: rgba(16, 185, 129, 0.18) !important;
+  color: #6EE7B7 !important;
+}
+
+html[data-theme="dark"] .acc-pro-mini {
+  background: rgba(26, 188, 156, 0.2) !important;
+  border-color: rgba(45, 212, 191, 0.45) !important;
+  color: #5EEAD4 !important;
+}
+
+html[data-theme="dark"] .redundancy-alert-card,
+html[data-theme="dark"] .redundancy-alert-box {
+  background: rgba(225, 29, 72, 0.14) !important;
+  border-color: rgba(251, 113, 133, 0.38) !important;
+  border-left-color: #FB7185 !important;
+}
+
+html[data-theme="dark"] .redundancy-title {
+  color: #FDA4AF !important;
+}
+
+html[data-theme="dark"] .redundancy-alert-card p,
 html[data-theme="dark"] .redundancy-alert-box p {
   color: #FFE4E6 !important;
+}
+
+html[data-theme="dark"] .btn-danger-soft {
+  background: rgba(225, 29, 72, 0.2) !important;
+  border-color: rgba(251, 113, 133, 0.45) !important;
+  color: #FECDD3 !important;
+}
+
+html[data-theme="dark"] .btn-danger-soft:hover {
+  background: rgba(225, 29, 72, 0.32) !important;
+}
+
+html[data-theme="dark"] .dosage-row .dosage-status-pill.status-optimal {
+  background: rgba(16, 185, 129, 0.18) !important;
+  color: #6EE7B7 !important;
+}
+
+html[data-theme="dark"] .dosage-row .dosage-status-pill.status-exceed_ul {
+  background: rgba(225, 29, 72, 0.22) !important;
+  color: #FDA4AF !important;
+}
+
+html[data-theme="dark"] .dosage-row .dosage-status-pill.status-duplicate_high {
+  background: rgba(245, 158, 11, 0.2) !important;
+  color: #FCD34D !important;
+}
+
+html[data-theme="dark"] .dosage-row .dosage-status-pill.status-low {
+  background: #1E293B !important;
+  color: #CBD5E1 !important;
 }
 
 html[data-theme="dark"] #wishlist-analysis-container div[style*="background:#fffbeb"],
@@ -6503,6 +6608,15 @@ html[data-theme="dark"] #wishlist-analysis-container div[style*="background: #ff
   background: rgba(245, 158, 11, 0.14) !important;
   border-color: rgba(245, 158, 11, 0.35) !important;
   color: #FDE68A !important;
+}
+
+html[data-theme="dark"] #wishlist-analysis-container div[style*="background:#fffbeb"] span,
+html[data-theme="dark"] #wishlist-analysis-container div[style*="background: #fffbeb"] span {
+  color: #FDE68A !important;
+}
+
+html[data-theme="dark"] #wishlist-analysis-container div[style*="background:#fffbeb"] .icon-svg-sm {
+  stroke: #FCD34D !important;
 }
 
 html[data-theme="dark"] #wishlist-analysis-container div[style*="background:#f8fafc"],

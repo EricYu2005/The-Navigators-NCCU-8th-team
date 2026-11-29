@@ -7556,10 +7556,324 @@ html[data-theme="dark"] .shiba-pill-cancel:hover {
 
 @media print {
   .shiba-side-dock,
-  .shiba-speech-balloon {
+  .shiba-speech-balloon,
+  .finder-next-step-bar {
     display: none !important;
   }
 }
+
+/* ============================================================================
+   UX 輕量化與流暢動線強化（文字減半、電腦與手機卡片收合、跨頁導引條、單行週報）
+   ============================================================================ */
+
+/* 1. 尋找頁結果：推薦組合置頂 ＋ 單行可展開挑選標準 */
+.result-summary-slim {
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.result-summary-slim-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.result-summary-lead {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1E293B;
+  line-height: 1.5;
+  flex: 1;
+  min-width: 220px;
+}
+
+.btn-criteria-toggle {
+  border: 1px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #0E6251;
+  border-radius: 999px;
+  padding: 0.28rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.77rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.btn-criteria-toggle:hover {
+  background: #E8F8F5;
+  border-color: #1ABC9C;
+}
+
+.finder-reason-item {
+  margin-top: 0.45rem;
+  padding: 0.55rem 0.85rem;
+  background: #F9FAFB;
+  border-radius: 10px;
+  border: 1px solid #E5E7EB;
+  border-left: 3.5px solid #1ABC9C;
+  font-size: 0.82rem;
+  color: #334155;
+  line-height: 1.45;
+}
+
+.finder-reason-item strong {
+  color: #0E6251;
+  margin-right: 4px;
+}
+
+.finder-cat-compare-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 0.7rem;
+}
+
+/* 2. 電腦版商品卡同步精簡：預設僅顯示品名＋單行成分，詳情點擊展開 */
+@media (min-width: 769px) {
+  .supp-visual-stage {
+    aspect-ratio: 16 / 7.2;
+    margin-bottom: 0.65rem;
+  }
+
+  .supp-desktop-compact {
+    padding: 0 4px 0.45rem 4px;
+  }
+
+  .supp-desktop-compact .supp-brand-title {
+    font-size: 0.98rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .supp-compact-ing {
+    font-size: 0.8rem;
+    color: #475569;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2.24em;
+  }
+
+  .supp-body-pad {
+    display: none;
+  }
+
+  .supp-card.is-mobile-expanded .supp-body-pad {
+    display: block;
+    margin-top: 0.45rem;
+    padding: 0.55rem 4px 0.1rem 4px;
+    border-top: 1px dashed #E5E7EB;
+    animation: fadeIn 180ms var(--ease-clinical);
+  }
+
+  .supp-actions-row {
+    grid-template-columns: auto 1fr 1fr;
+    gap: 0.42rem;
+    align-items: center;
+  }
+
+  .supp-mobile-expand-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    height: 34px;
+    padding: 0 0.65rem;
+    border-radius: 8px;
+    border: 1px solid #E5E7EB;
+    background: #F9FAFB;
+    color: #4B5563;
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 150ms ease, border-color 150ms ease;
+  }
+
+  .supp-mobile-expand-btn:hover {
+    background: #F1F5F9;
+    border-color: #CBD5E1;
+  }
+
+  .supp-expand-chevron {
+    width: 13px;
+    height: 13px;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    fill: none;
+    transition: transform 180ms ease;
+  }
+}
+
+@media (max-width: 768px) {
+  .supp-desktop-compact {
+    display: none !important;
+  }
+}
+
+.supp-card.is-mobile-expanded .supp-expand-chevron {
+  transform: rotate(180deg);
+}
+
+/* 3. 尋找頁右下角跨頁導引膠囊條（不與左下選寶衝突） */
+.finder-next-step-bar {
+  position: fixed;
+  right: 18px;
+  bottom: 84px;
+  z-index: 1615;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.62rem 1.05rem;
+  border-radius: 999px;
+  border: 1.5px solid #2DD4BF;
+  background: linear-gradient(135deg, #0E6251 0%, #0F766E 100%);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(14, 98, 81, 0.34);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.finder-next-step-bar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(14, 98, 81, 0.44);
+}
+
+.finder-next-step-bar .fns-divider {
+  opacity: 0.45;
+  font-weight: 400;
+}
+
+.finder-next-step-bar .fns-cta {
+  color: #A7F3D0;
+}
+
+@media (max-width: 768px) {
+  .finder-next-step-bar {
+    right: 10px;
+    bottom: 78px;
+    padding: 0.54rem 0.88rem;
+    font-size: 0.78rem;
+    gap: 0.42rem;
+  }
+}
+
+/* 4. 日曆頁單行收合週報與精簡感冒暫停列 */
+.weekly-summary-card.is-compact {
+  padding: 0.6rem 0.9rem;
+  margin-bottom: 0.85rem;
+}
+
+.weekly-compact-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+}
+
+.weekly-compact-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.weekly-compact-headline {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #1E293B;
+}
+
+.weekly-compact-cta {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #0E6251;
+  white-space: nowrap;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: #E8F8F5;
+}
+
+.weekly-summary-card.is-compact .weekly-summary-body {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed #E2E8F0;
+}
+
+.sick-mode-bar.sick-mode-compact {
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.sick-mode-bar.sick-mode-compact .sick-mode-info {
+  align-items: center;
+}
+
+/* 深色模式完整適配 */
+html[data-theme="dark"] .result-summary-lead,
+html[data-theme="dark"] .weekly-compact-headline {
+  color: #E2E8F0;
+}
+
+html[data-theme="dark"] .btn-criteria-toggle {
+  background: #0F172A;
+  border-color: #334155;
+  color: #5EEAD4;
+}
+
+html[data-theme="dark"] .finder-reason-item {
+  background: #0F172A;
+  border-color: #1E293B;
+  border-left-color: #2DD4BF;
+  color: #CBD5E1;
+}
+
+html[data-theme="dark"] .finder-reason-item strong {
+  color: #5EEAD4;
+}
+
+html[data-theme="dark"] .supp-compact-ing {
+  color: #94A3B8;
+}
+
+html[data-theme="dark"] .supp-card.is-mobile-expanded .supp-body-pad {
+  border-top-color: #1E293B;
+}
+
+html[data-theme="dark"] .supp-mobile-expand-btn {
+  background: #0F172A;
+  border-color: #334155;
+  color: #CBD5E1;
+}
+
+html[data-theme="dark"] .weekly-compact-cta {
+  background: rgba(26, 188, 156, 0.18);
+  color: #5EEAD4;
+}
+
+html[data-theme="dark"] .weekly-summary-card.is-compact .weekly-summary-body {
+  border-top-color: #1E293B;
+}
+
 
 
 

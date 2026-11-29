@@ -480,6 +480,8 @@ function updateNavBadges() {
   setTxt('purchased-cabinet-count', `${pCount} 款`);
   setTxt('analysis-purchased-count', `${pCount} 款服用中`);
 
+  updateFinderNextStepBar();
+
   const demoBtn = document.getElementById('btn-toggle-demo');
   const demoLabel = document.getElementById('btn-toggle-demo-label');
   if (demoBtn) {
@@ -494,6 +496,25 @@ function updateNavBadges() {
     }
   }
 }
+
+function updateFinderNextStepBar() {
+  const bar = document.getElementById('finder-next-step-bar');
+  const countEl = document.getElementById('fns-count-text');
+  if (!bar) return;
+
+  const wCount = (state.wishlist || []).length;
+  const activeView = state.activeView || 'view-finder';
+  if (activeView === 'view-finder' && wCount > 0) {
+    const wCost = Math.round(state.wishlist.reduce((sum, x) => sum + Number(x.monthly_cost || 0), 0));
+    if (countEl) {
+      countEl.textContent = `已選 ${wCount} 款（月 $${wCost}）`;
+    }
+    bar.style.display = 'inline-flex';
+  } else {
+    bar.style.display = 'none';
+  }
+}
+window.updateFinderNextStepBar = updateFinderNextStepBar;
 
 function renderSettingsView() {
   renderAuthUI();
@@ -583,6 +604,7 @@ function switchView(viewId) {
   }
 
   handleShibaPresenceOnViewSwitch(prevView, viewId);
+  updateFinderNextStepBar();
 
   if (typeof closeMobileDailyDrawer === 'function') {
     closeMobileDailyDrawer();
@@ -894,6 +916,15 @@ async function handleFinderSubmit(e) {
 }
 window.handleFinderSubmit = handleFinderSubmit;
 
+function toggleFinderCriteriaDetails() {
+  state.finderCriteriaOpen = !state.finderCriteriaOpen;
+  const box = document.getElementById('finder-criteria-collapse');
+  const btn = document.getElementById('btn-finder-criteria-toggle');
+  if (box) box.style.display = state.finderCriteriaOpen ? 'block' : 'none';
+  if (btn) btn.innerHTML = state.finderCriteriaOpen ? '收起挑選標準 &#9652;' : '查看挑選標準 &#9662;';
+}
+window.toggleFinderCriteriaDetails = toggleFinderCriteriaDetails;
+
 function renderFinderResult(result) {
   const area = document.getElementById('finder-result-area');
   if (!area) return;
@@ -908,24 +939,23 @@ function renderFinderResult(result) {
   let bundleBarHtml = '';
   if (bundleItems.length > 0) {
     const capSubNote = (!hasUnlimitedCap && skippedCats.length > 0)
-      ? `嚴格守住 NT$ ${maxCap} 月上限・優先保留核心 ${bundleItems.length} 款（暫略超額之「${skippedCats.join('、')}」）`
+      ? `嚴格守住 NT$ ${maxCap} 月上限・保留核心 ${bundleItems.length} 款（略過超額「${skippedCats.join('、')}」）`
       : `預算內最優組合（共 ${bundleItems.length} 款${!hasUnlimitedCap && maxCap ? `・上限 NT$ ${maxCap}/月` : ''}）`;
     bundleBarHtml = `
-      <div class="bundle-recommendation-bar">
+      <div class="bundle-recommendation-bar" style="margin-bottom:0.85rem;">
         <div>
-          <div style="font-size:0.8rem; color:#94a3b8;">${capSubNote}</div>
-          <div style="font-size:1rem; font-weight:700; margin-top:0.15rem;">
+          <div style="font-size:0.8rem; color:#d1fae5;">${capSubNote}</div>
+          <div style="font-size:1.02rem; font-weight:800; margin-top:0.15rem;">
             ${bundleItems.map(x => `${x.brand} ${x.name}`).join(' ＋ ')}
           </div>
         </div>
-        <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+        <div style="display:flex; align-items:center; gap:0.85rem; flex-wrap:wrap;">
           <div>
-            <span style="font-size:0.78rem; color:#cbd5e1;">組合每月總花費：</span>
             <span class="bundle-price-tag">NT$ ${result.bundleMonthlyCost} / 月</span>
-            <span style="font-size:0.78rem; color:#94a3b8;">（每日約 $${result.bundleDailyCost}）</span>
+            <span style="font-size:0.78rem; color:#e2e8f0;">（日 $${result.bundleDailyCost}）</span>
           </div>
-          <button type="button" class="btn btn-primary" onclick="addBundleToWishlist([${bundleIds.join(',')}])">
-            加入清單分析
+          <button type="button" class="btn btn-primary" style="background:#ffffff; color:#0E6251; font-weight:800;" onclick="addBundleToWishlist([${bundleIds.join(',')}])">
+            一鍵檢查重複 &rarr;
           </button>
         </div>
       </div>
@@ -935,20 +965,17 @@ function renderFinderResult(result) {
       ? `所選品類市售最低為「${closestItem.brand} ${closestItem.name}（NT$ ${closestItem.monthly_cost} / 月）」，可參考下方單品比較`
       : '目前所選條件下無符合預算上限之商品';
     bundleBarHtml = `
-      <div class="bundle-recommendation-bar">
+      <div class="bundle-recommendation-bar" style="margin-bottom:0.85rem;">
         <div>
-          <div style="font-size:0.8rem; color:#fbbf24;">嚴格守住 NT$ ${maxCap} / 月預算上限（不強行湊單超標）</div>
-          <div style="font-size:0.96rem; font-weight:700; margin-top:0.15rem;">
+          <div style="font-size:0.8rem; color:#fde68a;">嚴格守住 NT$ ${maxCap} / 月預算上限（不強行湊單超標）</div>
+          <div style="font-size:0.95rem; font-weight:700; margin-top:0.15rem;">
             ${closestText}
           </div>
         </div>
-        <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
-          <div>
-            <span style="font-size:0.78rem; color:#cbd5e1;">預算內推薦組合：</span>
-            <span class="bundle-price-tag">0 款（NT$ 0 / 月）</span>
-          </div>
+        <div style="display:flex; align-items:center; gap:0.85rem; flex-wrap:wrap;">
+          <span class="bundle-price-tag">0 款（NT$ 0 / 月）</span>
           ${closestItem ? `
-            <button type="button" class="btn btn-outline" style="border-color:#94a3b8; color:#f8fafc;" onclick="addBundleToWishlist([${closestItem.id}])">
+            <button type="button" class="btn btn-outline" style="border-color:#e2e8f0; color:#ffffff;" onclick="addBundleToWishlist([${closestItem.id}])">
               單獨評估最接近款 ($${closestItem.monthly_cost}/月)
             </button>
           ` : ''}
@@ -956,9 +983,10 @@ function renderFinderResult(result) {
       </div>
     `;
   }
+
   const reasonsHtml = (result.matchedReasons || []).map(r => `
-    <div style="margin-top:0.55rem; padding:0.7rem 0.95rem; background:#F9FAFB; border-radius:12px; border:1px solid #E5E7EB; border-left:3.5px solid #1ABC9C; font-size:0.85rem;">
-      <strong style="color:#0E6251;">【${r.category}｜${r.label}】挑選標準：</strong>
+    <div class="finder-reason-item">
+      <strong>【${r.category}｜${r.label}】</strong>
       <span>${r.buyingAdvice}</span>
     </div>
   `).join('');
@@ -966,9 +994,9 @@ function renderFinderResult(result) {
   const comparisonsHtml = (result.categoryComparisons || []).map(group => {
     const cardsHtml = (group.products || []).slice(0, 3).map(item => renderSupplementCardHtml(item, item.id === group.topPickId)).join('');
     return `
-      <div style="margin-top: 1.5rem;">
-        <h3 style="font-size: 1.05rem; font-weight: 800; color: #1C1C1C; margin-bottom: 0.85rem;">
-          【${group.category}】效益與花費比較
+      <div style="margin-top: 1.15rem;">
+        <h3 class="finder-cat-compare-title">
+          【${group.category}】前 3 高 CP 比較
         </h3>
         <div class="catalog-grid">
           ${cardsHtml}
@@ -977,19 +1005,26 @@ function renderFinderResult(result) {
     `;
   }).join('');
 
+  const isOpen = !!state.finderCriteriaOpen;
   area.style.display = 'block';
   area.innerHTML = `
     <div class="card finder-result-card">
-      <div class="result-summary-box">
-        <h3>個人化保健購買建議</h3>
-        <p style="font-size:0.93rem; color:#1e293b;">${result.personalizedSummary}</p>
-        ${reasonsHtml}
-        <div class="dont-waste-box">
-          <strong>省錢提醒：</strong>${result.dontWasteMoneyOn}
+      ${bundleBarHtml}
+
+      <div class="result-summary-box result-summary-slim">
+        <div class="result-summary-slim-head">
+          <p class="result-summary-lead">${result.personalizedSummary}</p>
+          <button type="button" class="btn-criteria-toggle" id="btn-finder-criteria-toggle" onclick="toggleFinderCriteriaDetails()">
+            ${isOpen ? '收起挑選標準 &#9652;' : '查看挑選標準 &#9662;'}
+          </button>
+        </div>
+        <div id="finder-criteria-collapse" style="display:${isOpen ? 'block' : 'none'}; margin-top:0.65rem;">
+          ${reasonsHtml}
+          <div class="dont-waste-box">
+            <strong>省錢提醒：</strong>${result.dontWasteMoneyOn}
+          </div>
         </div>
       </div>
-
-      ${bundleBarHtml}
 
       ${comparisonsHtml}
     </div>
@@ -1140,7 +1175,7 @@ function toggleMobileSuppCard(suppId, e) {
     card.classList.toggle('is-mobile-expanded', isNowExpanded);
     const labelEl = card.querySelector('.supp-mobile-expand-label');
     if (labelEl) {
-      labelEl.textContent = isNowExpanded ? '收起詳情' : '詳情・優缺點';
+      labelEl.textContent = isNowExpanded ? '收起' : '詳情';
     }
   });
 }
@@ -1156,7 +1191,7 @@ function renderSupplementCardHtml(item, isTopPick) {
   return `
     <div class="supp-card ${isTopPick ? 'top-recommended' : ''} ${isExpanded ? 'is-mobile-expanded' : ''}" data-supp-id="${item.id}">
       <div>
-        <!-- 手機版專屬（<=768px）：緊湊橫式比價摘要列，點擊可原地展開下方詳情 -->
+        <!-- 手機版專屬（<=768px）：緊湊橫式比價摘要列 -->
         <div class="supp-mobile-summary" onclick="toggleMobileSuppCard(${item.id}, event)">
           <div class="supp-mobile-icon-box" style="background:${theme.bg};">
             ${theme.svg}
@@ -1166,7 +1201,7 @@ function renderSupplementCardHtml(item, isTopPick) {
               ${isTopPick ? '<span class="supp-mobile-top-tag">預算首選</span>' : ''}
               <span>${escapeHtml(item.category)}</span>
               <span>·</span>
-              <span>效益 ${score}分</span>
+              <span>${score}分</span>
               ${item.is_vegan ? '<span style="color:#10B981; font-weight:800;">· 全素</span>' : ''}
             </div>
             <h3 class="supp-mobile-title">${escapeHtml(item.brand)}｜${escapeHtml(item.name)}</h3>
@@ -1174,14 +1209,14 @@ function renderSupplementCardHtml(item, isTopPick) {
           </div>
           <div class="supp-mobile-price-col">
             <div class="supp-mobile-daily">NT$ ${Math.round(item.daily_cost)}<small>/日</small></div>
-            <div class="supp-mobile-subprice">月 $${item.monthly_cost} · ${item.days_supply}天</div>
+            <div class="supp-mobile-subprice">月 $${item.monthly_cost}</div>
           </div>
         </div>
 
-        <!-- 電腦版（>768px）：16:9 Clinical Visual Stage -->
+        <!-- 電腦版（>768px）：精簡頂部視覺標頭 -->
         <div class="supp-visual-stage" style="background:${theme.bg};">
           <span class="supp-badge-topleft">
-            ${isTopPick ? '預算首選・' : ''}綜合效益 ${score} 分
+            ${isTopPick ? '預算首選・' : ''}效益 ${score} 分
           </span>
           <div class="supp-visual-inner">
             <div class="supp-visual-copy">
@@ -1193,50 +1228,39 @@ function renderSupplementCardHtml(item, isTopPick) {
             </div>
           </div>
           <span class="supp-badge-bottomright">
-            NT$ ${Math.round(item.daily_cost)} / 日・${item.days_supply}天份
+            NT$ ${Math.round(item.daily_cost)} / 日・月 $${item.monthly_cost}
           </span>
           <div class="hover-gradient-overlay"></div>
         </div>
 
-        <div class="supp-body-pad">
+        <!-- 電腦版精簡主體（只留品名＋單行關鍵成分，優缺點預設收合） -->
+        <div class="supp-desktop-compact">
           <div class="supp-sub-cat-row">
             <span>${escapeHtml(item.category)}</span>
             <span>•</span>
             <span>${escapeHtml(item.recommended_timing || '隨餐/飯後')}</span>
-            ${item.is_vegan ? '<span style="color:#10B981; font-weight:800;">• 全素可食</span>' : ''}
+            ${item.is_vegan ? '<span style="color:#10B981; font-weight:800;">• 全素</span>' : ''}
           </div>
-
           <h3 class="supp-brand-title">${escapeHtml(item.brand)}｜${escapeHtml(item.name)}</h3>
+          <div class="supp-compact-ing">${escapeHtml(item.active_summary)}</div>
+        </div>
 
-          <div class="supp-price-metrics">
-            <div class="metric-item">
-              <span class="metric-label">每日真實花費</span>
-              <span class="metric-val highlight-daily">NT$ ${Math.round(item.daily_cost)}</span>
-            </div>
-            <div class="metric-item">
-              <span class="metric-label">每月換算</span>
-              <span class="metric-val">NT$ ${item.monthly_cost}</span>
-            </div>
-            <div class="metric-item">
-              <span class="metric-label">單盒總價</span>
-              <span class="metric-val">$${item.price}</span>
-            </div>
-          </div>
-
+        <!-- 點擊「詳情」才展開的完整規格與優缺點（電腦與手機共用） -->
+        <div class="supp-body-pad">
           <div class="supp-spec-list">
             <div class="spec-row">
-              <span class="spec-tag">有效成分：</span>
-              <span>${escapeHtml(item.active_summary)}</span>
+              <span class="spec-tag">單盒規格：</span>
+              <span>售價 $${item.price}（共 ${item.total_units} 份，每日 ${item.daily_units} 份，約吃 ${item.days_supply} 天）</span>
             </div>
             <div class="spec-row">
-              <span class="spec-tag">劑型用量：</span>
-              <span>${escapeHtml(item.dosage_form)}（每日 ${item.daily_units} 份・${escapeHtml(item.recommended_timing || '隨餐/飯後')}）</span>
+              <span class="spec-tag">劑型時段：</span>
+              <span>${escapeHtml(item.dosage_form)}・${escapeHtml(item.recommended_timing || '隨餐/飯後')}</span>
             </div>
           </div>
 
           <div class="pros-cons-box">
-            <div class="pro-line"><strong>臨床優勢：</strong>${escapeHtml(item.pros)}</div>
-            <div class="con-line"><strong>選購注意：</strong>${escapeHtml(item.cons)}</div>
+            <div class="pro-line"><strong>優點：</strong>${escapeHtml(item.pros)}</div>
+            <div class="con-line"><strong>注意：</strong>${escapeHtml(item.cons)}</div>
           </div>
         </div>
       </div>
@@ -1247,7 +1271,7 @@ function renderSupplementCardHtml(item, isTopPick) {
           class="supp-mobile-expand-btn"
           onclick="toggleMobileSuppCard(${item.id}, event)"
         >
-          <span class="supp-mobile-expand-label">${isExpanded ? '收起詳情' : '詳情・優缺點'}</span>
+          <span class="supp-mobile-expand-label">${isExpanded ? '收起' : '詳情'}</span>
           <svg class="supp-expand-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <button
@@ -1255,7 +1279,7 @@ function renderSupplementCardHtml(item, isTopPick) {
           class="btn btn-sm ${inWishlist ? 'btn-primary' : 'btn-outline'}"
           onclick="toggleUserListItem(${item.id}, 'wishlist')"
         >
-          ${inWishlist ? '已加入分析' : '加入分析'}
+          ${inWishlist ? '已在分析 ✓' : '加入分析'}
         </button>
         <button
           type="button"
@@ -1263,7 +1287,7 @@ function renderSupplementCardHtml(item, isTopPick) {
           onclick="toggleUserListItem(${item.id}, 'purchased')"
           title="加入已購買服用日曆櫃"
         >
-          ${inPurchased ? '已在日曆櫃' : '加入服用日曆'}
+          ${inPurchased ? '已在日曆 ✓' : '加入日曆'}
         </button>
       </div>
     </div>
@@ -1429,32 +1453,32 @@ function renderWishlistView() {
     overallVerdict: '目前尚未加入考慮購買商品。請先至「尋找」挑選商品以進行重複檢查與開銷精算。'
   };
 
-  // 1. 頂部 KPI
+  // 1. 頂部精簡 KPI
   kpiGrid.innerHTML = `
     <div class="kpi-stat-card">
-      <div class="kpi-label">有興趣清單全買每月花費</div>
+      <div class="kpi-label">全買原月費</div>
       <div class="kpi-number">NT$ ${analysis.wishlistMonthlyCost} <span style="font-size:0.85rem;font-weight:600;">/ 月</span></div>
-      <div class="kpi-sub">共 ${state.wishlist.length} 款考慮購買商品</div>
+      <div class="kpi-sub">共 ${state.wishlist.length} 款考慮商品</div>
     </div>
     <div class="kpi-stat-card savings-highlight">
-      <div class="kpi-label" style="color:#be123c;">抓出重複／不需購買可省下</div>
+      <div class="kpi-label" style="color:#be123c;">剔除重複可省</div>
       <div class="kpi-number" style="color:#e11d48;">立省 NT$ ${analysis.potentialMonthlySavings} <span style="font-size:0.85rem;font-weight:600;">/ 月</span></div>
-      <div class="kpi-sub">發現 ${(analysis.redundancyAlerts || []).length} 項功能或成分重疊</div>
+      <div class="kpi-sub">發現 ${(analysis.redundancyAlerts || []).length} 處重疊</div>
     </div>
     <div class="kpi-stat-card optimized-highlight">
-      <div class="kpi-label" style="color:#047857;">剔除重複後最佳每月花費</div>
+      <div class="kpi-label" style="color:#047857;">精簡後月費</div>
       <div class="kpi-number" style="color:#059669;">NT$ ${analysis.optimizedMonthlyCost} <span style="font-size:0.85rem;font-weight:600;">/ 月</span></div>
-      <div class="kpi-sub">另加已購買服用中 NT$ ${analysis.purchasedMonthlyCost} / 月</div>
+      <div class="kpi-sub">另服用中 $${analysis.purchasedMonthlyCost} / 月</div>
     </div>
   `;
 
-  // 2. 左欄：有興趣清單卡片
+  // 2. 左欄：考慮清單卡片（單一紅綠燈標籤＋精簡按鈕）
   const redundantIds = new Set((analysis.redundancyAlerts || []).map(a => Number(a.dropProductId)));
   if (state.wishlist.length === 0) {
     itemsContainer.innerHTML = `
       <div style="text-align:center; padding:2rem 1rem; color:#64748b;">
-        <p style="margin-bottom:0.85rem;">目前「有興趣清單」沒有商品。</p>
-        <button type="button" class="btn btn-primary btn-sm" onclick="switchView('view-finder')">去尋找並加入有興趣的保健品</button>
+        <p style="margin-bottom:0.85rem;">目前尚未加入考慮商品</p>
+        <button type="button" class="btn btn-primary btn-sm" onclick="switchView('view-finder')">前往尋找保健品</button>
       </div>
     `;
   } else {
@@ -1464,22 +1488,25 @@ function renderWishlistView() {
         <div class="managed-item-card ${isFlagged ? 'redundant-warning' : ''}">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem;">
             <div>
-              <span class="supp-cat-badge">${item.category}</span>
-              ${isFlagged ? '<span class="supp-cat-badge" style="background:#ffe4e6;color:#be123c;margin-left:4px;">建議免買（重複）</span>' : '<span class="supp-cat-badge" style="background:#dcfce7;color:#15803d;margin-left:4px;">推薦保留</span>'}
-              <span class="supp-score-badge ${Number(item.value_score || 80) >= 85 ? 'score-high' : 'score-mid'}" style="margin-left:4px;">綜合效益 ${item.value_score || 80} 分</span>
-              <h4 style="font-size:0.98rem; font-weight:800; color:#0f172a; margin-top:0.35rem;">${item.brand}｜${item.name}</h4>
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span style="font-size:0.75rem; font-weight:700; color:#64748b;">${item.category}</span>
+                ${isFlagged
+                  ? '<span class="supp-cat-badge" style="background:#ffe4e6;color:#be123c;">重複建議刪</span>'
+                  : '<span class="supp-cat-badge" style="background:#dcfce7;color:#15803d;">推薦保留</span>'}
+              </div>
+              <h4 style="font-size:0.96rem; font-weight:800; color:#0f172a; margin-top:0.3rem;">${item.brand}｜${item.name}</h4>
             </div>
             <div style="text-align:right; white-space:nowrap;">
               <div style="font-size:0.95rem; font-weight:800; color:#0284c7;">NT$ ${item.monthly_cost} / 月</div>
-              <div style="font-size:0.74rem; color:#64748b;">每日 $${Math.round(item.daily_cost)}</div>
+              <div style="font-size:0.74rem; color:#64748b;">日 $${Math.round(item.daily_cost)}</div>
             </div>
           </div>
-          <div style="font-size:0.8rem; color:#475569; margin:0.5rem 0;">
-            <strong>核心成分：</strong>${item.active_summary}
+          <div style="font-size:0.79rem; color:#475569; margin:0.4rem 0 0.55rem 0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+            ${item.active_summary}
           </div>
-          <div style="display:flex; gap:0.5rem; justify-content:flex-end; margin-top:0.65rem;">
+          <div style="display:flex; gap:0.45rem; justify-content:flex-end;">
             <button type="button" class="btn btn-sm btn-outline" onclick="moveWishlistToPurchased(${item.id})">
-              已在外部購買（轉入日曆）
+              已買轉日曆
             </button>
             <button type="button" class="btn btn-sm btn-danger-soft" onclick="removeFromUserList(${item.id}, 'wishlist')">
               剔除
@@ -1490,12 +1517,19 @@ function renderWishlistView() {
     }).join('');
   }
 
-  // 3. 右欄：可展開／收合的三大分析摘要卡片（預設收合，降低視覺雜訊）
+  // 3. 右欄：有重複警告時預設自動展開，省去多點一次
+  const rawAlerts = analysis.redundancyAlerts || [];
+  const dosageList = analysis.dosageChecks || [];
+  const dosageWarnCount = dosageList.filter(d => d.status === 'exceed_ul' || d.status === 'duplicate_high').length;
+
   if (!state.analysisAccordions) {
-    state.analysisAccordions = { alerts: false, dosage: false, timing: false };
+    state.analysisAccordions = { alerts: rawAlerts.length > 0, dosage: rawAlerts.length === 0 && dosageWarnCount > 0, timing: false };
+    state.analysisAutoOpenedCount = rawAlerts.length;
+  } else if (state.analysisAutoOpenedCount !== rawAlerts.length && !state.analysisUserManuallyClosedAlerts) {
+    state.analysisAccordions.alerts = rawAlerts.length > 0;
+    state.analysisAutoOpenedCount = rawAlerts.length;
   }
 
-  const rawAlerts = analysis.redundancyAlerts || [];
   let visibleAlerts = rawAlerts;
   if (!state.isPro && rawAlerts.length > 1) {
     visibleAlerts = rawAlerts.slice(0, 1);
@@ -1511,7 +1545,7 @@ function renderWishlistView() {
         ${alert.reason}
       </p>
       <button type="button" class="btn btn-sm btn-danger-soft" onclick="removeFromUserList(${alert.dropProductId}, 'wishlist')">
-        從清單剔除（月省 $${alert.savedMonthly}）
+        一鍵剔除（月省 $${alert.savedMonthly}）
       </button>
     </div>
   `).join('') + (!state.isPro && rawAlerts.length > 1 ? `
@@ -1519,9 +1553,6 @@ function renderWishlistView() {
       免費版顯示第 1 則警告，尚有 <strong>${rawAlerts.length - 1} 則</strong>跨商品重複警告可於 Pro 方案完整檢視。
     </div>
   ` : '');
-
-  const dosageList = analysis.dosageChecks || [];
-  const dosageWarnCount = dosageList.filter(d => d.status === 'exceed_ul' || d.status === 'duplicate_high').length;
 
   const dosageHtml = dosageList.map(d => {
     const widthPct = Math.min(100, Math.max(12, Math.round((d.totalAmount / (d.recommended * 1.5)) * 100)));
@@ -1589,17 +1620,7 @@ function renderWishlistView() {
         </button>
       `}
     </div>
-  ` : `
-    <div class="pro-unlocked-banner" style="display:flex; align-items:center; justify-content:space-between; gap:0.65rem; flex-wrap:wrap;">
-      <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-        <span class="pro-unlocked-badge">${ALL_FEATURES_OPEN ? '全功能開放中' : 'PRO 方案已開通'}</span>
-        <span>您已享有完整的跨品項重複購買檢查、每日安全劑量把關與服用時段錯開提醒！</span>
-      </div>
-      <a href="${SURVEYCAKE_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" style="white-space:nowrap;">
-        前往填寫回饋問卷 &nearr;
-      </a>
-    </div>
-  `;
+  ` : '';
 
   const buildProOverlay = (title, desc, lockSource) => `
     <div class="pro-lock-overlay-btn-box">
@@ -1780,6 +1801,9 @@ function toggleAnalysisAccordion(key) {
   }
   const nextOpen = !state.analysisAccordions[key];
   state.analysisAccordions[key] = nextOpen;
+  if (key === 'alerts' && !nextOpen) {
+    state.analysisUserManuallyClosedAlerts = true;
+  }
 
   const card = document.getElementById(`acc-card-${key}`);
   const btn = document.getElementById(`acc-btn-${key}`);
@@ -2054,14 +2078,31 @@ async function sendTestLineReminder() {
 }
 window.sendTestLineReminder = sendTestLineReminder;
 
+function toggleWeeklySummaryCard() {
+  state.weeklySummaryExpanded = !state.weeklySummaryExpanded;
+  const body = document.getElementById('weekly-summary-body');
+  const toggleBtn = document.getElementById('weekly-compact-toggle');
+  const ctaEl = document.getElementById('weekly-compact-cta');
+  if (body) body.style.display = state.weeklySummaryExpanded ? 'block' : 'none';
+  if (toggleBtn) toggleBtn.setAttribute('aria-expanded', state.weeklySummaryExpanded ? 'true' : 'false');
+  if (ctaEl) ctaEl.innerHTML = state.weeklySummaryExpanded ? '收起 &#9652;' : '展開建議 &#9662;';
+}
+window.toggleWeeklySummaryCard = toggleWeeklySummaryCard;
+
 function renderWeeklySummary() {
   const container = document.getElementById('weekly-summary-body');
-  const dateRangeEl = document.getElementById('weekly-date-range');
+  const headlineEl = document.getElementById('weekly-compact-headline');
+  const ctaEl = document.getElementById('weekly-compact-cta');
+  const toggleBtn = document.getElementById('weekly-compact-toggle');
   if (!container) return;
 
+  container.style.display = state.weeklySummaryExpanded ? 'block' : 'none';
+  if (toggleBtn) toggleBtn.setAttribute('aria-expanded', state.weeklySummaryExpanded ? 'true' : 'false');
+  if (ctaEl) ctaEl.innerHTML = state.weeklySummaryExpanded ? '收起 &#9652;' : '展開建議 &#9662;';
+
   if (!state.isPro) {
-    if (dateRangeEl) {
-      dateRangeEl.textContent = 'Pro 專屬體感大數據診斷';
+    if (headlineEl) {
+      headlineEl.textContent = '每週體感複盤與配方升級建議（點此解鎖）';
     }
     container.innerHTML = `
       <div style="padding:1.25rem; text-align:center; background:linear-gradient(135deg,#E8F8F5 0%,#EBF5FB 100%); border:1px solid #B7EFE4; border-radius:12px;">
@@ -2093,10 +2134,6 @@ function renderWeeklySummary() {
     const d = new Date();
     d.setDate(today.getDate() - i);
     past7Days.push(formatDateStr(d));
-  }
-
-  if (dateRangeEl) {
-    dateRangeEl.textContent = `${past7Days[0]} 至 ${past7Days[6]}（過去 7 日體感趨勢）`;
   }
 
   const purchasedIds = new Set(state.purchased.map(p => Number(p.id)));
@@ -2137,16 +2174,26 @@ function renderWeeklySummary() {
 
   // 診斷是否有顯著痛點
   let diagnosisType = 'balanced';
+  let compactHeadline = `完整服用 ${weeklyFullDays} 天・身心狀態平穩`;
   if (sickCount >= 2) {
     diagnosisType = 'sick';
+    compactHeadline = `生病休養暫停 ${sickCount} 天・康復後正常續吃即可`;
   } else if (eyeDryCount >= 2) {
     diagnosisType = 'eye';
+    compactHeadline = `完整服用 ${weeklyFullDays} 天・眼睛乾酸 ${eyeDryCount} 次（有升級建議）`;
   } else if (poorSleepCount >= 2) {
     diagnosisType = 'sleep';
+    compactHeadline = `完整服用 ${weeklyFullDays} 天・淺眠難睡 ${poorSleepCount} 次（有升級建議）`;
   } else if (fatigueCount >= 2) {
     diagnosisType = 'fatigue';
+    compactHeadline = `完整服用 ${weeklyFullDays} 天・疲倦 ${fatigueCount} 次（有升級建議）`;
   } else if (digestionBadCount >= 2) {
     diagnosisType = 'digestion';
+    compactHeadline = `完整服用 ${weeklyFullDays} 天・排便脹氣 ${digestionBadCount} 次（有升級建議）`;
+  }
+
+  if (headlineEl) {
+    headlineEl.textContent = compactHeadline;
   }
 
   const hasEye = state.purchased.some(p => p.category === '葉黃素' || p.name.includes('葉黃素'));

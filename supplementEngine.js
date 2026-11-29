@@ -559,11 +559,11 @@ async function evaluateFinderSolution({ freeText, goals, diet, formPref, budgetT
 
   // 2. 若使用者有輸入自由描述或勾選目標，呼叫嚴格 LLM 產出個人化深度點評
   const systemPrompt = `你是一位完全站在消費者立場、不收廠商廣告費的專業營養師與保健品精算顧問。
-請根據消費者的「自由描述生活困擾」、「勾選需求」與「每月預算」，給出誠實、精準、不誇大且幫消費者省錢的購買指南。
-注意：絕對不要在文字中出現任何技術名詞（如AI、模型、演算法、LLM等）。請直接輸出 JSON 格式：
+請根據消費者的「生活困擾」、「勾選需求」與「每月預算」，給出極度精煉、一眼讀懂的購買重點。
+注意：不可出現任何技術名詞（如AI、模型、演算法、LLM等），文字務必精簡俐落。請直接輸出 JSON 格式：
 {
-  "personalizedSummary": "針對使用者的生活狀況，用溫暖直白的口吻說明最優先該補充什麼、為什麼，以及日常飲食可以怎麼配合（約 80~130 字）",
-  "dontWasteMoneyOn": "明確告訴這位消費者『不需要花冤枉錢買什麼規格或哪種商品』（約 40~70 字）"
+  "personalizedSummary": "1~2句話講完最優先補充項目與日常飲食配合重點（嚴格控制在 40~65 字以內）",
+  "dontWasteMoneyOn": "1句話點出不需花冤枉錢買的規格（嚴格控制在 30~45 字以內）"
 }`;
 
   const budgetLabels = {
@@ -593,13 +593,10 @@ ${skippedCats.length > 0 ? `為守住預算上限而暫緩納入之類別：${sk
 
   let defaultSummary = '';
   if (bundleItems.length === 0 && closestItem) {
-    defaultSummary = `您選擇的【${(pyResult.matchedCategories || []).join('＋')}】在市面上最低月費約為 NT$ ${Math.round(Number(closestItem.monthly_cost || 0))}（${closestItem.brand} ${closestItem.name}），超過您設定的每月 NT$ ${maxBudgetNum} 上限。為嚴格替您守住預算，系統不強行湊單，建議可參考下方最接近預算的單品或先從天然飲食補充。`;
-  } else if (freeText) {
-    const skipNote = skippedCats.length > 0 ? `（為守住預算上限，暫不納入超額的「${skippedCats.join('、')}」）` : '';
-    defaultSummary = `根據您描述的「${freeText.slice(0, 38)}${freeText.length > 38 ? '...' : ''}」，在您的預算上限（${budgetLabels[budgetTier] || ''}）內，系統優先篩選出有效成分達標且單價合理的組合，每月合計 NT$ ${pyResult.bundleMonthlyCost}（平均每天 NT$ ${pyResult.bundleDailyCost}）${skipNote}。`;
+    defaultSummary = `【${(pyResult.matchedCategories || []).join('＋')}】市售最低月費約 NT$ ${Math.round(Number(closestItem.monthly_cost || 0))}，超過每月 NT$ ${maxBudgetNum} 上限，建議參考下方單品或先從天然飲食補充。`;
   } else {
-    const skipNote = skippedCats.length > 0 ? `，並先略過會超出預算的「${skippedCats.join('、')}」` : '';
-    defaultSummary = `根據您選擇的保養目標與預算上限（${budgetLabels[budgetTier] || ''}），系統嚴格在預算內挑出每元效益比最划算的 ${bundleItems.length} 款方案${skipNote}，每月總花費 NT$ ${pyResult.bundleMonthlyCost}。`;
+    const skipNote = skippedCats.length > 0 ? `（已略過超額之「${skippedCats.join('、')}」）` : '';
+    defaultSummary = `鎖定【${bundleItems.map(x => x.category).join('＋')}】核心需求，嚴格於預算內挑出有效濃度與單價最划算的 ${bundleItems.length} 款組合${skipNote}。`;
   }
 
   const defaultDontWaste = (pyResult.moneySavingTips && pyResult.moneySavingTips[0])

@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PurePick AI 評估報告｜#02 林先生/小姐（32歲・外商軟體工程師）</title>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400,500,600,700,800&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body {
+      background: #E2E8F0;
+      font-family: 'Satoshi', 'Plus Jakarta Sans', 'Noto Sans TC', "Microsoft JhengHei", sans-serif;
+      padding: 20px 0 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-bar {
+      width: 210mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 10px 16px;
+      background: #0F172A;
+      color: #F8FAFC;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+    .top-bar button {
+      background: #1ABC9C;
+      color: #fff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    /* 極淨臨床風直式 A4 畫布 (210mm x 297mm) */
+.a4-sheet {
+  width: 210mm;
+  min-height: 294mm;
+  max-height: 296mm;
+  background: #FFFFFF;
+  color: #1C1C1C;
+  padding: 9mm 10mm 8mm 10mm;
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3.2mm;
+  box-sizing: border-box;
+  overflow: hidden;
+  font-family: 'Satoshi', 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+  position: relative;
+}
+
+.a4-sheet::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #1ABC9C 0%, #3498DB 100%);
+}
+
+.a4-header-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4mm;
+  padding: 2.5mm 0 3.2mm 0;
+  background: #FFFFFF;
+  color: #1C1C1C;
+  border-bottom: 1.5px solid #F3F4F6;
+}
+
+.a4-header-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.a4-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #1ABC9C;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.a4-headline {
+  font-size: 1.16rem;
+  font-weight: 900;
+  line-height: 1.28;
+  color: #1C1C1C;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.25rem 0;
+}
+
+.a4-subject-meta {
+  font-size: 0.73rem;
+  color: #6B7280;
+  line-height: 1.38;
+}
+
+.a4-subject-meta strong {
+  color: #1C1C1C;
+}
+
+/* SVG Donut Gauge 評分儀表環 */
+.a4-donut-gauge {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.a4-donut-gauge svg {
+  width: 68px;
+  height: 68px;
+  transform: rotate(-90deg);
+}
+
+.a4-donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.a4-grade-letter {
+  font-size: 1.28rem;
+  font-weight: 900;
+  line-height: 1;
+  color: #1C1C1C;
+}
+
+.a4-grade-caption {
+  font-size: 0.54rem;
+  font-weight: 800;
+  color: #6B7280;
+  margin-top: 2px;
+}
+
+/* 執行摘要與頂部費用視覺對比卡 */
+.a4-exec-strip {
+  display: grid;
+  grid-template-columns: 1.32fr 1fr;
+  gap: 3.2mm;
+  align-items: stretch;
+}
+
+.a4-exec-box {
+  padding: 3mm 3.8mm;
+  background: #F9FAFB;
+  border: 1px solid #F3F4F6;
+  border-radius: 10px;
+  font-size: 0.73rem;
+  line-height: 1.5;
+  color: #374151;
+}
+
+.a4-exec-box strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #1ABC9C;
+  margin-bottom: 0.2rem;
+}
+
+.a4-cost-compare-box {
+  padding: 2.8mm 3.6mm;
+  background: linear-gradient(135deg, #E8F8F5 0%, #EBF5FB 100%);
+  border: 1px solid #D1F2EB;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3rem;
+}
+
+.a4-cost-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.7rem;
+}
+
+.a4-cost-bar-label {
+  width: 58px;
+  font-weight: 700;
+  color: #4B5563;
+  flex-shrink: 0;
+}
+
+.a4-cost-bar-track {
+  flex: 1;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.a4-cost-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.a4-cost-val {
+  font-weight: 900;
+  font-size: 0.76rem;
+  min-width: 64px;
+  text-align: right;
+}
+
+/* 2x2 臨床資訊圖表卡片主網格（無壓迫感細邊框 ＋ 乾淨留白） */
+.a4-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 3.4mm;
+  flex: 1;
+  min-height: 0;
+}
+
+.a4-card {
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  background: #FFFFFF;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.025);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.a4-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2.4mm 3.4mm;
+  background: #FFFFFF;
+  border-bottom: 1px solid #F3F4F6;
+}
+
+.a4-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #1C1C1C;
+}
+
+.a4-card-num {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #E8F8F5;
+  color: #0E6251;
+  font-size: 0.65rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.a4-card-tag {
+  font-size: 0.64rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.tag-teal { background: #E8F8F5; color: #0E6251; }
+.tag-rose { background: #FFE4E6; color: #BE123C; }
+.tag-amber { background: #FEF3C7; color: #B45309; }
+.tag-blue { background: #EBF5FB; color: #1F618D; }
+
+.a4-card-visual {
+  padding: 2.6mm 3.4mm;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.34rem;
+  background: #FFFFFF;
+}
+
+.a4-card-caption {
+  padding: 2.4mm 3.4mm;
+  background: #F9FAFB;
+  border-top: 1px solid #F3F4F6;
+  font-size: 0.7rem;
+  line-height: 1.46;
+  color: #4B5563;
+}
+
+.a4-card-caption strong {
+  color: #1C1C1C;
+}
+
+/* 卡片 1：保留 vs 剔除視覺膠囊列 */
+.a4-vs-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  padding: 0.3rem 0.55rem;
+  border-radius: 8px;
+  font-size: 0.7rem;
+}
+
+.a4-vs-keep {
+  background: #E8F8F5;
+  border: 1px solid #B7EFE4;
+  color: #0E6251;
+}
+
+.a4-vs-drop {
+  background: #FFF1F2;
+  border: 1px solid #FECDD3;
+  color: #9F1239;
+}
+
+.a4-pill-mini {
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+/* 卡片 2：醫院抽血報告式 DRIs 參考區間尺 */
+.a4-dri-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.a4-dri-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.67rem;
+  color: #374151;
+}
+
+.a4-dri-track {
+  position: relative;
+  height: 8px;
+  background: linear-gradient(90deg, #F3F4F6 0%, #E8F8F5 35%, #E8F8F5 85%, #FFE4E6 85%, #FFE4E6 100%);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid #E5E7EB;
+}
+
+.a4-dri-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.a4-dri-ul-marker {
+  position: absolute;
+  right: 15%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #E11D48;
+}
+
+/* 卡片 3：早中晚三欄視覺時刻表 */
+.a4-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.2mm;
+}
+
+.a4-slot-col {
+  background: #F9FAFB;
+  border: 1px solid #F3F4F6;
+  border-radius: 8px;
+  padding: 0.36rem 0.42rem;
+  min-height: 60px;
+}
+
+.a4-slot-head {
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: #1C1C1C;
+  border-bottom: 1px solid #E5E7EB;
+  padding-bottom: 3px;
+  margin-bottom: 4px;
+}
+
+.a4-slot-chip {
+  display: block;
+  font-size: 0.63rem;
+  line-height: 1.3;
+  color: #374151;
+  padding: 1px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 卡片 4：看診提醒與訪談追問區 */
+.a4-doc-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+}
+
+.a4-doc-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.22rem 0.55rem;
+  border-radius: 6px;
+  background: #EBF5FB;
+  border: 1px solid #AED6F1;
+  color: #1B4F72;
+}
+
+.a4-interview-box {
+  padding: 2.3mm 3.5mm;
+  background: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  border-left: 3.5px solid #3498DB;
+  border-radius: 8px;
+  font-size: 0.68rem;
+  color: #374151;
+  line-height: 1.4;
+}
+
+.a4-interview-box strong {
+  color: #1F618D;
+}
+
+.a4-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.6rem;
+  color: #9CA3AF;
+  border-top: 1px solid #F3F4F6;
+  padding-top: 1.8mm;
+}
+
+
+    @media print {
+      @page { size: A4 portrait; margin: 5mm; }
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #FFFFFF !important;
+        display: block !important;
+      }
+      .no-print, .top-bar { display: none !important; }
+      .a4-sheet {
+        width: 200mm !important;
+        height: 286mm !important;
+        min-height: 286mm !important;
+        max-height: 286mm !important;
+        padding: 6mm 7.5mm !important;
+        margin: 0 auto !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        page-break-after: avoid !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar no-print">
+    <div><strong>PurePick AI 評估報告｜#02 林先生/小姐（32歲・外商軟體工程師）</strong>　<span style="color:#5EEAD4; font-size:12px;">AI 模型：gemini-3.5-flash</span></div>
+    <button type="button" onclick="window.print()">列印 / 另存單頁 A4 PDF</button>
+  </div>
+  <div class="a4-sheet">
+    
+    <header class="a4-header-banner">
+      <div class="a4-header-main">
+        <div class="a4-brand-row">
+          <span>PUREPICK CLINICAL LAB REPORT｜跨品牌保健品去冗與安全劑量健檢</span>
+          <span>• 2026-11-28</span>
+        </div>
+        <h2 class="a4-headline">四大品類精準互補，劑量安全且無重複浪費</h2>
+        <div class="a4-subject-meta">
+          <strong>受測對象：</strong>編號 #02 林先生/小姐（32歲・外商軟體工程師）
+           ｜ <strong>背景與現況：</strong>月收 NT$ 65,000｜總資產 NT$ 220萬｜未婚，與伴侶同居｜固定服用 4 種：綜合維他命 B 群、高濃度魚油、葉黃素、維生素 D3
+        </div>
+      </div>
+      <div class="a4-donut-gauge" title="綜合配置評級 A">
+        <svg viewBox="0 0 68 68">
+          <circle cx="34" cy="34" r="27" fill="none" stroke="#F3F4F6" stroke-width="5.5"></circle>
+          <circle cx="34" cy="34" r="27" fill="none" stroke="#1ABC9C" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="170" stroke-dashoffset="14"></circle>
+        </svg>
+        <div class="a4-donut-center">
+          <span class="a4-grade-letter" style="color:#1ABC9C;">A</span>
+          <span class="a4-grade-caption">精準優異</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="a4-exec-strip">
+      <div class="a4-exec-box">
+        <strong>EXECUTIVE SUMMARY・AI 營養顧問總評</strong><br/>
+        <span>林先生的保健配置極為理性，四款產品皆無品類重疊，月預算控制在 3,780 元。整體劑量皆在衛福部安全範圍內，完美契合高壓軟體工程師的護眼與抗疲勞需求。</span>
+      </div>
+      <div class="a4-cost-compare-box">
+        <div class="a4-cost-bar-row">
+          <span class="a4-cost-bar-label">原月總支出</span>
+          <div class="a4-cost-bar-track">
+            <div class="a4-cost-bar-fill" style="width:100%; background:#9CA3AF;"></div>
+          </div>
+          <span class="a4-cost-val" style="color:#4B5563;">NT$ 3780</span>
+        </div>
+        <div class="a4-cost-bar-row">
+          <span class="a4-cost-bar-label" style="color:#0E6251;">優化後支出</span>
+          <div class="a4-cost-bar-track">
+            <div class="a4-cost-bar-fill" style="width:100%; background:#1ABC9C;"></div>
+          </div>
+          <span class="a4-cost-val" style="color:#0E6251;">NT$ 3780</span>
+        </div>
+        <div style="font-size:0.68rem; font-weight:800; color:#0E6251; text-align:right; margin-top:2px;">
+          0 重複瓶罐浪費・預算配置精準
+        </div>
+      </div>
+    </section>
+
+    <section class="a4-cards-grid">
+      <article class="a4-card">
+        <div class="a4-card-head">
+          <div class="a4-card-title">
+            <span class="a4-card-num">01</span>
+            <span>跨品牌重複購買與去冗比對</span>
+          </div>
+          <span class="a4-card-tag tag-teal">
+            無重複浪費
+          </span>
+        </div>
+        <div class="a4-card-visual">
+          
+      <div style="display:flex; flex-direction:column; gap:4px;">
+        
+          <div class="a4-vs-item a4-vs-keep">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"><strong>[B群]</strong> 大研生醫 B群長效雙層錠</span>
+            <span class="a4-pill-mini" style="background:#1ABC9C; color:#fff;">NT$ 750/月</span>
+          </div>
+        
+          <div class="a4-vs-item a4-vs-keep">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"><strong>[魚油]</strong> 達摩本草 92% 高濃度好吸收魚油</span>
+            <span class="a4-pill-mini" style="background:#1ABC9C; color:#fff;">NT$ 1200/月</span>
+          </div>
+        
+          <div class="a4-vs-item a4-vs-keep">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"><strong>[葉黃素]</strong> 營養師輕食 我的視角游離型葉黃素</span>
+            <span class="a4-pill-mini" style="background:#1ABC9C; color:#fff;">NT$ 1380/月</span>
+          </div>
+        
+          <div class="a4-vs-item a4-vs-keep">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"><strong>[維生素D]</strong> 營養師輕食 瑞士非活性維生素D3 800IU</span>
+            <span class="a4-pill-mini" style="background:#1ABC9C; color:#fff;">NT$ 450/月</span>
+          </div>
+        
+      </div>
+    
+        </div>
+        <div class="a4-card-caption">
+          <strong>去冗解析：</strong>目前組合無任何重複購買或成分重疊。B群、魚油、葉黃素與D3各司其職，屬於高度精準的跨品類互補配置，預算發揮最大效益，無須進行任何去冗調整。
+        </div>
+      </article>
+
+      <article class="a4-card">
+        <div class="a4-card-head">
+          <div class="a4-card-title">
+            <span class="a4-card-num">02</span>
+            <span>衛福部 DRIs 劑量與 UL 安全區間</span>
+          </div>
+          <span class="a4-card-tag tag-teal">
+            紅線為 UL 上限
+          </span>
+        </div>
+        <div class="a4-card-visual">
+          
+      <div class="a4-dri-row">
+        <div class="a4-dri-meta">
+          <span><strong>綜合維生素B群</strong> 200 %DRIs <span style="color:#6B7280;">(建議 100 / UL 1500%DRIs)</span></span>
+          <span style="font-weight:800; color:#0E6251;">足量達標</span>
+        </div>
+        <div class="a4-dri-track">
+          <div class="a4-dri-fill" style="width:12%; background:#1ABC9C;"></div>
+          <div class="a4-dri-ul-marker" title="衛福部每日安全上限 (UL)"></div>
+        </div>
+      </div>
+    
+      <div class="a4-dri-row">
+        <div class="a4-dri-meta">
+          <span><strong>鋅 (Zinc)</strong> 12 mg <span style="color:#6B7280;">(建議 15 / UL 35mg)</span></span>
+          <span style="font-weight:800; color:#0E6251;">足量達標</span>
+        </div>
+        <div class="a4-dri-track">
+          <div class="a4-dri-fill" style="width:29%; background:#1ABC9C;"></div>
+          <div class="a4-dri-ul-marker" title="衛福部每日安全上限 (UL)"></div>
+        </div>
+      </div>
+    
+      <div class="a4-dri-row">
+        <div class="a4-dri-meta">
+          <span><strong>魚油有效成分 (Omega-3)</strong> 1050 mg <span style="color:#6B7280;">(建議 1000 / UL 3000mg)</span></span>
+          <span style="font-weight:800; color:#0E6251;">足量達標</span>
+        </div>
+        <div class="a4-dri-track">
+          <div class="a4-dri-fill" style="width:30%; background:#1ABC9C;"></div>
+          <div class="a4-dri-ul-marker" title="衛福部每日安全上限 (UL)"></div>
+        </div>
+      </div>
+    
+      <div class="a4-dri-row">
+        <div class="a4-dri-meta">
+          <span><strong>游離型葉黃素</strong> 10 mg <span style="color:#6B7280;">(建議 10 / UL 30mg)</span></span>
+          <span style="font-weight:800; color:#0E6251;">足量達標</span>
+        </div>
+        <div class="a4-dri-track">
+          <div class="a4-dri-fill" style="width:28%; background:#1ABC9C;"></div>
+          <div class="a4-dri-ul-marker" title="衛福部每日安全上限 (UL)"></div>
+        </div>
+      </div>
+    
+      <div class="a4-dri-row">
+        <div class="a4-dri-meta">
+          <span><strong>玉米黃素</strong> 2 mg <span style="color:#6B7280;">(建議 2 / UL 10mg)</span></span>
+          <span style="font-weight:800; color:#0E6251;">足量達標</span>
+        </div>
+        <div class="a4-dri-track">
+          <div class="a4-dri-fill" style="width:17%; background:#1ABC9C;"></div>
+          <div class="a4-dri-ul-marker" title="衛福部每日安全上限 (UL)"></div>
+        </div>
+      </div>
+    
+        </div>
+        <div class="a4-card-caption">
+          <strong>安全評估：</strong>所有營養素皆達標且未超標。D3（800IU）與鋅（12mg）皆在安全上限（UL）內，既能滿足日常打底與免疫需求，又完全無須擔心脂溶性維生素累積中毒的風險。
+        </div>
+      </article>
+
+      <article class="a4-card">
+        <div class="a4-card-head">
+          <div class="a4-card-title">
+            <span class="a4-card-num">03</span>
+            <span>早・中・晚最佳生物吸收時序</span>
+          </div>
+          <span class="a4-card-tag tag-blue">協同吸收・錯開拮抗</span>
+        </div>
+        <div class="a4-card-visual">
+          
+    <div class="a4-slot-grid">
+      <div class="a4-slot-col">
+        <div class="a4-slot-head" style="color:#3498DB;">07:00 早上／空腹</div>
+        <span class="a4-slot-chip">• 大研生醫 B群長效雙層錠</span>
+      </div>
+      <div class="a4-slot-col">
+        <div class="a4-slot-head" style="color:#1ABC9C;">午晚餐 隨餐飯後</div>
+        <span class="a4-slot-chip">• 達摩本草 92% 高濃度好吸</span><span class="a4-slot-chip">• 營養師輕食 我的視角游離型葉</span><span class="a4-slot-chip">• 營養師輕食 瑞士非活性維生素</span>
+      </div>
+      <div class="a4-slot-col">
+        <div class="a4-slot-head" style="color:#1F618D;">22:00 睡前放鬆</div>
+        <span class="a4-slot-chip" style="color:#9CA3AF;">— 無排程品項 —</span>
+      </div>
+    </div>
+  
+        </div>
+        <div class="a4-card-caption">
+          <strong>服用建議：</strong>建議將魚油、葉黃素與D3統一調整至午餐或晚餐後服用，利用餐後油脂大幅提升脂溶性營養素的吸收率；長效B群則維持早上飯後服用，確保全天專注力。
+        </div>
+      </article>
+
+      <article class="a4-card">
+        <div class="a4-card-head">
+          <div class="a4-card-title">
+            <span class="a4-card-num">04</span>
+            <span>門診看診提醒與優先調整行動</span>
+          </div>
+          <span class="a4-card-tag tag-teal">醫病安全對照</span>
+        </div>
+        <div class="a4-card-visual">
+          
+    <div class="a4-doc-badges">
+      <span class="a4-doc-badge">礦物質(鈣/鎂/鋅)：與抗生素需間隔 2 小時</span><span class="a4-doc-badge">高單位B群：早午餐後服用，尿液偏黃屬正常代謝</span><span class="a4-doc-badge">魚油/納豆/薑黃：拔牙手術或抗凝血藥前告知醫師</span><span class="a4-doc-badge">脂溶性成分：隨正餐油脂吸收佳、避免多罐囤積</span>
+    </div>
+    <div style="font-size:0.68rem; color:#4B5563; margin-top:3px;">
+      <strong>臨床盤點摘要：</strong>原固定服用 4 款（月花 NT$ 3780） → <strong>去冗優化後保留 4 款（月花 NT$ 3780）</strong>
+    </div>
+  
+        </div>
+        <div class="a4-card-caption">
+          <strong>行動方案：</strong>魚油具抗凝血特性，若有手術計畫或服用抗凝血藥物請先諮詢醫師。建議維持現有高效率組合，並定期於健檢時追蹤血中維生素 D 濃度以評估補充成效。
+        </div>
+      </article>
+    </section>
+
+    
+    <div class="a4-interview-box">
+      <strong>CLINICAL INTERVIEW PROMPTS｜使用者訪談追問：</strong>
+      <span style="margin-right:0.85rem;">Q1. 當初挑選這四款產品時，是有特別針對工程師的哪些身體疲勞症狀嗎？</span><span style="margin-right:0.85rem;">Q2. 目前將魚油、葉黃素與D3隨餐服用的習慣，在日常執行上有無困難？</span>
+    </div>
+  
+    <footer class="a4-footer">
+      <span>STANDARDS: 衛福部國健署《國人膳食營養素參考攝取量 (DRIs) 第八版》每日建議量與上限攝取量 (UL)</span>
+      <span>政大創創入門專案使用者訪談專用報告・僅供消費決策參考，非醫療診斷處方</span>
+    </footer>
+  
+  </div>
+</body>
+</html>

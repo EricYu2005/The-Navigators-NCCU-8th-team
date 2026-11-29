@@ -7874,6 +7874,216 @@ html[data-theme="dark"] .weekly-summary-card.is-compact .weekly-summary-body {
   border-top-color: #1E293B;
 }
 
+/* ============================================================================
+   手機版寬度撐爆修復與緊湊比例調校（防止 1fr Grid 被 nowrap 內容撐超過螢幕寬度）
+   ============================================================================ */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.page-container,
+.view-section,
+.card,
+.catalog-section-card,
+.supp-card,
+.supp-card > div,
+.managed-item-card,
+.analysis-report-card,
+.analysis-acc-card,
+.calendar-main-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 960px) {
+  .two-col-management,
+  .calendar-workspace,
+  .sub-plans-grid,
+  .settings-layout-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* 1. 頂部標題列：Logo 與「設定」收回同一橫排，省下 50px 垂直空間 */
+  .header-inner {
+    height: 50px !important;
+    min-height: 50px !important;
+    max-height: 50px !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    padding: 0 0.85rem !important;
+    gap: 0.5rem !important;
+  }
+
+  .brand-group {
+    width: auto !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    gap: 0.5rem !important;
+  }
+
+  .brand-name {
+    font-size: 0.96rem !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .header-actions {
+    width: auto !important;
+    flex: 0 0 auto !important;
+    flex-wrap: nowrap !important;
+    padding-top: 0 !important;
+    border-top: none !important;
+    gap: 0.35rem !important;
+  }
+
+  .btn-header-settings {
+    min-height: 34px !important;
+    height: 34px !important;
+    padding: 0 0.7rem !important;
+    font-size: 0.78rem !important;
+  }
+
+  .mobile-search-row {
+    padding: 0 0.85rem 0.5rem 0.85rem;
+  }
+
+  .mobile-search-bar {
+    height: 38px;
+  }
+
+  /* 避免 iOS Safari 點擊輸入框時自動放大畫面 */
+  .mobile-search-bar input,
+  .catalog-controls .form-input,
+  .catalog-controls .form-select {
+    font-size: 16px;
+  }
+
+  /* 2. 主容器、橫幅與按鈕緊湊化（修正原本 .btn 48px / .btn-sm 44px 在手機顯得過大） */
+  .page-container {
+    padding: 0.7rem 0.75rem 1.8rem !important;
+  }
+
+  .section-banner {
+    padding: 0.75rem 0.9rem !important;
+    margin-bottom: 0.75rem !important;
+    gap: 0.6rem !important;
+  }
+
+  .section-banner h1 {
+    font-size: 1.08rem !important;
+    line-height: 1.3;
+  }
+
+  .section-banner p {
+    font-size: 0.78rem !important;
+  }
+
+  .btn {
+    min-height: 38px;
+    padding: 0 0.85rem;
+    font-size: 0.82rem;
+  }
+
+  .btn-sm {
+    min-height: 33px;
+    padding: 0 0.62rem;
+    font-size: 0.76rem;
+  }
+
+  /* 3. 尋找頁分類膠囊與商品清單卡嚴格限制在螢幕寬度內 */
+  .finder-result-area {
+    scroll-margin-top: 106px;
+  }
+
+  .catalog-controls {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  #catalog-search-input {
+    display: none;
+  }
+
+  .category-filter-pills {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .catalog-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0.6rem;
+  }
+
+  .supp-mobile-summary {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .supp-actions-row {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 0.35rem !important;
+  }
+
+  .supp-actions-row .btn-sm {
+    min-height: 32px !important;
+    height: 32px !important;
+    padding: 0 0.4rem !important;
+    font-size: 0.75rem !important;
+    white-space: nowrap;
+  }
+
+  /* 4. 尋找頁推薦組合橫條與分析頁 KPI 適配小螢幕 */
+  .bundle-recommendation-bar {
+    padding: 0.85rem 0.95rem;
+    gap: 0.65rem;
+  }
+
+  .bundle-price-tag {
+    font-size: 1.1rem;
+  }
+
+  .result-summary-lead {
+    min-width: 0;
+    font-size: 0.84rem;
+  }
+
+  .wishlist-kpi-grid .kpi-stat-card,
+  .calendar-kpi-row .kpi-stat-card {
+    padding: 0.6rem 0.4rem !important;
+  }
+
+  .wishlist-kpi-grid .kpi-number,
+  .calendar-kpi-row .kpi-number {
+    font-size: 0.95rem !important;
+    line-height: 1.2;
+  }
+
+  .wishlist-kpi-grid .kpi-label,
+  .calendar-kpi-row .kpi-label {
+    font-size: 0.68rem !important;
+  }
+
+  .wishlist-kpi-grid .kpi-sub,
+  .calendar-kpi-row .kpi-sub {
+    font-size: 0.64rem !important;
+  }
+
+  .managed-item-card {
+    padding: 0.8rem 0.85rem;
+  }
+
+  /* 5. 日曆右側抽屜未開啟時隱藏，避免在手機產生右滑空白區 */
+  .calendar-workspace .daily-tracker-card:not(.is-drawer-open) {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+
 
 
 

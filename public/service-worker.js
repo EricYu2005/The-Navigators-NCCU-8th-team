@@ -1,4 +1,4 @@
-const CACHE_NAME = 'purepick-webapp-v52';
+const CACHE_NAME = 'purepick-webapp-v53';
 const STATIC_ASSETS = [
   '/',
   '/index.html',

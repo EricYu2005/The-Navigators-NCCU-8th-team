@@ -158,8 +158,8 @@ def analyze_finder(payload):
                 score += 8
             elif prefer_small and ("迷你" in dosage_form or "小顆" in dosage_form or "植物膠囊" in dosage_form):
                 score += 6
-            # 預算親和度加權
-            if monthly <= max_budget / max(1, len(matched_categories)):
+            # 僅在「500元以下」小資打底區間給予低單價加權，避免中高預算區間誤推低價基礎款
+            if budget_tier == "under_500" and monthly <= max_budget / max(1, len(matched_categories)):
                 score += 6
             item_copy = dict(item)
             item_copy["computed_score"] = round(score, 1)
@@ -170,40 +170,40 @@ def analyze_finder(payload):
         if scored_items:
             per_cat_scored.append((cat, scored_items))
 
-    # 嚴格預算上限最佳化：絕不超過 max_budget，優先涵蓋最多命中品類，其次總效益分最高、月費最低
+    # 嚴格預算區間最佳化：
+    # 1. 絕對不超過 max_budget 上限
+    # 2. 優先選擇總月費落在 [min_budget, max_budget] 區間內的組合（避免選 500~1200 卻推 400 元組合）
+    # 3. 同在區間內時：優先涵蓋最多命中品類 -> 總效益分最高 -> 月費較省
+    # 4. 僅當所選品類即使挑頂規仍自然低於 min_budget 時（如單選 B 群最高 $750 卻選 1200~2000），挑選高分旗艦規格
     best_combo = []
-    best_tuple = (0, -1.0, 0.0)
+    best_tuple = (-1, -1, -1e9, -1e9)
 
-    # 每個品類僅取前 6 高分 + 最便宜 2 款參與組合搜尋，確保極速運算
     search_pools = []
     for cat, items in per_cat_scored:
         affordable_in_cat = [it for it in items if float(it.get("monthly_cost") or 0) <= max_budget]
-        top_slice = affordable_in_cat[:6]
-        cheapest_slice = sorted(affordable_in_cat, key=lambda x: float(x.get("monthly_cost") or 9999))[:2]
-        seen_ids = set()
-        merged_pool = []
-        for it in top_slice + cheapest_slice:
-            iid = it.get("id")
-            if iid not in seen_ids:
-                seen_ids.add(iid)
-                merged_pool.append(it)
-        search_pools.append((cat, merged_pool))
+        search_pools.append((cat, affordable_in_cat))
 
     def dfs_strict_budget(idx, current_list, current_cost, current_score):
         nonlocal best_combo, best_tuple
         if idx == len(search_pools):
-            cand_tuple = (len(current_list), round(current_score, 2), -current_cost)
-            if len(current_list) > 0 and cand_tuple > best_tuple:
+            if not current_list:
+                return
+            in_range = 1 if (min_budget <= current_cost <= max_budget) else 0
+            if in_range == 1:
+                cand_tuple = (1, len(current_list), round(current_score, 2), -current_cost)
+            else:
+                tier_fit = current_score + (current_cost / max(1.0, float(min_budget))) * 12.0
+                cand_tuple = (0, len(current_list), round(tier_fit, 2), -current_cost)
+            if cand_tuple > best_tuple:
                 best_tuple = cand_tuple
                 best_combo = list(current_list)
             return
 
         remaining_cats = len(search_pools) - idx
-        if len(current_list) + remaining_cats < best_tuple[0]:
+        if best_tuple[0] == 1 and len(current_list) + remaining_cats < best_tuple[1]:
             return
 
         _, pool = search_pools[idx]
-        # 選項 A：在此品類挑一款不超標的商品
         for candidate in pool:
             m_cost = float(candidate.get("monthly_cost") or 0)
             if current_cost + m_cost <= max_budget:
@@ -211,7 +211,6 @@ def analyze_finder(payload):
                 dfs_strict_budget(idx + 1, current_list, current_cost + m_cost, current_score + candidate["computed_score"])
                 current_list.pop()
 
-        # 選項 B：略過此品類以守住預算上限
         dfs_strict_budget(idx + 1, current_list, current_cost, current_score)
 
     dfs_strict_budget(0, [], 0.0, 0.0)

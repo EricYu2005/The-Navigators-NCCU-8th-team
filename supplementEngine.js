@@ -325,7 +325,7 @@ function runJsFallbackAnalyzer(payload) {
       } else if (preferSmall && (form.includes('迷你') || form.includes('小顆') || form.includes('植物膠囊'))) {
         score += 6;
       }
-      if (monthly <= maxB / Math.max(1, matchedCategories.length)) {
+      if (budgetTier === 'under_500' && monthly <= maxB / Math.max(1, matchedCategories.length)) {
         score += 6;
       }
       const copy = { ...item, computed_score: Math.round(score * 10) / 10 };
@@ -344,40 +344,32 @@ function runJsFallbackAnalyzer(payload) {
     }
   }
 
-  // 嚴格守住 maxB 預算上限：絕不超標，優先涵蓋最多命中品類，其次總效益分最高、月費最低
+  // 嚴格守住 [minB, maxB] 預算區間：絕不超過 maxB，優先落在 >= minB 區間內，避免選 500~1200 卻推 400 元低階款
   let bestCombo = [];
-  let bestCount = 0;
-  let bestScore = -1;
-  let bestCost = Infinity;
+  let bestTuple = [-1, -1, -Infinity, -Infinity];
 
-  const searchPools = perCatScored.map(({ cat, items }) => {
-    const affordable = items.filter(it => Number(it.monthly_cost || 0) <= maxB);
-    const topSlice = affordable.slice(0, 6);
-    const cheapestSlice = [...affordable].sort((a, b) => Number(a.monthly_cost || 9999) - Number(b.monthly_cost || 9999)).slice(0, 2);
-    const seen = new Set();
-    const pool = [];
-    for (const it of [...topSlice, ...cheapestSlice]) {
-      if (!seen.has(it.id)) {
-        seen.add(it.id);
-        pool.push(it);
-      }
+  const searchPools = perCatScored.map(({ cat, items }) => ({
+    cat,
+    pool: items.filter(it => Number(it.monthly_cost || 0) <= maxB)
+  }));
+
+  function isTupleGreater(a, b) {
+    for (let i = 0; i < a.length; i++) {
+      if (a[i] !== b[i]) return a[i] > b[i];
     }
-    return { cat, pool };
-  });
+    return false;
+  }
 
   function dfsStrictBudget(idx, currentList, currentCost, currentScore) {
     if (idx === searchPools.length) {
       const cnt = currentList.length;
       if (cnt > 0) {
-        const roundedScore = Math.round(currentScore * 100) / 100;
-        const isBetter =
-          cnt > bestCount ||
-          (cnt === bestCount && roundedScore > bestScore) ||
-          (cnt === bestCount && roundedScore === bestScore && currentCost < bestCost);
-        if (isBetter) {
-          bestCount = cnt;
-          bestScore = roundedScore;
-          bestCost = currentCost;
+        const inRange = (currentCost >= minB && currentCost <= maxB) ? 1 : 0;
+        const candTuple = inRange === 1
+          ? [1, cnt, Math.round(currentScore * 100) / 100, -currentCost]
+          : [0, cnt, Math.round((currentScore + (currentCost / Math.max(1, minB)) * 12) * 100) / 100, -currentCost];
+        if (isTupleGreater(candTuple, bestTuple)) {
+          bestTuple = candTuple;
           bestCombo = [...currentList];
         }
       }
@@ -385,7 +377,7 @@ function runJsFallbackAnalyzer(payload) {
     }
 
     const remainingCats = searchPools.length - idx;
-    if (currentList.length + remainingCats < bestCount) return;
+    if (bestTuple[0] === 1 && currentList.length + remainingCats < bestTuple[1]) return;
 
     const { pool } = searchPools[idx];
     for (const cand of pool) {

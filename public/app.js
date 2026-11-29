@@ -933,14 +933,21 @@ function renderFinderResult(result) {
   const bundleIds = bundleItems.map(x => x.id);
   const skippedCats = result.skippedCategories || [];
   const closestItem = result.closestSingleItem || null;
+  const minCap = result.budgetRange?.min || 0;
   const maxCap = result.budgetRange?.max || 0;
   const hasUnlimitedCap = maxCap >= 90000;
+  const rangeText = hasUnlimitedCap
+    ? `NT$ ${minCap} 以上 / 月`
+    : (minCap > 0 ? `NT$ ${minCap} ~ ${maxCap} / 月` : `NT$ ${maxCap} 以下 / 月`);
 
   let bundleBarHtml = '';
   if (bundleItems.length > 0) {
-    const capSubNote = (!hasUnlimitedCap && skippedCats.length > 0)
-      ? `嚴格守住 NT$ ${maxCap} 月上限・保留核心 ${bundleItems.length} 款（略過超額「${skippedCats.join('、')}」）`
-      : `預算內最優組合（共 ${bundleItems.length} 款${!hasUnlimitedCap && maxCap ? `・上限 NT$ ${maxCap}/月` : ''}）`;
+    let capSubNote = `預算區間最優組合（共 ${bundleItems.length} 款・符合 ${rangeText}）`;
+    if (!hasUnlimitedCap && skippedCats.length > 0) {
+      capSubNote = `嚴格守住 ${rangeText}・保留核心 ${bundleItems.length} 款（略過超額「${skippedCats.join('、')}」）`;
+    } else if (minCap > 0 && result.bundleMonthlyCost < minCap) {
+      capSubNote = `已選所選品類頂規方案（共 ${bundleItems.length} 款・市售高規合計 NT$ ${result.bundleMonthlyCost}/月，無須硬湊至 $${minCap}）`;
+    }
     bundleBarHtml = `
       <div class="bundle-recommendation-bar" style="margin-bottom:0.85rem;">
         <div>

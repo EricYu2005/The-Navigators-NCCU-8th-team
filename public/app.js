@@ -859,12 +859,19 @@ async function handleFinderSubmit(e) {
       state.finderResult = json.data;
       renderFinderResult(json.data);
       const bundleCount = (json.data.recommendedBundle || []).length;
-      setShibaWizardMood('happy', `汪！找到囉！挑出 ${bundleCount} 款不重複高 CP 組合，快看畫面上的推薦結果！`);
+      const maxCap = json.data.budgetRange?.max || 0;
+      if (bundleCount > 0) {
+        setShibaWizardMood('happy', `汪！找到囉！嚴格控制在預算內挑出 ${bundleCount} 款高 CP 組合（月花費 $${json.data.bundleMonthlyCost}）！`);
+      } else {
+        setShibaWizardMood('listening', `汪！這個品類市售最低價超過每月 $${maxCap}，幫你守住預算不亂湊，下方列出單品供參考！`);
+      }
 
       state.shibaBubbleDismissed = false;
       const bubbleText = document.getElementById('shiba-dock-bubble-text');
       if (bubbleText) {
-        bubbleText.innerHTML = `<strong>汪！配好 ${bundleCount} 款高 CP 組合囉！</strong><span>想換條件重挑，隨時再點我對話 &rarr;</span>`;
+        bubbleText.innerHTML = bundleCount > 0
+          ? `<strong>汪！預算內配好 ${bundleCount} 款組合囉！</strong><span>想換條件重挑，隨時再點我對話 &rarr;</span>`
+          : `<strong>汪！已幫你守住預算上限！</strong><span>想調整預算或目標，隨時再點我對話 &rarr;</span>`;
       }
 
       setTimeout(() => {
@@ -891,7 +898,64 @@ function renderFinderResult(result) {
   const area = document.getElementById('finder-result-area');
   if (!area) return;
 
-  const bundleIds = (result.recommendedBundle || []).map(x => x.id);
+  const bundleItems = result.recommendedBundle || [];
+  const bundleIds = bundleItems.map(x => x.id);
+  const skippedCats = result.skippedCategories || [];
+  const closestItem = result.closestSingleItem || null;
+  const maxCap = result.budgetRange?.max || 0;
+  const hasUnlimitedCap = maxCap >= 90000;
+
+  let bundleBarHtml = '';
+  if (bundleItems.length > 0) {
+    const capSubNote = (!hasUnlimitedCap && skippedCats.length > 0)
+      ? `嚴格守住 NT$ ${maxCap} 月上限・優先保留核心 ${bundleItems.length} 款（暫略超額之「${skippedCats.join('、')}」）`
+      : `預算內最優組合（共 ${bundleItems.length} 款${!hasUnlimitedCap && maxCap ? `・上限 NT$ ${maxCap}/月` : ''}）`;
+    bundleBarHtml = `
+      <div class="bundle-recommendation-bar">
+        <div>
+          <div style="font-size:0.8rem; color:#94a3b8;">${capSubNote}</div>
+          <div style="font-size:1rem; font-weight:700; margin-top:0.15rem;">
+            ${bundleItems.map(x => `${x.brand} ${x.name}`).join(' ＋ ')}
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+          <div>
+            <span style="font-size:0.78rem; color:#cbd5e1;">組合每月總花費：</span>
+            <span class="bundle-price-tag">NT$ ${result.bundleMonthlyCost} / 月</span>
+            <span style="font-size:0.78rem; color:#94a3b8;">（每日約 $${result.bundleDailyCost}）</span>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="addBundleToWishlist([${bundleIds.join(',')}])">
+            加入清單分析
+          </button>
+        </div>
+      </div>
+    `;
+  } else {
+    const closestText = closestItem
+      ? `所選品類市售最低為「${closestItem.brand} ${closestItem.name}（NT$ ${closestItem.monthly_cost} / 月）」，可參考下方單品比較`
+      : '目前所選條件下無符合預算上限之商品';
+    bundleBarHtml = `
+      <div class="bundle-recommendation-bar">
+        <div>
+          <div style="font-size:0.8rem; color:#fbbf24;">嚴格守住 NT$ ${maxCap} / 月預算上限（不強行湊單超標）</div>
+          <div style="font-size:0.96rem; font-weight:700; margin-top:0.15rem;">
+            ${closestText}
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+          <div>
+            <span style="font-size:0.78rem; color:#cbd5e1;">預算內推薦組合：</span>
+            <span class="bundle-price-tag">0 款（NT$ 0 / 月）</span>
+          </div>
+          ${closestItem ? `
+            <button type="button" class="btn btn-outline" style="border-color:#94a3b8; color:#f8fafc;" onclick="addBundleToWishlist([${closestItem.id}])">
+              單獨評估最接近款 ($${closestItem.monthly_cost}/月)
+            </button>
+          ` : ''}
+        </div>
+      </div>
+    `;
+  }
   const reasonsHtml = (result.matchedReasons || []).map(r => `
     <div style="margin-top:0.55rem; padding:0.7rem 0.95rem; background:#F9FAFB; border-radius:12px; border:1px solid #E5E7EB; border-left:3.5px solid #1ABC9C; font-size:0.85rem;">
       <strong style="color:#0E6251;">【${r.category}｜${r.label}】挑選標準：</strong>
@@ -925,24 +989,7 @@ function renderFinderResult(result) {
         </div>
       </div>
 
-      <div class="bundle-recommendation-bar">
-        <div>
-          <div style="font-size:0.8rem; color:#94a3b8;">預算內最優組合（共 ${(result.recommendedBundle || []).length} 款）</div>
-          <div style="font-size:1rem; font-weight:700; margin-top:0.15rem;">
-            ${(result.recommendedBundle || []).map(x => `${x.brand} ${x.name}`).join(' ＋ ')}
-          </div>
-        </div>
-        <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
-          <div>
-            <span style="font-size:0.78rem; color:#cbd5e1;">組合每月總花費：</span>
-            <span class="bundle-price-tag">NT$ ${result.bundleMonthlyCost} / 月</span>
-            <span style="font-size:0.78rem; color:#94a3b8;">（每日約 $${result.bundleDailyCost}）</span>
-          </div>
-          <button type="button" class="btn btn-primary" onclick="addBundleToWishlist([${bundleIds.join(',')}])">
-            加入清單分析
-          </button>
-        </div>
-      </div>
+      ${bundleBarHtml}
 
       ${comparisonsHtml}
     </div>

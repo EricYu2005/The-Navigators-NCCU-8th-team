@@ -260,6 +260,8 @@ function runJsFallbackAnalyzer(payload) {
   // Finder fallback
   const freeText = (payload.freeText || '').trim();
   const goals = payload.goals || [];
+  const diet = payload.diet || 'all';
+  const formPref = payload.formPref || 'all';
   const budgetTier = payload.budgetTier || '1200_2000';
   const supplements = payload.supplements || [];
   const budgetLimits = {
@@ -300,24 +302,143 @@ function runJsFallbackAnalyzer(payload) {
     );
   }
 
-  let runningCost = 0;
-  const recommendedBundle = [];
-  const categoryComparisons = [];
+  const isVegan = (diet === 'vegan') || freeText.includes('吃素') || freeText.includes('素食');
+  const avoidCapsule = (formPref === 'powder') || freeText.includes('不會吞') || freeText.includes('吞嚥');
+  const preferSmall = (formPref === 'small');
+
+  const perCatScored = [];
+  const allCandidatesFlat = [];
 
   for (const cat of matchedCategories) {
-    const items = supplements
-      .filter(s => s.category === cat)
-      .sort((a, b) => Number(b.value_score || 0) - Number(a.value_score || 0));
-    if (items.length > 0) {
-      let picked = items.find(it => runningCost + Number(it.monthly_cost || 0) <= maxB) || items[items.length - 1];
-      runningCost += Number(picked.monthly_cost || 0);
-      recommendedBundle.push(picked);
-      categoryComparisons.push({ category: cat, topPickId: picked.id, products: items });
+    let catItems = supplements.filter(s => s.category === cat);
+    if (isVegan) {
+      const veganItems = catItems.filter(s => s.is_vegan);
+      if (veganItems.length > 0) catItems = veganItems;
+    }
+
+    const scoredItems = catItems.map(item => {
+      let score = Number(item.value_score || 80);
+      const monthly = Number(item.monthly_cost || (Number(item.daily_cost || 20) * 30));
+      const form = item.dosage_form || '';
+      if (avoidCapsule && (form.includes('粉') || form.includes('飲') || form.includes('液'))) {
+        score += 8;
+      } else if (preferSmall && (form.includes('迷你') || form.includes('小顆') || form.includes('植物膠囊'))) {
+        score += 6;
+      }
+      if (monthly <= maxB / Math.max(1, matchedCategories.length)) {
+        score += 6;
+      }
+      const copy = { ...item, computed_score: Math.round(score * 10) / 10 };
+      allCandidatesFlat.push(copy);
+      return copy;
+    });
+
+    scoredItems.sort((a, b) => {
+      if (b.computed_score !== a.computed_score) return b.computed_score - a.computed_score;
+      if (Number(a.daily_cost || 999) !== Number(b.daily_cost || 999)) return Number(a.daily_cost || 999) - Number(b.daily_cost || 999);
+      return Number(a.monthly_cost || 9999) - Number(b.monthly_cost || 9999);
+    });
+
+    if (scoredItems.length > 0) {
+      perCatScored.push({ cat, items: scoredItems });
     }
   }
 
+  // 嚴格守住 maxB 預算上限：絕不超標，優先涵蓋最多命中品類，其次總效益分最高、月費最低
+  let bestCombo = [];
+  let bestCount = 0;
+  let bestScore = -1;
+  let bestCost = Infinity;
+
+  const searchPools = perCatScored.map(({ cat, items }) => {
+    const affordable = items.filter(it => Number(it.monthly_cost || 0) <= maxB);
+    const topSlice = affordable.slice(0, 6);
+    const cheapestSlice = [...affordable].sort((a, b) => Number(a.monthly_cost || 9999) - Number(b.monthly_cost || 9999)).slice(0, 2);
+    const seen = new Set();
+    const pool = [];
+    for (const it of [...topSlice, ...cheapestSlice]) {
+      if (!seen.has(it.id)) {
+        seen.add(it.id);
+        pool.push(it);
+      }
+    }
+    return { cat, pool };
+  });
+
+  function dfsStrictBudget(idx, currentList, currentCost, currentScore) {
+    if (idx === searchPools.length) {
+      const cnt = currentList.length;
+      if (cnt > 0) {
+        const roundedScore = Math.round(currentScore * 100) / 100;
+        const isBetter =
+          cnt > bestCount ||
+          (cnt === bestCount && roundedScore > bestScore) ||
+          (cnt === bestCount && roundedScore === bestScore && currentCost < bestCost);
+        if (isBetter) {
+          bestCount = cnt;
+          bestScore = roundedScore;
+          bestCost = currentCost;
+          bestCombo = [...currentList];
+        }
+      }
+      return;
+    }
+
+    const remainingCats = searchPools.length - idx;
+    if (currentList.length + remainingCats < bestCount) return;
+
+    const { pool } = searchPools[idx];
+    for (const cand of pool) {
+      const mCost = Number(cand.monthly_cost || 0);
+      if (currentCost + mCost <= maxB) {
+        currentList.push(cand);
+        dfsStrictBudget(idx + 1, currentList, currentCost + mCost, currentScore + cand.computed_score);
+        currentList.pop();
+      }
+    }
+    dfsStrictBudget(idx + 1, currentList, currentCost, currentScore);
+  }
+
+  dfsStrictBudget(0, [], 0, 0);
+
+  const recommendedBundle = bestCombo;
+  const runningCost = recommendedBundle.reduce((sum, x) => sum + Number(x.monthly_cost || 0), 0);
+  const pickedByCat = new Map(recommendedBundle.map(x => [x.category, x]));
+  const skippedCategories = perCatScored.filter(p => !pickedByCat.has(p.cat)).map(p => p.cat);
+
+  let closestSingleItem = null;
+  if (recommendedBundle.length === 0 && allCandidatesFlat.length > 0) {
+    closestSingleItem = [...allCandidatesFlat].sort((a, b) => {
+      const diff = Number(a.monthly_cost || 99999) - Number(b.monthly_cost || 99999);
+      return diff !== 0 ? diff : b.computed_score - a.computed_score;
+    })[0];
+  }
+
+  const categoryComparisons = perCatScored.map(({ cat, items }) => {
+    const picked = pickedByCat.get(cat);
+    return {
+      category: cat,
+      topPickId: picked ? picked.id : null,
+      products: items
+    };
+  });
+
+  const moneySavingTips = [];
+  if (recommendedBundle.length === 0 && closestSingleItem) {
+    moneySavingTips.push(
+      `您勾選的保養類別市售最低月費為 NT$ ${Math.round(Number(closestSingleItem.monthly_cost || 0))}（${closestSingleItem.brand} ${closestSingleItem.name}），超過您設定的 NT$ ${maxB} 月預算上限，系統已嚴格把關不強行湊單，您可參考下方單品評估。`
+    );
+  } else if (skippedCategories.length > 0) {
+    moneySavingTips.push(
+      `為嚴格守住每月 NT$ ${maxB} 預算上限，系統優先為您保留最核心的 ${recommendedBundle.length} 款組合（共 NT$ ${Math.round(runningCost)}/月），暫不將超額的「${skippedCategories.join('、')}」塞入清單。`
+    );
+  }
+  moneySavingTips.push('買保健品請看「每日實際花費」與「有效成分達標率」，單盒便宜但有效濃度過低的商品反而最花冤枉錢。');
+
   return {
     matchedCategories,
+    skippedCategories,
+    closestSingleItem,
     extractedKeywords,
     matchedReasons,
     budgetRange: { min: minB, max: maxB, tier: budgetTier },
@@ -325,7 +446,7 @@ function runJsFallbackAnalyzer(payload) {
     bundleMonthlyCost: Math.round(runningCost),
     bundleDailyCost: Math.round(runningCost / 30),
     categoryComparisons,
-    moneySavingTips: ['買保健品請看「每日實際花費」與「有效成分達標率」，單盒便宜但有效濃度過低的商品反而最花冤枉錢。']
+    moneySavingTips
   };
 }
 
@@ -453,20 +574,33 @@ async function evaluateFinderSolution({ freeText, goals, diet, formPref, budgetT
     above_3000: '每月 NT$ 3,000 以上'
   };
 
+  const bundleItems = pyResult.recommendedBundle || [];
+  const skippedCats = pyResult.skippedCategories || [];
+  const closestItem = pyResult.closestSingleItem || null;
+  const maxBudgetNum = pyResult.budgetRange?.max || 2000;
+
   const userPrompt = `
 消費者自述狀況：${freeText || '未填寫自由文字，僅勾選項目'}
 命中保養類別：${(pyResult.matchedCategories || []).join('、')}
 飲食偏好：${diet === 'vegan' ? '素食' : '一般飲食'}
-每月預算區間：${budgetLabels[budgetTier] || budgetTier}
+每月預算區間：${budgetLabels[budgetTier] || budgetTier}（嚴格上限 NT$ ${maxBudgetNum}/月）
 系統精算推薦組合總月費：NT$ ${pyResult.bundleMonthlyCost}/月
-推薦商品：${(pyResult.recommendedBundle || []).map(x => `${x.brand} ${x.name} ($${x.monthly_cost}/月)`).join('、')}
+推薦商品：${bundleItems.length > 0 ? bundleItems.map(x => `${x.brand} ${x.name} ($${x.monthly_cost}/月)`).join('、') : '無（因勾選類別市售最低月費皆超過預算上限）'}
+${skippedCats.length > 0 ? `為守住預算上限而暫緩納入之類別：${skippedCats.join('、')}` : ''}
 `;
 
   const llmAdvice = await callStrictLLM(systemPrompt, userPrompt, 7000);
 
-  const defaultSummary = freeText
-    ? `根據您描述的「${freeText.slice(0, 38)}${freeText.length > 38 ? '...' : ''}」，系統為您鎖定【${(pyResult.matchedCategories || []).join('＋')}】作為核心保養方案。在您的預算區間（${budgetLabels[budgetTier] || ''}）內，我們篩選出有效成分達標且每日單價最合理的跨品牌組合，每月合計僅需 NT$ ${pyResult.bundleMonthlyCost}（平均每天 NT$ ${pyResult.bundleDailyCost}）。`
-    : `根據您選擇的保養目標【${(pyResult.matchedCategories || []).join('＋')}】與預算設定（${budgetLabels[budgetTier] || ''}），我們從各品牌中挑出有效濃度最高、無多餘添加物且每元效益比最划算的方案，每月總花費約 NT$ ${pyResult.bundleMonthlyCost}。`;
+  let defaultSummary = '';
+  if (bundleItems.length === 0 && closestItem) {
+    defaultSummary = `您選擇的【${(pyResult.matchedCategories || []).join('＋')}】在市面上最低月費約為 NT$ ${Math.round(Number(closestItem.monthly_cost || 0))}（${closestItem.brand} ${closestItem.name}），超過您設定的每月 NT$ ${maxBudgetNum} 上限。為嚴格替您守住預算，系統不強行湊單，建議可參考下方最接近預算的單品或先從天然飲食補充。`;
+  } else if (freeText) {
+    const skipNote = skippedCats.length > 0 ? `（為守住預算上限，暫不納入超額的「${skippedCats.join('、')}」）` : '';
+    defaultSummary = `根據您描述的「${freeText.slice(0, 38)}${freeText.length > 38 ? '...' : ''}」，在您的預算上限（${budgetLabels[budgetTier] || ''}）內，系統優先篩選出有效成分達標且單價合理的組合，每月合計 NT$ ${pyResult.bundleMonthlyCost}（平均每天 NT$ ${pyResult.bundleDailyCost}）${skipNote}。`;
+  } else {
+    const skipNote = skippedCats.length > 0 ? `，並先略過會超出預算的「${skippedCats.join('、')}」` : '';
+    defaultSummary = `根據您選擇的保養目標與預算上限（${budgetLabels[budgetTier] || ''}），系統嚴格在預算內挑出每元效益比最划算的 ${bundleItems.length} 款方案${skipNote}，每月總花費 NT$ ${pyResult.bundleMonthlyCost}。`;
+  }
 
   const defaultDontWaste = (pyResult.moneySavingTips && pyResult.moneySavingTips[0])
     || '不需要購買單盒看似便宜但有效成分濃度過低、或是添加大量果汁粉與賦形劑的商品；先從最核心的 1~2 項足量補充即可。';

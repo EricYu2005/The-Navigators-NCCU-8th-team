@@ -136,11 +136,11 @@ def analyze_finder(payload):
     # 檢查素食或特殊需求關鍵字
     is_vegan = (diet == "vegan") or ("吃素" in free_text) or ("素食" in free_text)
     avoid_capsule = (form_pref == "powder") or ("不會吞" in free_text) or ("吞嚥" in free_text)
+    prefer_small = (form_pref == "small")
 
-    # 2. 為每個命中的類別挑選並評分各品牌商品
-    category_comparisons = []
-    recommended_bundle = []
-    running_monthly_cost = 0
+    # 2. 為每個命中的類別評分各品牌商品，並嚴格在 max_budget 上限內求最佳組合
+    per_cat_scored = []
+    all_candidates_flat = []
 
     for cat in matched_categories:
         cat_items = [s for s in supplements if s.get("category") == cat]
@@ -149,58 +149,113 @@ def analyze_finder(payload):
             if vegan_items:
                 cat_items = vegan_items
 
-        # 依據綜合效益分數 (value_score) 與每日成本排序
         scored_items = []
         for item in cat_items:
             score = float(item.get("value_score") or 80)
             monthly = float(item.get("monthly_cost") or (float(item.get("daily_cost") or 20) * 30))
-            if avoid_capsule and ("粉" in (item.get("dosage_form") or "") or "小顆" in (item.get("dosage_form") or "")):
+            dosage_form = item.get("dosage_form") or ""
+            if avoid_capsule and ("粉" in dosage_form or "飲" in dosage_form or "液" in dosage_form):
                 score += 8
+            elif prefer_small and ("迷你" in dosage_form or "小顆" in dosage_form or "植物膠囊" in dosage_form):
+                score += 6
             # 預算親和度加權
             if monthly <= max_budget / max(1, len(matched_categories)):
                 score += 6
             item_copy = dict(item)
             item_copy["computed_score"] = round(score, 1)
             scored_items.append(item_copy)
+            all_candidates_flat.append(item_copy)
 
-        scored_items.sort(key=lambda x: (-x["computed_score"], float(x.get("daily_cost") or 999)))
-
+        scored_items.sort(key=lambda x: (-x["computed_score"], float(x.get("daily_cost") or 999), float(x.get("monthly_cost") or 9999)))
         if scored_items:
-            # 挑選符合剩餘預算的最佳單品加入推薦方案組合
-            picked = None
-            for candidate in scored_items:
-                m_cost = float(candidate.get("monthly_cost") or 0)
-                if running_monthly_cost + m_cost <= max_budget:
-                    picked = candidate
-                    break
-            if not picked:
-                # 挑選該類別中月花費最親民且及格的款式
-                affordable = sorted(scored_items, key=lambda x: float(x.get("monthly_cost") or 9999))
-                picked = affordable[0]
+            per_cat_scored.append((cat, scored_items))
 
-            if picked:
-                running_monthly_cost += float(picked.get("monthly_cost") or 0)
-                recommended_bundle.append(picked)
+    # 嚴格預算上限最佳化：絕不超過 max_budget，優先涵蓋最多命中品類，其次總效益分最高、月費最低
+    best_combo = []
+    best_tuple = (0, -1.0, 0.0)
 
-            category_comparisons.append({
-                "category": cat,
-                "topPickId": picked.get("id") if picked else None,
-                "products": scored_items
-            })
+    # 每個品類僅取前 6 高分 + 最便宜 2 款參與組合搜尋，確保極速運算
+    search_pools = []
+    for cat, items in per_cat_scored:
+        affordable_in_cat = [it for it in items if float(it.get("monthly_cost") or 0) <= max_budget]
+        top_slice = affordable_in_cat[:6]
+        cheapest_slice = sorted(affordable_in_cat, key=lambda x: float(x.get("monthly_cost") or 9999))[:2]
+        seen_ids = set()
+        merged_pool = []
+        for it in top_slice + cheapest_slice:
+            iid = it.get("id")
+            if iid not in seen_ids:
+                seen_ids.add(iid)
+                merged_pool.append(it)
+        search_pools.append((cat, merged_pool))
+
+    def dfs_strict_budget(idx, current_list, current_cost, current_score):
+        nonlocal best_combo, best_tuple
+        if idx == len(search_pools):
+            cand_tuple = (len(current_list), round(current_score, 2), -current_cost)
+            if len(current_list) > 0 and cand_tuple > best_tuple:
+                best_tuple = cand_tuple
+                best_combo = list(current_list)
+            return
+
+        remaining_cats = len(search_pools) - idx
+        if len(current_list) + remaining_cats < best_tuple[0]:
+            return
+
+        _, pool = search_pools[idx]
+        # 選項 A：在此品類挑一款不超標的商品
+        for candidate in pool:
+            m_cost = float(candidate.get("monthly_cost") or 0)
+            if current_cost + m_cost <= max_budget:
+                current_list.append(candidate)
+                dfs_strict_budget(idx + 1, current_list, current_cost + m_cost, current_score + candidate["computed_score"])
+                current_list.pop()
+
+        # 選項 B：略過此品類以守住預算上限
+        dfs_strict_budget(idx + 1, current_list, current_cost, current_score)
+
+    dfs_strict_budget(0, [], 0.0, 0.0)
+
+    recommended_bundle = best_combo
+    running_monthly_cost = sum(float(x.get("monthly_cost") or 0) for x in recommended_bundle)
+    picked_by_cat = {x.get("category"): x for x in recommended_bundle}
+    skipped_categories = [cat for cat, _ in per_cat_scored if cat not in picked_by_cat]
+
+    closest_single_item = None
+    if not recommended_bundle and all_candidates_flat:
+        closest_single_item = min(all_candidates_flat, key=lambda x: (float(x.get("monthly_cost") or 99999), -x["computed_score"]))
+
+    category_comparisons = []
+    for cat, scored_items in per_cat_scored:
+        picked_in_cat = picked_by_cat.get(cat)
+        category_comparisons.append({
+            "category": cat,
+            "topPickId": picked_in_cat.get("id") if picked_in_cat else None,
+            "products": scored_items
+        })
 
     # 3. 產生不要亂花錢的良心省錢提醒
     money_saving_tips = []
+    if not recommended_bundle and closest_single_item:
+        c_cost = int(round(float(closest_single_item.get("monthly_cost") or 0)))
+        money_saving_tips.append(
+            f"您勾選的保養類別市售最低月費為 NT$ {c_cost}（{closest_single_item.get('brand')} {closest_single_item.get('name')}），超過您設定的 NT$ {max_budget} 月預算上限，系統已嚴格把關不強行湊單，您可參考下方單品評估。"
+        )
+    elif skipped_categories:
+        money_saving_tips.append(
+            f"為嚴格守住每月 NT$ {max_budget} 預算上限，系統優先為您保留最核心的 {len(recommended_bundle)} 款組合（共 NT$ {int(round(running_monthly_cost))}/月），暫不將超額的「{'、'.join(skipped_categories)}」塞入清單。"
+        )
     if "葉黃素" in matched_categories:
         money_saving_tips.append("葉黃素屬於脂溶性營養素，體內累積需 3~6 個月，每日補充 6~10mg 游離型即足夠，不必買標榜 30mg 卻賣兩三千元的高溢價商品。")
     if "魚油" in matched_categories:
         money_saving_tips.append("買魚油別看單盒總價，請看「每 1000mg Omega-3 實際要花幾元」。濃度低於 50% 的魚油有一半以上是無效油脂，不建議購買。")
     if "膠原蛋白" in matched_categories and "B群" not in matched_categories:
         money_saving_tips.append("若日常飲食維生素 C 攝取不足（少吃芭樂、奇異果），單吃膠原蛋白粉吸收合成率有限，可從天然蔬果補足維生素 C。")
-    if running_monthly_cost > max_budget:
-        money_saving_tips.append(f"由於您勾選了 {len(matched_categories)} 項保養目標，若全數買齊每月約需 NT$ {int(running_monthly_cost)}，建議先從排名第 1 的核心困擾開始補充即可。")
 
     return {
         "matchedCategories": matched_categories,
+        "skippedCategories": skipped_categories,
+        "closestSingleItem": closest_single_item,
         "extractedKeywords": list(dict.fromkeys(extracted_keywords)),
         "matchedReasons": matched_reasons,
         "budgetRange": {"min": min_budget, "max": max_budget, "tier": budget_tier},

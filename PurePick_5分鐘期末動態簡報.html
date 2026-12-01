@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-deck-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>好選保健 PurePick｜5 分鐘期末精簡動態簡報</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       PurePick 5-Minute Keynote Deck — Editorial Warmth × Clinical Precision
+       ========================================================================= */
+    :root {
+      --bg-canvas: #FFFDF7;
+      --bg-canvas-2: #FEF7E8;
+      --bg-surface: rgba(255, 255, 255, 0.86);
+      --bg-surface-solid: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --border-soft: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+
+      --ink-primary: #111827;
+      --ink-secondary: #374151;
+      --ink-muted: #64748B;
+
+      --orange: #F97316;
+      --orange-deep: #EA580C;
+      --orange-soft: rgba(249, 115, 22, 0.11);
+      --orange-border: rgba(249, 115, 22, 0.3);
+
+      --teal: #14B8A6;
+      --teal-deep: #0F766E;
+      --teal-soft: rgba(20, 184, 166, 0.12);
+      --teal-border: rgba(20, 184, 166, 0.34);
+
+      --blue: #2563EB;
+      --blue-soft: rgba(37, 99, 235, 0.1);
+      --rose: #E11D48;
+      --rose-soft: rgba(225, 29, 72, 0.1);
+
+      --shadow-card: 0 18px 45px rgba(15, 23, 42, 0.07);
+      --shadow-float: 0 12px 32px rgba(15, 23, 42, 0.12);
+      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-deck-theme="dark"] {
+      --bg-canvas: #090E1A;
+      --bg-canvas-2: #111827;
+      --bg-surface: rgba(17, 24, 39, 0.84);
+      --bg-surface-solid: #131C2E;
+      --bg-subtle: rgba(30, 41, 59, 0.7);
+      --border-soft: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.25);
+
+      --ink-primary: #F8FAFC;
+      --ink-secondary: #CBD5E1;
+      --ink-muted: #94A3B8;
+
+      --orange-soft: rgba(249, 115, 22, 0.16);
+      --teal-soft: rgba(20, 184, 166, 0.16);
+      --blue-soft: rgba(59, 130, 246, 0.18);
+      --rose-soft: rgba(244, 63, 94, 0.18);
+
+      --shadow-card: 0 22px 54px rgba(0, 0, 0, 0.45);
+      --shadow-float: 0 14px 36px rgba(0, 0, 0, 0.6);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    /* Ambient Kinetic Background */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: radial-gradient(circle at 12% 18%, var(--bg-canvas) 0%, var(--bg-canvas-2) 100%);
+      transition: background 450ms ease;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(78px);
+      opacity: 0.42;
+      animation: orbFloat 16s ease-in-out infinite alternate;
+    }
+
+    html[data-deck-theme="dark"] .ambient-orb {
+      opacity: 0.26;
+    }
+
+    .orb-1 {
+      width: 46vw;
+      height: 46vw;
+      top: -16vw;
+      right: -12vw;
+      background: radial-gradient(circle, rgba(249, 115, 22, 0.32) 0%, rgba(251, 191, 36, 0.08) 70%, transparent 100%);
+    }
+
+    .orb-2 {
+      width: 42vw;
+      height: 42vw;
+      bottom: -16vw;
+      left: -10vw;
+      background: radial-gradient(circle, rgba(20, 184, 166, 0.28) 0%, rgba(59, 130, 246, 0.08) 70%, transparent 100%);
+      animation-delay: -6s;
+      animation-duration: 20s;
+    }
+
+    .ambient-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
+    }
+
+    html[data-deck-theme="dark"] .ambient-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-3.5vw, 3vw) scale(1.08); }
+    }
+
+    /* Top Hairline Progress Bar */
+    .top-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: rgba(148, 163, 184, 0.16);
+      z-index: 100;
+    }
+
+    .top-progress-fill {
+      height: 100%;
+      width: 14.3%;
+      background: linear-gradient(90deg, var(--orange) 0%, var(--teal) 100%);
+      transition: width 500ms var(--ease-out-expo);
+      border-radius: 0 99px 99px 0;
+    }
+
+    /* Persistent Minimal Brand Watermark */
+    .deck-brand-pill {
+      position: fixed;
+      top: 22px;
+      left: 32px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px 6px 8px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      cursor: pointer;
+      transition: transform 200ms ease;
+    }
+
+    .deck-brand-pill:hover { transform: translateY(-1px); }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #1ABC9C 0%, #3B82F6 100%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(26, 188, 156, 0.32);
+    }
+
+    .brand-icon svg {
+      width: 16px;
+      height: 16px;
+      stroke: #FFFFFF;
+      stroke-width: 2.3;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .brand-label {
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+    }
+
+    .brand-label span {
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-left: 6px;
+      font-size: 0.78rem;
+    }
+
+    /* Chapter + Pacing Pill (Top Right) */
+    .deck-chapter-pill {
+      position: fixed;
+      top: 24px;
+      right: 32px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      backdrop-filter: blur(12px);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .chapter-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    /* Main Stage */
+    .deck-stage {
+      position: relative;
+      z-index: 10;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 82px clamp(28px, 6vw, 96px) 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate3d(56px, 0, 0) scale(0.985);
+      transition:
+        opacity 520ms var(--ease-out-expo),
+        transform 580ms var(--ease-out-expo),
+        visibility 520ms linear;
+    }
+
+    .slide.is-prev {
+      transform: translate3d(-56px, 0, 0) scale(0.985);
+    }
+
+    .slide.is-active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .slide-inner {
+      width: 100%;
+      max-width: 1180px;
+      max-height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Staggered Entrance Choreography */
+    .slide [data-stagger] {
+      opacity: 0;
+      transform: translateY(22px);
+      transition:
+        opacity 560ms var(--ease-out-expo),
+        transform 620ms var(--ease-out-expo);
+    }
+
+    .slide.is-active [data-stagger] {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .slide.is-active [data-stagger="1"] { transition-delay: 60ms; }
+    .slide.is-active [data-stagger="2"] { transition-delay: 140ms; }
+    .slide.is-active [data-stagger="3"] { transition-delay: 220ms; }
+    .slide.is-active [data-stagger="4"] { transition-delay: 310ms; }
+    .slide.is-active [data-stagger="5"] { transition-delay: 400ms; }
+
+    /* Typography */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--orange-deep);
+      margin-bottom: 14px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 3.5px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--orange) 0%, var(--teal) 100%);
+    }
+
+    .serif-display {
+      font-family: 'Playfair Display', 'Noto Sans TC', Georgia, serif;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title {
+      font-size: clamp(3rem, 6.8vw, 5.8rem);
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      color: var(--ink-primary);
+    }
+
+    .slide-h2 {
+      font-size: clamp(1.9rem, 3.5vw, 2.95rem);
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+    }
+
+    .slide-lead {
+      font-size: clamp(1rem, 1.55vw, 1.24rem);
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .accent-orange { color: var(--orange-deep); }
+    .accent-teal { color: var(--teal-deep); }
+    html[data-deck-theme="dark"] .accent-teal { color: #2DD4BF; }
+    html[data-deck-theme="dark"] .accent-orange { color: #FB923C; }
+
+    .glass-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(14px);
+    }
+
+    /* SLIDE 1: COVER */
+    .cover-layout {
+      display: grid;
+      grid-template-columns: 1.32fr 0.88fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .cover-bar {
+      width: 64px;
+      height: 6px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--orange) 0%, var(--teal) 100%);
+      margin: 26px 0 22px;
+    }
+
+    .cover-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-keynote {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--orange) 0%, var(--orange-deep) 100%);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(249, 115, 22, 0.34);
+      transition: transform 220ms var(--ease-out-expo), box-shadow 220ms ease;
+    }
+
+    .btn-keynote:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(249, 115, 22, 0.42);
+    }
+
+    .btn-keynote.teal {
+      background: linear-gradient(135deg, #14B8A6 0%, #0F766E 100%);
+      box-shadow: 0 12px 28px rgba(20, 184, 166, 0.34);
+    }
+
+    .kbd-hint {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: 6px;
+      background: var(--bg-surface-solid);
+      border: 1px solid var(--border-strong);
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--ink-secondary);
+      box-shadow: 0 2px 0 var(--border-soft);
+    }
+
+    .cover-visual-card {
+      padding: 32px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, var(--bg-surface-solid) 0%, var(--teal-soft) 100%);
+      border: 1px solid var(--teal-border);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .cover-pill-emblem {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #1ABC9C 0%, #3B82F6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 32px rgba(26, 188, 156, 0.35);
+      animation: gentleBob 4.2s ease-in-out infinite;
+    }
+
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .cover-mini-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .mini-stat-box {
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+    }
+
+    .mini-stat-num {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--teal-deep);
+    }
+
+    html[data-deck-theme="dark"] .mini-stat-num { color: #5EEAD4; }
+
+    .mini-stat-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* SLIDE 2: PLATFORM PAIN -> SOLUTION MATRIX */
+    .tag-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 14px 0 24px;
+    }
+
+    .brand-tag {
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid rgba(37, 99, 235, 0.22);
+    }
+
+    html[data-deck-theme="dark"] .brand-tag { color: #93C5FD; }
+
+    .matrix-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .matrix-row {
+      display: grid;
+      grid-template-columns: 0.9fr auto 1.4fr;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 24px;
+      border-radius: 18px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      transition: transform 220ms var(--ease-out-expo), border-color 220ms ease, box-shadow 220ms ease;
+    }
+
+    .matrix-row:hover,
+    .matrix-row.is-selected {
+      transform: translateX(6px);
+      border-color: var(--teal);
+      box-shadow: 0 14px 32px rgba(20, 184, 166, 0.14);
+    }
+
+    .pain-cell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .pain-x {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--orange-soft);
+      color: var(--orange-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .matrix-arrow {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--teal);
+    }
+
+    .sol-cell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .sol-name {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--teal-deep);
+    }
+
+    html[data-deck-theme="dark"] .sol-name { color: #5EEAD4; }
+
+    .sol-detail-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal-deep);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    html[data-deck-theme="dark"] .sol-detail-pill { color: #99F6E4; }
+
+    .matrix-live-note {
+      margin-top: 16px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, var(--teal-soft) 0%, var(--orange-soft) 100%);
+      border: 1px solid var(--teal-border);
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* SLIDE 3: PROGRAMS */
+    .programs-header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .billing-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+    }
+
+    .billing-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background 200ms ease, color 200ms ease;
+    }
+
+    .billing-btn.active {
+      background: linear-gradient(135deg, var(--orange) 0%, var(--orange-deep) 100%);
+      color: #FFFFFF;
+    }
+
+    .programs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 0.65fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .plan-card {
+      display: flex;
+      flex-direction: column;
+      border-radius: 24px;
+      padding: 26px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+    }
+
+    .plan-card.is-pro {
+      border-color: var(--orange);
+      background: linear-gradient(160deg, var(--bg-surface-solid) 0%, var(--orange-soft) 100%);
+    }
+
+    .plan-pill {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 7px 20px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      background: linear-gradient(135deg, #64748B 0%, #334155 100%);
+      margin-bottom: 14px;
+    }
+
+    .plan-card.is-pro .plan-pill {
+      background: linear-gradient(135deg, var(--orange) 0%, var(--orange-deep) 100%);
+      box-shadow: 0 8px 20px rgba(249, 115, 22, 0.3);
+    }
+
+    .plan-price-line {
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: var(--ink-primary);
+      margin-bottom: 16px;
+    }
+
+    .plan-price-line small {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .plan-ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .plan-ul li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      line-height: 1.45;
+    }
+
+    .plan-ul li::before {
+      content: "✓";
+      color: var(--teal);
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .plan-card.is-pro .plan-ul li::before { color: var(--orange-deep); }
+
+    .qr-live-card {
+      border-radius: 24px;
+      padding: 22px 18px;
+      background: var(--bg-surface-solid);
+      border: 1.5px solid var(--teal-border);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .qr-frame {
+      padding: 10px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    }
+
+    .qr-frame img {
+      display: block;
+      width: 148px;
+      height: 148px;
+    }
+
+    /* SLIDE 4: MVP OVERVIEW */
+    .mvp-two-phase {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 28px;
+    }
+
+    .phase-card {
+      position: relative;
+      border-radius: 24px;
+      padding: 32px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    .phase-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--teal) 0%, #3B82F6 100%);
+    }
+
+    .phase-card.phase-2::before {
+      background: linear-gradient(90deg, var(--orange) 0%, #F59E0B 100%);
+    }
+
+    .phase-status {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--teal-soft);
+      color: var(--teal-deep);
+    }
+
+    .phase-card.phase-2 .phase-status {
+      background: var(--orange-soft);
+      color: var(--orange-deep);
+    }
+
+    html[data-deck-theme="dark"] .phase-status { color: #5EEAD4; }
+    html[data-deck-theme="dark"] .phase-card.phase-2 .phase-status { color: #FB923C; }
+
+    /* SLIDE 5: MVP PHASE 1 */
+    .phase1-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.15fr;
+      gap: 28px;
+      margin-top: 22px;
+      align-items: stretch;
+    }
+
+    .funnel-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .funnel-step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 18px;
+      border-radius: 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+    }
+
+    .funnel-step strong {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--teal-deep);
+    }
+
+    html[data-deck-theme="dark"] .funnel-step strong { color: #5EEAD4; }
+
+    .kpi-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .kpi-box {
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, var(--orange-soft) 0%, var(--bg-surface-solid) 100%);
+      border: 1px solid var(--orange-border);
+    }
+
+    .kpi-box.teal {
+      background: linear-gradient(145deg, var(--teal-soft) 0%, var(--bg-surface-solid) 100%);
+      border-color: var(--teal-border);
+    }
+
+    .kpi-big {
+      font-size: clamp(1.9rem, 3vw, 2.5rem);
+      font-weight: 900;
+      color: var(--orange-deep);
+      line-height: 1.1;
+    }
+
+    .kpi-box.teal .kpi-big { color: var(--teal-deep); }
+    html[data-deck-theme="dark"] .kpi-big { color: #FB923C; }
+    html[data-deck-theme="dark"] .kpi-box.teal .kpi-big { color: #5EEAD4; }
+
+    .case-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .case-tab {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 200ms ease;
+    }
+
+    .case-tab.active {
+      background: var(--ink-primary);
+      color: var(--bg-canvas);
+      border-color: var(--ink-primary);
+    }
+
+    .case-meter-track {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+      overflow: hidden;
+      margin: 12px 0 8px;
+    }
+
+    .case-meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--orange) 0%, var(--rose) 100%);
+      transition: width 550ms var(--ease-out-expo);
+    }
+
+    /* SLIDE 6: MVP PHASE 2 */
+    .p2-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin: 24px 0 20px;
+    }
+
+    .p2-card {
+      padding: 24px;
+      border-radius: 22px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .p2-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--orange-soft);
+      color: var(--orange-deep);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .cost-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding: 18px 26px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      color: #F8FAFC;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* SLIDE 7: CLOSING */
+    .closing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .closing-url {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border-radius: 14px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--teal-border);
+      color: var(--teal-deep);
+      font-weight: 800;
+      text-decoration: none;
+      margin-top: 18px;
+      transition: transform 200ms ease, box-shadow 200ms ease;
+    }
+
+    html[data-deck-theme="dark"] .closing-url { color: #5EEAD4; }
+
+    .closing-url:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(20, 184, 166, 0.2);
+    }
+
+    /* BOTTOM PRESENTER DOCK + 5-MIN TIMER */
+    .presenter-dock {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow-float);
+    }
+
+    .dock-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      transition: background 180ms ease;
+    }
+
+    .dock-btn:hover { background: var(--bg-subtle); }
+    .dock-btn:disabled { opacity: 0.35; cursor: default; }
+
+    .dock-counter {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--ink-secondary);
+      padding: 0 6px;
+      font-variant-numeric: tabular-nums;
+      min-width: 58px;
+      text-align: center;
+    }
+
+    .dock-timer {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 200ms ease, border-color 200ms ease, color 200ms ease;
+    }
+
+    .dock-timer.is-running {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal-deep);
+    }
+
+    .dock-timer.is-warning {
+      background: var(--rose-soft);
+      border-color: var(--rose);
+      color: var(--rose);
+    }
+
+    html[data-deck-theme="dark"] .dock-timer.is-running { color: #5EEAD4; }
+
+    .dock-sep {
+      width: 1px;
+      height: 18px;
+      background: var(--border-strong);
+      margin: 0 2px;
+    }
+
+    /* Overview Modal */
+    .overview-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(9, 14, 26, 0.72);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 36px;
+    }
+
+    .overview-modal.is-open { display: flex; }
+
+    .overview-panel {
+      width: 100%;
+      max-width: 880px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--bg-surface-solid);
+      border-radius: 26px;
+      padding: 28px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.38);
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .overview-tile {
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-soft);
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 180ms ease, border-color 180ms ease;
+    }
+
+    .overview-tile:hover,
+    .overview-tile.is-current {
+      transform: translateY(-2px);
+      border-color: var(--orange);
+    }
+
+    .overview-tile-num {
+      font-size: 0.74rem;
+      font-weight: 900;
+      color: var(--orange-deep);
+      margin-bottom: 6px;
+    }
+
+    .overview-tile-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.35;
+    }
+
+    @media (max-width: 980px) {
+      .slide {
+        padding: 74px 20px 84px;
+        overflow-y: auto;
+        align-items: flex-start;
+      }
+      .cover-layout,
+      .programs-grid,
+      .mvp-two-phase,
+      .phase1-grid,
+      .p2-grid,
+      .closing-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .matrix-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .matrix-arrow { display: none; }
+      .deck-chapter-pill { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Background -->
+  <div class="ambient-bg">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- Top Progress Bar -->
+  <div class="top-progress-track">
+    <div class="top-progress-fill" id="progress-fill"></div>
+  </div>
+
+  <!-- Brand Pill -->
+  <div class="deck-brand-pill" onclick="goToSlide(0)" title="回到封面">
+    <span class="brand-icon">
+      <svg viewBox="0 0 24 24">
+        <path d="M10.5 20.5 3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7Z"/>
+        <line x1="8.5" y1="8.5" x2="15.5" y2="15.5"/>
+        <path d="m15 11 2.5 2.5 4.5-4.5"/>
+      </svg>
+    </span>
+    <span class="brand-label">PurePick <span>好選保健</span></span>
+  </div>
+
+  <!-- Chapter + Suggested Pacing Pill -->
+  <div class="deck-chapter-pill">
+    <span class="chapter-dot"></span>
+    <span id="chapter-label">OPENING · 25s</span>
+  </div>
+
+  <!-- 7-Slide 5-Minute Stage -->
+  <main class="deck-stage" id="deck-stage">
+
+    <!-- ==================== SLIDE 1: COVER (~25s) ==================== -->
+    <section class="slide is-active" data-title="封面｜好選保健 PurePick" data-chapter="OPENING · 25s">
+      <div class="slide-inner">
+        <div class="cover-layout">
+          <div>
+            <div class="eyebrow" data-stagger="1">NCCU ENTREPRENEURSHIP · GROUP 8 · 5-MIN PITCH</div>
+            <h1 class="hero-title" data-stagger="2">FINAL<br/>REPORT</h1>
+            <p class="slide-lead" data-stagger="3" style="margin-top: 16px; font-weight: 700;">
+              創創入門第八組期末 Demo — <span class="accent-teal">好選保健 PurePick</span>
+            </p>
+            <div class="cover-bar" data-stagger="4"></div>
+            <div class="cover-cta-row" data-stagger="5">
+              <button type="button" class="btn-keynote" onclick="startPitchAndNext()">
+                <span>開始 5 分鐘簡報</span>
+                <span>&rarr;</span>
+              </button>
+              <span class="kbd-hint">
+                <span class="kbd">&larr;</span> <span class="kbd">&rarr;</span> 切換・<span class="kbd">G</span> 總覽・<span class="kbd">F</span> 全螢幕
+              </span>
+            </div>
+          </div>
+
+          <div class="cover-visual-card" data-stagger="4">
+            <div class="cover-pill-emblem">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.5 20.5 3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7Z"/>
+                <line x1="8.5" y1="8.5" x2="15.5" y2="15.5"/>
+                <path d="m15 11 2.5 2.5 4.5-4.5"/>
+              </svg>
+            </div>
+            <div>
+              <div style="font-size:1.3rem; font-weight:900; color:var(--ink-primary);">獨立第三方跨品牌保健品精算平台</div>
+              <p style="font-size:0.9rem; color:var(--ink-muted); margin-top:4px; line-height:1.55;">
+                不收廠商廣告費，幫台灣多瓶保健族抓出「隱形複方重疊」與「每日劑量超標」，省下冤枉錢並守護日常服用安全。
+              </p>
+            </div>
+            <div class="cover-mini-stats">
+              <div class="mini-stat-box">
+                <div class="mini-stat-num">90.9%</div>
+                <div class="mini-stat-label">Phase 1 受訪者檢出重疊／超標</div>
+              </div>
+              <div class="mini-stat-box">
+                <div class="mini-stat-num">NT$ 535</div>
+                <div class="mini-stat-label">平均每月可省冗餘開銷</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: PLATFORM PAIN -> SOLUTION (~50s) ==================== -->
+    <section class="slide" data-title="平台核心｜痛點與三大功能" data-chapter="THE PLATFORM · 50s">
+      <div class="slide-inner">
+        <div class="eyebrow" data-stagger="1">PROBLEM &amp; SOLUTION</div>
+        <h2 class="slide-h2" data-stagger="2">好選保健 <span class="accent-teal">PUREPICK</span></h2>
+        <div class="tag-row" data-stagger="2">
+          <span class="brand-tag">#獨立第三方</span>
+          <span class="brand-tag">#跨品牌保健品</span>
+          <span class="brand-tag">#健康管理平台</span>
+        </div>
+
+        <div class="matrix-stack" data-stagger="3">
+          <div class="matrix-row is-selected" data-note="以衛福部 DRIs 第八版每日上限攝取量 (UL) 為基準，自動加總跨品牌複方中的鋅、葉黃素、Q10 等成分，防止無感吃超標。" onclick="selectMatrixRow(this)">
+            <div class="pain-cell">
+              <span class="pain-x">✕</span>
+              <span>成分重複超標</span>
+            </div>
+            <div class="matrix-arrow">&rarr;</div>
+            <div class="sol-cell">
+              <span class="sol-name">跨品牌比較</span>
+              <span class="sol-detail-pill">• 衛福部上限攝取量 (UL) 把關</span>
+            </div>
+          </div>
+
+          <div class="matrix-row" data-note="統一換算「每日真實花費 (NT$/日)」與有效成分濃度，結合嚴格預算區間演算法，自動挑出重複與同功效堆疊品項。" onclick="selectMatrixRow(this)">
+            <div class="pain-cell">
+              <span class="pain-x">✕</span>
+              <span>金錢支出冗餘</span>
+            </div>
+            <div class="matrix-arrow">&rarr;</div>
+            <div class="sol-cell">
+              <span class="sol-name">精算引擎</span>
+              <span class="sol-detail-pill">• 自動挑出重複項、砍掉冤枉錢</span>
+            </div>
+          </div>
+
+          <div class="matrix-row" data-note="整合服用日曆打卡、生病吃西藥暫停模式、LINE 定時推播提醒與「20 秒告知醫生看診卡」，徹底降低日常管理成本。" onclick="selectMatrixRow(this)">
+            <div class="pain-cell">
+              <span class="pain-x">✕</span>
+              <span>生活執行成本</span>
+            </div>
+            <div class="matrix-arrow">&rarr;</div>
+            <div class="sol-cell">
+              <span class="sol-name">LINE 智能提醒</span>
+              <span class="sol-detail-pill">• 日曆打卡、定時推播、看診卡</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="matrix-live-note" data-stagger="4">
+          <span style="font-size:1.1rem;">💡</span>
+          <span id="matrix-note-text">以衛福部 DRIs 第八版每日上限攝取量 (UL) 為基準，自動加總跨品牌複方中的鋅、葉黃素、Q10 等成分，防止無感吃超標。（點擊上方任一列切換重點說明）</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: PROGRAMS (~45s) ==================== -->
+    <section class="slide" data-title="商業模式｜免費版 vs Pro" data-chapter="PROGRAMS · 45s">
+      <div class="slide-inner">
+        <div class="programs-header-row" data-stagger="1">
+          <div>
+            <div class="eyebrow">ZERO-CONFLICT SUBSCRIPTION</div>
+            <h2 class="slide-h2"><span class="accent-orange serif-display">Programs</span>｜分層訂閱規劃</h2>
+          </div>
+          <div class="billing-toggle">
+            <button type="button" class="billing-btn active" id="bill-yearly" onclick="setBillingMode('yearly')">年繳 NT$ 1,000（推薦）</button>
+            <button type="button" class="billing-btn" id="bill-monthly" onclick="setBillingMode('monthly')">月繳 NT$ 99</button>
+          </div>
+        </div>
+
+        <div class="programs-grid">
+          <div class="plan-card" data-stagger="2">
+            <span class="plan-pill">免費版</span>
+            <div class="plan-price-line">NT$ 0 <small>/ 永久免費</small></div>
+            <ul class="plan-ul">
+              <li>查看各品牌產品資訊（成分、每日價格等）</li>
+              <li>互動性表單推導最適購買組合</li>
+              <li>至多三款「有興趣」名單分析</li>
+              <li>確認今日服用已否（基礎打卡）</li>
+            </ul>
+          </div>
+
+          <div class="plan-card is-pro" data-stagger="3">
+            <span class="plan-pill">付費版 Pro</span>
+            <div class="plan-price-line" id="pro-price-display">
+              NT$ 1,000 <small>/ 年（約 $83/月・少買半罐即回本）</small>
+            </div>
+            <ul class="plan-ul">
+              <li><strong>所有免費版功能</strong></li>
+              <li><strong>無上限「有興趣」名單分析</strong></li>
+              <li><strong>安全劑量 ＆ 重複成分檢驗（UL 把關）</strong></li>
+              <li><strong>每日身體狀態紀錄（每週健康總結）</strong></li>
+              <li><strong>每週總結可動態反饋至「尋找」表單</strong></li>
+            </ul>
+          </div>
+
+          <div class="qr-live-card" data-stagger="4">
+            <div style="font-size:0.84rem; font-weight:800; color:var(--teal-deep);">現場掃碼體驗</div>
+            <div class="qr-frame">
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=6&data=https%3A%2F%2Fcarenav-nin9.onrender.com" alt="PurePick QR Code" />
+            </div>
+            <div style="font-size:0.78rem; font-weight:700; color:var(--ink-muted); line-height:1.4;">
+              MVP 驗證期間<br/><strong style="color:var(--ink-primary);">全功能免費開放試用</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: MVP OVERVIEW (~35s) ==================== -->
+    <section class="slide" data-title="MVP 驗證策略｜先深後廣" data-chapter="MVP PLAN · 35s">
+      <div class="slide-inner">
+        <div class="eyebrow" data-stagger="1">LEAN VALIDATION STRATEGY</div>
+        <h2 class="slide-h2" data-stagger="2">Our MVP methodology is simple:</h2>
+        <p class="slide-lead" data-stagger="2" style="margin-top: 8px;">
+          採「<strong>先深後廣</strong>」兩階段精實驗證：先以客製化報告深訪確認痛點真偽，再透過開放試用與問卷行銷收集大眾回饋。
+        </p>
+
+        <div class="mvp-two-phase">
+          <div class="phase-card" data-stagger="3">
+            <span class="phase-status">Phase 1 · 已完成驗證 ✓</span>
+            <h3 style="font-size:1.7rem; font-weight:900; color:var(--ink-primary);">手動產生分析報告並訪談</h3>
+            <p style="font-size:0.98rem; color:var(--ink-secondary); line-height:1.65;">
+              先盤點 <strong>20 位</strong>日常服用多款保健品的真實對象，依購買力篩選 <strong>11 位</strong>核心客群，產製「專屬單頁 A4 AI 評估報告」逐一交付並深度採訪。
+            </p>
+          </div>
+
+          <div class="phase-card phase-2" data-stagger="4">
+            <span class="phase-status">Phase 2 · 執行收斂中 → 12/24</span>
+            <h3 style="font-size:1.7rem; font-weight:900; color:var(--ink-primary);">全功能開放 ＆ 問卷行銷平台</h3>
+            <p style="font-size:0.98rem; color:var(--ink-secondary); line-height:1.65;">
+              網頁端免登入全功能開放體驗，透過社群擴散並銜接 <strong>SurveyCake 量化問卷</strong>，驗證順暢度與付費意願，並依回饋 48 小時內快速迭代。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: MVP PHASE 1 RESULTS (~65s) ==================== -->
+    <section class="slide" data-title="MVP Phase 1｜20 篩 11 實證結果" data-chapter="MVP PHASE 1 · 65s">
+      <div class="slide-inner">
+        <div class="eyebrow" data-stagger="1">MVP PHASE 1 · VALIDATED INSIGHTS</div>
+        <h2 class="slide-h2" data-stagger="2">關鍵發現：痛點不是「買兩罐同名品」，而是<span class="accent-orange">隱形複方重疊</span></h2>
+
+        <div class="phase1-grid">
+          <div class="glass-card" data-stagger="3" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div class="funnel-steps">
+              <div class="funnel-step">
+                <span style="font-weight:700; color:var(--ink-secondary);">1. 真實多瓶母體盤點（均服 4.2 款）</span>
+                <strong>20 位</strong>
+              </div>
+              <div class="funnel-step">
+                <span style="font-weight:700; color:var(--ink-secondary);">2. 依購買力篩選（月收 &ge; 5 萬，扣極端值）</span>
+                <strong>11 位</strong>
+              </div>
+              <div class="funnel-step" style="border-color:var(--teal-border); background:var(--teal-soft);">
+                <span style="font-weight:800; color:var(--ink-primary);">3. 交付專屬 A4 AI 報告並檢出重疊／超標</span>
+                <strong>10 / 11 位</strong>
+              </div>
+            </div>
+
+            <div class="kpi-pair">
+              <div class="kpi-box">
+                <div class="kpi-big"><span data-count="90.9" data-decimals="1">90.9</span>%</div>
+                <div style="font-size:0.8rem; font-weight:700; color:var(--ink-muted); margin-top:4px;">痛點檢出率（複方重疊／超標）</div>
+              </div>
+              <div class="kpi-box teal">
+                <div class="kpi-big">NT$ <span data-count="535" data-decimals="0">535</span></div>
+                <div style="font-size:0.8rem; font-weight:700; color:var(--ink-muted); margin-top:4px;">平均每月可省（年省破 $6,000）</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card" data-stagger="4">
+            <div style="font-size:0.82rem; font-weight:800; color:var(--ink-muted); margin-bottom:10px;">
+              點擊切換真實訪談個案（來自 11 份專屬 AI 評估報告）
+            </div>
+            <div class="case-tabs">
+              <button type="button" class="case-tab active" onclick="selectCase(0, this)">李主管・Q10 超標</button>
+              <button type="button" class="case-tab" onclick="selectCase(1, this)">郭總幹事・鋅破上限</button>
+              <button type="button" class="case-tab" onclick="selectCase(2, this)">賴醫師・重複多花錢</button>
+            </div>
+
+            <div id="case-detail-box">
+              <div style="display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap;">
+                <h3 id="case-name" style="font-size:1.25rem; font-weight:900; color:var(--ink-primary);">李主管（48 歲・科技業主管）</h3>
+                <span id="case-badge" style="padding:4px 12px; border-radius:999px; font-size:0.78rem; font-weight:800; background:var(--rose-soft); color:var(--rose);">突破食藥署上限 200%</span>
+              </div>
+              <p id="case-stack" style="font-size:0.95rem; font-weight:700; color:var(--ink-secondary); margin-top:12px; line-height:1.55;">
+                同時服用「納豆紅麴複方（內含 Q10 30mg）」＋「單方輔酶 Q10 30mg」
+              </p>
+              <div class="case-meter-track">
+                <div class="case-meter-fill" id="case-meter" style="width: 100%;"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:700; color:var(--ink-muted);">
+                <span id="case-metric-left">每日實際攝取：60 mg</span>
+                <span id="case-metric-right">食藥署每日限量：30 mg</span>
+              </div>
+              <div id="case-takeaway" style="margin-top:16px; padding:12px 16px; border-radius:12px; background:var(--bg-subtle); border-left:4px solid var(--teal); font-size:0.9rem; font-weight:600; color:var(--ink-primary); line-height:1.5;">
+                消費者以為買的是「循環」與「護心」兩種不同品項，完全不知道複方裡已藏了足量 Q10，同時伴隨與魚油併服的交互提醒需求。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: MVP PHASE 2 (~50s) ==================== -->
+    <section class="slide" data-title="MVP Phase 2｜問卷行銷與快速迭代" data-chapter="MVP PHASE 2 · 50s">
+      <div class="slide-inner">
+        <div class="eyebrow" data-stagger="1">MVP PHASE 2 · GROWTH &amp; FEEDBACK LOOP</div>
+        <h2 class="slide-h2" data-stagger="2">低成本上線驗證 ＋ <span class="accent-teal">48 小時實戰迭代</span></h2>
+
+        <div class="p2-grid">
+          <div class="p2-card" data-stagger="2">
+            <span class="p2-num">01</span>
+            <h3 style="font-size:1.18rem; font-weight:900;">零門檻開放試用</h3>
+            <p style="font-size:0.92rem; color:var(--ink-secondary); line-height:1.6;">
+              現階段免付費、免登入全功能開放，且<strong>網頁端刻意不曝光抽獎品</strong>，防範純抽獎客、確保問卷樣本皆有真實試用體驗。
+            </p>
+          </div>
+
+          <div class="p2-card" data-stagger="3">
+            <span class="p2-num">02</span>
+            <h3 style="font-size:1.18rem; font-weight:900;">SurveyCake 量化收斂</h3>
+            <p style="font-size:0.92rem; color:var(--ink-secondary); line-height:1.6;">
+              於 <strong>12/24 期末報告前</strong>回收目標 <strong>50+ 份</strong>有效問卷（12/30 開獎感謝），量化檢核操作順暢度 <strong>&ge; 4.0 / 5.0</strong> 與付費方案偏好。
+            </p>
+          </div>
+
+          <div class="p2-card" data-stagger="4">
+            <span class="p2-num">03</span>
+            <h3 style="font-size:1.18rem; font-weight:900;">依真實回饋即時修繕</h3>
+            <p style="font-size:0.92rem; color:var(--ink-secondary); line-height:1.6;">
+              依據首波試用者反映，已完成 3 大升級：<br/>
+              • 預算區間上下限嚴格把關<br/>
+              • 全站文字減半與右下導引條<br/>
+              • 手機版寬度零溢出修復
+            </p>
+          </div>
+        </div>
+
+        <div class="cost-strip" data-stagger="5">
+          <div>
+            <div style="font-size:0.78rem; font-weight:800; color:#5EEAD4; letter-spacing:0.08em;">LEAN MVP TOTAL CASH COST</div>
+            <div style="font-size:1.05rem; font-weight:700; margin-top:4px;">
+              自主全端開發 ($0) ＋ GCP Vertex AI 抵免 ($0) ＋ Render 常駐主機 ＋ 問卷感謝禮
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <span style="font-size:1.85rem; font-weight:900; color:#FB923C;">&asymp; NT$ 1,000</span>
+            <div style="font-size:0.76rem; color:#94A3B8;">完成深度訪談 ＋ 大眾實機驗證</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: CLOSING (~30s) ==================== -->
+    <section class="slide" data-title="結語｜Thank You" data-chapter="THE END · 30s">
+      <div class="slide-inner">
+        <div class="closing-grid">
+          <div data-stagger="1">
+            <div class="eyebrow">LET'S CONNECT</div>
+            <h2 class="slide-h2 serif-display" style="font-size: clamp(2.1rem, 3.8vw, 3.3rem); color: var(--orange-deep);">
+              Always Make the<br/>Greatest Choice.
+            </h2>
+            <p class="slide-lead" style="margin-top: 14px;">
+              掃描右側 QR Code 或點擊下方網址，立即體驗好選保健 PurePick！
+            </p>
+            <a class="closing-url" href="https://carenav-nin9.onrender.com" target="_blank" rel="noopener noreferrer">
+              <span>https://carenav-nin9.onrender.com</span>
+              <span>&nearr;</span>
+            </a>
+            <div style="margin-top: 22px;">
+              <button type="button" class="btn-keynote teal" onclick="goToSlide(0)">
+                <span>↺ 從頭重播簡報</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="glass-card" data-stagger="2" style="text-align:center; padding: 40px 32px; display:flex; flex-direction:column; align-items:center; gap:18px;">
+            <div class="serif-display" style="font-size: clamp(2.8rem, 5.2vw, 4.4rem); line-height:1; color:var(--ink-primary);">
+              THE END
+            </div>
+            <div style="font-size:1.15rem; font-weight:700; color:var(--ink-secondary);">
+              Thank You For Listening
+            </div>
+            <div class="qr-frame" style="margin: 6px 0;">
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=168x168&margin=6&data=https%3A%2F%2Fcarenav-nin9.onrender.com" alt="PurePick Platform QR Code" style="width:140px; height:140px;" />
+            </div>
+            <div style="font-size:0.95rem; font-weight:800; color:var(--ink-muted); letter-spacing:0.08em;">
+              政大創創入門第八組｜好選保健 PurePick
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Presenter Control Dock (with 5-Min Pitch Countdown) -->
+  <nav class="presenter-dock" aria-label="簡報控制列">
+    <button type="button" class="dock-btn" id="btn-prev" onclick="prevSlide()" title="上一頁 (←)">&larr;</button>
+    <span class="dock-counter" id="slide-counter">01 / 07</span>
+    <button type="button" class="dock-btn" id="btn-next" onclick="nextSlide()" title="下一頁 (→)">&rarr;</button>
+    <span class="dock-sep"></span>
+    <button type="button" class="dock-timer" id="pitch-timer-btn" onclick="togglePitchTimer()" ondblclick="resetPitchTimer()" title="點擊開始／暫停 5 分鐘倒數（雙擊重置）">
+      <span>⏱</span>
+      <span id="pitch-timer-text">05:00</span>
+    </button>
+    <span class="dock-sep"></span>
+    <button type="button" class="dock-btn" onclick="toggleOverview()" title="投影片總覽 (G)">&#9783;</button>
+    <button type="button" class="dock-btn" id="btn-theme" onclick="toggleDeckTheme()" title="切換暖白／暗黑展演模式">&#9789;</button>
+    <button type="button" class="dock-btn" onclick="toggleFullscreen()" title="全螢幕簡報 (F)">&#x26F6;</button>
+  </nav>
+
+  <!-- Overview Grid Modal -->
+  <div class="overview-modal" id="overview-modal" onclick="if(event.target===this) toggleOverview()">
+    <div class="overview-panel">
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <h3 style="font-size:1.2rem; font-weight:900;">5 分鐘簡報總覽（共 7 頁，點擊快速跳轉）</h3>
+        <button type="button" class="dock-btn" onclick="toggleOverview()" style="font-size:1.25rem;">&times;</button>
+      </div>
+      <div class="overview-grid" id="overview-grid"></div>
+    </div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const totalSlides = slides.length;
+    let currentIndex = 0;
+    let wheelLock = false;
+    let touchStartX = 0;
+
+    // 5-Minute Countdown Timer
+    let timerSeconds = 300;
+    let timerInterval = null;
+
+    function renderTimer() {
+      const m = Math.floor(Math.max(0, timerSeconds) / 60);
+      const s = Math.max(0, timerSeconds) % 60;
+      const txt = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      const el = document.getElementById('pitch-timer-text');
+      const btn = document.getElementById('pitch-timer-btn');
+      if (el) el.textContent = txt;
+      if (btn) {
+        btn.classList.toggle('is-running', !!timerInterval && timerSeconds > 45);
+        btn.classList.toggle('is-warning', timerSeconds <= 45);
+      }
+    }
+
+    function togglePitchTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        renderTimer();
+      } else {
+        if (timerSeconds <= 0) timerSeconds = 300;
+        timerInterval = setInterval(() => {
+          timerSeconds = Math.max(0, timerSeconds - 1);
+          renderTimer();
+          if (timerSeconds === 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+          }
+        }, 1000);
+        renderTimer();
+      }
+    }
+
+    function resetPitchTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerSeconds = 300;
+      renderTimer();
+    }
+
+    function startPitchAndNext() {
+      if (!timerInterval) togglePitchTimer();
+      nextSlide();
+    }
+
+    const CASES = [
+      {
+        name: '李主管（48 歲・科技業資深主管）',
+        badge: '突破食藥署上限 200%',
+        stack: '同時服用「納豆紅麴複方（內含 Q10 30mg）」＋「單方輔酶 Q10 30mg」',
+        pct: 100,
+        left: '每日實際攝取：60 mg',
+        right: '食藥署每日限量：30 mg',
+        takeaway: '消費者以為買的是「循環」與「護心」兩種不同品項，完全不知道複方裡已藏了足量 Q10，且與魚油併服亦需留意凝血交互提醒。'
+      },
+      {
+        name: '郭總幹事（58 歲・農會總幹事）',
+        badge: '超過每日安全上限 UL',
+        stack: '同時服用「銀寶善存（鋅）」＋「南瓜籽複方（鋅）」＋「螯合鋅單方」',
+        pct: 100,
+        left: '每日實際攝取：50 mg',
+        right: '衛福部 DRIs 安全上限 (UL)：35 mg',
+        takeaway: '三個完全不同品名的保健罐各自添加鋅，無形中疊加至 50mg，長期超標恐干擾銅吸收並造成腸胃負擔；停掉單方鋅立即省錢又安全。'
+      },
+      {
+        name: '賴醫師（39 歲・牙醫診所合夥人）',
+        badge: '同功效重複・月多花 $1,280',
+        stack: '同時購買「含蝦紅素之游離型葉黃素複方」＋「高單價單方蝦紅素」',
+        pct: 84,
+        left: '冗餘重複月支出：NT$ 1,280 / 月',
+        right: '每年可省下：NT$ 15,360',
+        takeaway: '即使具備醫療背景的高知專業族群，在跨品牌採購時仍容易忽略複方副成分而重複花錢，印證第三方跨品牌精算的真實剛需。'
+      }
+    ];
+
+    function animateCounters(slideEl) {
+      slideEl.querySelectorAll('[data-count]').forEach(el => {
+        const target = parseFloat(el.dataset.count);
+        const decimals = parseInt(el.dataset.decimals || '0', 10);
+        const duration = 700;
+        const start = performance.now();
+        function frame(now) {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const val = target * eased;
+          el.textContent = decimals > 0 ? val.toFixed(decimals) : Math.round(val).toString();
+          if (t < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      });
+    }
+
+    function updateDeck(index) {
+      currentIndex = Math.max(0, Math.min(totalSlides - 1, index));
+      slides.forEach((s, i) => {
+        s.classList.remove('is-active', 'is-prev');
+        if (i === currentIndex) s.classList.add('is-active');
+        else if (i < currentIndex) s.classList.add('is-prev');
+      });
+
+      const pct = ((currentIndex + 1) / totalSlides) * 100;
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+      document.getElementById('slide-counter').textContent =
+        `${String(currentIndex + 1).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}`;
+      document.getElementById('chapter-label').textContent =
+        slides[currentIndex].dataset.chapter || '';
+      document.getElementById('btn-prev').disabled = currentIndex === 0;
+      document.getElementById('btn-next').disabled = currentIndex === totalSlides - 1;
+
+      try { history.replaceState(null, '', `#${currentIndex}`); } catch (e) {}
+
+      animateCounters(slides[currentIndex]);
+      renderOverviewTiles();
+    }
+
+    function nextSlide() { if (currentIndex < totalSlides - 1) updateDeck(currentIndex + 1); }
+    function prevSlide() { if (currentIndex > 0) updateDeck(currentIndex - 1); }
+
+    function goToSlide(idx) {
+      updateDeck(idx);
+      document.getElementById('overview-modal').classList.remove('is-open');
+    }
+
+    function selectMatrixRow(rowEl) {
+      document.querySelectorAll('.matrix-row').forEach(r => r.classList.remove('is-selected'));
+      rowEl.classList.add('is-selected');
+      const noteEl = document.getElementById('matrix-note-text');
+      if (noteEl && rowEl.dataset.note) noteEl.textContent = rowEl.dataset.note;
+    }
+
+    function setBillingMode(mode) {
+      document.getElementById('bill-yearly').classList.toggle('active', mode === 'yearly');
+      document.getElementById('bill-monthly').classList.toggle('active', mode === 'monthly');
+      const priceEl = document.getElementById('pro-price-display');
+      if (mode === 'yearly') {
+        priceEl.innerHTML = 'NT$ 1,000 <small>/ 年（約 $83/月・少買半罐即回本）</small>';
+      } else {
+        priceEl.innerHTML = 'NT$ 99 <small>/ 月（一杯咖啡價，隨時可取消）</small>';
+      }
+    }
+
+    function selectCase(idx, btnEl) {
+      const c = CASES[idx];
+      if (!c) return;
+      document.querySelectorAll('.case-tab').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      document.getElementById('case-name').textContent = c.name;
+      document.getElementById('case-badge').textContent = c.badge;
+      document.getElementById('case-stack').textContent = c.stack;
+      document.getElementById('case-metric-left').textContent = c.left;
+      document.getElementById('case-metric-right').textContent = c.right;
+      document.getElementById('case-takeaway').textContent = c.takeaway;
+      const meter = document.getElementById('case-meter');
+      meter.style.width = '0%';
+      requestAnimationFrame(() => { meter.style.width = `${c.pct}%`; });
+    }
+
+    function toggleDeckTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-deck-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-deck-theme', next);
+      document.getElementById('btn-theme').innerHTML = next === 'dark' ? '&#9728;' : '&#9789;';
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    }
+
+    function renderOverviewTiles() {
+      const grid = document.getElementById('overview-grid');
+      if (!grid) return;
+      grid.innerHTML = slides.map((s, idx) => `
+        <button type="button" class="overview-tile ${idx === currentIndex ? 'is-current' : ''}" onclick="goToSlide(${idx})">
+          <div class="overview-tile-num">${String(idx + 1).padStart(2, '0')} · ${s.dataset.chapter || ''}</div>
+          <div class="overview-tile-title">${s.dataset.title || `Slide ${idx + 1}`}</div>
+        </button>
+      `).join('');
+    }
+
+    function toggleOverview() {
+      const modal = document.getElementById('overview-modal');
+      modal.classList.toggle('is-open');
+      if (modal.classList.contains('is-open')) renderOverviewTiles();
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.getElementById('overview-modal').classList.remove('is-open');
+        return;
+      }
+      if (e.key === 'g' || e.key === 'G') { toggleOverview(); return; }
+      if (e.key === 'f' || e.key === 'F') { toggleFullscreen(); return; }
+      if (document.getElementById('overview-modal').classList.contains('is-open')) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === 'Home') {
+        updateDeck(0);
+      } else if (e.key === 'End') {
+        updateDeck(totalSlides - 1);
+      }
+    });
+
+    window.addEventListener('wheel', (e) => {
+      if (document.getElementById('overview-modal').classList.contains('is-open')) return;
+      if (Math.abs(e.deltaY) < 28 || wheelLock) return;
+      wheelLock = true;
+      if (e.deltaY > 0) nextSlide();
+      else prevSlide();
+      setTimeout(() => { wheelLock = false; }, 520);
+    }, { passive: true });
+
+    window.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    window.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 50) {
+        if (dx < 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    const initialHash = parseInt((location.hash || '#0').replace('#', ''), 10);
+    updateDeck(Number.isFinite(initialHash) ? initialHash : 0);
+    renderTimer();
+  </script>
+</body>
+</html>

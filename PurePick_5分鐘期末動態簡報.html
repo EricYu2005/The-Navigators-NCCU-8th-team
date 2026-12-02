@@ -739,6 +739,111 @@
 
     .plan-card.is-pro .plan-ul li::before { color: var(--orange-deep); }
 
+    /* SLIDE 3: FOUR OPERATING MODELS + QR */
+    .models-layout {
+      display: grid;
+      grid-template-columns: 1.55fr 0.58fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .models-grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .model-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-radius: 20px;
+      padding: 20px 22px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+      transition: transform 220ms var(--ease-out-expo), border-color 220ms ease, box-shadow 220ms ease;
+    }
+
+    .model-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--teal);
+    }
+
+    .model-card.is-free-model {
+      border-color: var(--teal-border);
+      background: linear-gradient(155deg, var(--bg-surface-solid) 0%, var(--teal-soft) 100%);
+    }
+
+    .model-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .model-index {
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: var(--orange-deep);
+      background: var(--orange-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .model-card.is-free-model .model-index {
+      color: var(--teal-deep);
+      background: var(--teal-soft);
+    }
+
+    html[data-deck-theme="dark"] .model-card.is-free-model .model-index { color: #5EEAD4; }
+    html[data-deck-theme="dark"] .model-index { color: #FB923C; }
+
+    .model-type-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+    }
+
+    .model-title {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--ink-primary);
+      line-height: 1.3;
+    }
+
+    .model-price-chip {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--orange-deep);
+    }
+
+    .model-card.is-free-model .model-price-chip {
+      color: var(--teal-deep);
+    }
+
+    html[data-deck-theme="dark"] .model-price-chip { color: #FB923C; }
+    html[data-deck-theme="dark"] .model-card.is-free-model .model-price-chip { color: #5EEAD4; }
+
+    .model-desc {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 980px) {
+      .models-layout,
+      .models-grid-2x2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .qr-live-card {
       border-radius: 24px;
       padding: 22px 18px;
@@ -1316,44 +1421,60 @@
       </div>
     </section>
 
-    <!-- ==================== SLIDE 3: PROGRAMS (~45s) ==================== -->
-    <section class="slide" data-title="商業模式｜免費版 vs Pro" data-chapter="PROGRAMS · 45s">
+    <!-- ==================== SLIDE 3: FOUR OPERATING MODELS (~45s) ==================== -->
+    <section class="slide" data-title="商業模式｜四種可能營運方式" data-chapter="MODELS · 45s">
       <div class="slide-inner">
-        <div class="programs-header-row" data-stagger="1">
+        <div class="programs-header-row" data-stagger="1" style="margin-bottom: 18px;">
           <div>
-            <div class="eyebrow">ZERO-CONFLICT SUBSCRIPTION</div>
-            <h2 class="slide-h2"><span class="accent-orange serif-display">Programs</span>｜分層訂閱規劃</h2>
-          </div>
-          <div class="billing-toggle">
-            <button type="button" class="billing-btn active" id="bill-yearly" onclick="setBillingMode('yearly')">年繳 NT$ 1,000（推薦）</button>
-            <button type="button" class="billing-btn" id="bill-monthly" onclick="setBillingMode('monthly')">月繳 NT$ 99</button>
+            <div class="eyebrow">ZERO-SPONSORED OPERATING MODELS</div>
+            <h2 class="slide-h2">堅持不收品牌業配｜<span class="accent-orange">四種營運方式驗證</span></h2>
+            <p class="slide-lead" style="margin-top: 6px; font-size: 0.98rem;">
+              直接於 SurveyCake 問卷向試用者調查最能接受的收費／營運模式，讓真實市場回饋決定落地方向。
+            </p>
           </div>
         </div>
 
-        <div class="programs-grid">
-          <div class="plan-card" data-stagger="2">
-            <span class="plan-pill">免費版</span>
-            <div class="plan-price-line">NT$ 0 <small>/ 永久免費</small></div>
-            <ul class="plan-ul">
-              <li>查看各品牌產品資訊（成分、每日價格等）</li>
-              <li>互動性表單推導最適購買組合</li>
-              <li>至多三款「有興趣」名單分析</li>
-              <li>確認今日服用已否（基礎打卡）</li>
-            </ul>
-          </div>
-
-          <div class="plan-card is-pro" data-stagger="3">
-            <span class="plan-pill">付費版 Pro</span>
-            <div class="plan-price-line" id="pro-price-display">
-              NT$ 1,000 <small>/ 年（約 $83/月・少買半罐即回本）</small>
+        <div class="models-layout">
+          <div class="models-grid-2x2">
+            <div class="model-card" data-stagger="2">
+              <div class="model-top-row">
+                <span class="model-index">方案 01</span>
+                <span class="model-type-badge">使用者付費</span>
+              </div>
+              <div class="model-title">小額訂閱制</div>
+              <div class="model-price-chip">NT$ 199 / 月</div>
+              <p class="model-desc">固定小額訂閱維持平台獨立營運，持續享有完整跨品牌比對與追蹤功能。</p>
             </div>
-            <ul class="plan-ul">
-              <li><strong>所有免費版功能</strong></li>
-              <li><strong>無上限「有興趣」名單分析</strong></li>
-              <li><strong>安全劑量 ＆ 重複成分檢驗（UL 把關）</strong></li>
-              <li><strong>每日身體狀態紀錄（每週健康總結）</strong></li>
-              <li><strong>每週總結可動態反饋至「尋找」表單</strong></li>
-            </ul>
+
+            <div class="model-card" data-stagger="2">
+              <div class="model-top-row">
+                <span class="model-index">方案 02</span>
+                <span class="model-type-badge">按次解鎖</span>
+              </div>
+              <div class="model-title">單次付費健檢報告</div>
+              <div class="model-price-chip">如 NT$ 69 / 次</div>
+              <p class="model-desc">不綁月費，採「單次付費」解鎖完整成分重疊與劑量健檢報告，貼合低頻檢查需求。</p>
+            </div>
+
+            <div class="model-card is-free-model" data-stagger="3">
+              <div class="model-top-row">
+                <span class="model-index">方案 03</span>
+                <span class="model-type-badge">0 元免費使用</span>
+              </div>
+              <div class="model-title">透明電商比價導購分潤</div>
+              <div class="model-price-chip">完全免費・公開分潤</div>
+              <p class="model-desc">平台完全免費，使用者透過「公開透明的電商比價導購連結」下單補貨讓平台分潤。</p>
+            </div>
+
+            <div class="model-card is-free-model" data-stagger="3">
+              <div class="model-top-row">
+                <span class="model-index">方案 04</span>
+                <span class="model-type-badge">0 元免費使用</span>
+              </div>
+              <div class="model-title">非保健品類一般廣告</div>
+              <div class="model-price-chip">完全免費・品類隔離</div>
+              <p class="model-desc">平台完全免費，僅於頁面置入「非保健品類」一般廣告，徹底捍衛營養評測中立性。</p>
+            </div>
           </div>
 
           <div class="qr-live-card" data-stagger="4">

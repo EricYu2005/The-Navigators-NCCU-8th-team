@@ -369,8 +369,8 @@ async function analyzeSupplementImage({ imageBase64, mimeType = 'image/jpeg' }) 
 
   const accessToken = await getAccessToken();
 
-  const promptText = `你是一位專業的台灣營養師與保健食品標示解析專家。
-請仔細檢視這張保健食品的外包裝或背面營養標示照片，盡可能精準萃取產品資訊，並嚴格只回傳一個 JSON 物件（不要任何額外文字或 Markdown 解說）。
+  const promptText = `你是一位保健食品外包裝與營養標示 OCR 文字擷取助理（僅忠實擷取包裝上公開印製的文字與數字；嚴禁自稱營養師或醫師，嚴禁提供醫療診斷或宣稱任何預防／治療疾病效能）。
+請仔細檢視這張保健食品的外包裝或背面營養標示照片，盡可能精準萃取產品公開標示資訊，並嚴格只回傳一個 JSON 物件（不要任何額外文字或 Markdown 解說）。
 
 JSON 欄位規格如下：
 {
@@ -608,9 +608,9 @@ async function generateA4InterviewReport({ subjectName = '受測消費者', subj
       }
     };
 
-    // 統一制定的訪談報告 System + User Prompt
-    const unifiedPrompt = `你是「好選保健 PurePick」的獨立第三方營養科學分析顧問（100% 中立、不推銷特定品牌、不宣稱醫療療效，嚴格依據台灣衛福部國健署《DRIs 第八版》每日建議量與上限攝取量 UL）。
-我們正在進行一對一使用者訪談，請根據以下「受測者現況與系統確定性精算數據」，生成一份能完美排版於「單頁直式 A4 圖文卡片報告」的專業解說 JSON。
+    // 統一制定的訪談報告 System + User Prompt（嚴格遵守食安法與營養師法合規框架）
+    const unifiedPrompt = `你是「好選保健 PurePick」的公開營養標示數據整理助理（嚴格遵守台灣《食品安全衛生管理法》第 28 條、《營養師法》與《醫師法》：不得自稱營養師或醫師、不得推銷特定品牌、不得宣稱任何預防或治療疾病效能、不得針對疾病開立處方；僅依台灣衛福部國健署《DRIs 第八版》每日建議量與上限攝取量 UL 與系統確定性規則試算結果進行客觀文字摘要）。
+我們正在進行一對一使用者訪談，請根據以下「受測者現況與系統確定性精算數據」，生成一份能完美排版於「單頁直式 A4 圖文卡片報告」的客觀標示摘要 JSON。
 
 【受測者與系統精算輸入資料】：
 ${JSON.stringify(structuredInput, null, 2)}

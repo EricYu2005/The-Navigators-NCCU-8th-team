@@ -30,51 +30,110 @@ NUTRIENT_STANDARDS = {
     "uc2": {"name": "關節靈活保養膠原", "unit": "毫克", "recommended": 40, "min_effective": 40, "ul": 120}
 }
 
-# 自由輸入關鍵字與生活困擾對應表
+# 高風險生理狀態／疾病／用藥關鍵字偵測（觸發時強制顯示醫療諮詢分流提醒，絕不提供疾病治療建議）
+HIGH_RISK_MEDICAL_KEYWORDS = [
+    "懷孕", "孕婦", "哺乳", "備孕", "產後",
+    "慢性病", "高血壓", "糖尿病", "高血脂", "三高", "心臟病", "心血管",
+    "腎臟", "洗腎", "肝病", "脂肪肝", "癌症", "腫瘤", "甲狀腺", "痛風", "氣喘", "自體免疫",
+    "憂鬱", "焦慮症", "失眠症",
+    "手術", "開刀", "拔牙", "西藥", "處方藥", "抗凝血", "阿斯匹靈", "降血壓", "降血糖", "降血脂", "抗生素",
+    "治療", "治病", "發燒"
+]
+
+COMPLIANCE_STANDARD_BASIS = "衛生福利部《國人膳食營養素參考攝取量》第八版（DRIs）上限攝取量（UL）與產品公開營養標示"
+COMPLIANCE_GENERAL_DISCLAIMER = (
+    "本推薦結果由公開營養標示與衛福部 DRIs 第八版上限（UL）之確定性規則引擎試算排序，"
+    "非 AI 醫療診斷、不含品牌業配；保健食品屬一般食品，不具預防、改善或治療疾病之醫療效能。"
+    "慢性病用藥、懷孕哺乳或特殊體質者，補充前請務必諮詢醫師或藥師。"
+)
+
+# 自由輸入關鍵字與日常營養補給對應表（嚴格遵守食安法一般食品用語，不宣稱醫療效能）
 KEYWORD_RULES = [
     {
         "category": "葉黃素",
         "goal_key": "eye",
-        "label": "晶亮護眼",
-        "keywords": ["眼睛", "眼乾", "乾澀", "螢幕", "電腦", "手機", "追劇", "模糊", "畏光", "疲勞", "酸澀", "近視", "隱形眼鏡", "工程師", "考生", "看書", "飛蚊", "藍光"],
-        "advice": "建議選擇好吸收的「游離型葉黃素」搭配玉米黃素（10:2 比例），每日 6~10 毫克即可穩定補充，無須追求 30 毫克超高劑量以免增加身體負擔；若伴隨嚴重乾澀，可搭配高濃度魚油或花青素、蝦紅素。"
+        "label": "晶亮日常保養",
+        "keywords": ["眼睛", "眼乾", "乾澀", "螢幕", "電腦", "手機", "追劇", "疲勞", "酸澀", "隱形眼鏡", "工程師", "考生", "看書", "藍光"],
+        "advice": "建議選擇游離型葉黃素搭配玉米黃素（10:2 比例），每日補充 6~10 毫克即可作為日常晶亮營養補給，無須追求 30 毫克上限劑量以免增加負擔。"
     },
     {
         "category": "魚油",
         "goal_key": "cardio",
-        "label": "外食循環與思緒清晰",
-        "keywords": ["外食", "少吃魚", "油膩", "血脂", "循環", "記憶", "思緒", "專注", "發炎", "三高", "心血管", "膽固醇", "乾眼", "油炸", "便當", "代謝"],
-        "advice": "挑選魚油關鍵在於「有效成分實際濃度需達 80% 以上」且為好吸收型態。低濃度（30~50%）魚油看似單盒便宜，但每天要吞 3~4 大顆且吃進多餘一般油脂，換算下來反而更貴。"
+        "label": "外食族 Omega-3 補給",
+        "keywords": ["外食", "少吃魚", "油膩", "循環", "思緒", "專注", "油炸", "便當", "代謝", "魚油"],
+        "advice": "挑選魚油重點在於「Omega-3 有效濃度達 80% 以上」與 rTG 型態，並換算每 1000mg 有效成分的每日花費；低濃度魚油需吞服較多顆且含較多一般油脂。"
     },
     {
         "category": "B群",
         "goal_key": "energy",
-        "label": "精神體力與熬夜代謝",
-        "keywords": ["熬夜", "疲勞", "很累", "沒精神", "想睡", "加班", "體力", "應酬", "喝酒", "壓力", "嘴破", "口角炎", "上班族", "早起", "倦怠", "提神"],
-        "advice": "經常熬夜或外食者，建議優先挑選「長效慢慢釋放型」B群，可維持整天穩定精神，不會吃完兩小時就隨尿液排光。男性可看是否含鋅，女性可看是否含鐵。"
+        "label": "日常能量代謝與精神補給",
+        "keywords": ["熬夜", "疲勞", "很累", "沒精神", "想睡", "加班", "體力", "應酬", "壓力", "上班族", "早起", "倦怠", "提神"],
+        "advice": "經常熬夜或外食者，可依標示挑選緩釋型綜合 B 群，有助於維持能量正常代謝與日常精神補給；選購時請同步留意複方是否額外添加鋅或鐵以免與他瓶重複。"
     },
     {
         "category": "益生菌",
         "goal_key": "gut",
-        "label": "消化道順暢與調整體質",
-        "keywords": ["便秘", "排便", "脹氣", "消化", "拉肚子", "腹瀉", "腸胃", "過敏", "換季", "打噴嚏", "鼻子", "嗯嗯", "肚子", "外食少菜", "青菜", "蔬果"],
-        "advice": "挑選益生菌請認明「明確標示好菌種類」、「保證好菌數（100~300 億即可）」以及「無添加砂糖、果汁粉、人工香料與輕瀉成分（如番瀉葉、氧化鎂充數）」。"
+        "label": "維持消化道機能",
+        "keywords": ["排便", "脹氣", "消化", "腸胃", "換季", "嗯嗯", "外食少菜", "青菜", "蔬果", "益生菌"],
+        "advice": "挑選益生菌建議核對標示「公開菌株編號」、「保證菌數（100~300 億即可）」及「無額外添加砂糖、香料或番瀉葉等助瀉成分」，作為日常維持消化道機能之營養補給。"
     },
     {
         "category": "鈣鎂D",
         "goal_key": "bone",
-        "label": "骨骼行動力與深層入睡",
-        "keywords": ["睡不好", "失眠", "淺眠", "多夢", "難入睡", "半夜醒", "抽筋", "骨頭", "關節", "膝蓋", "咔咔", "長輩", "少喝牛奶", "缺鈣", "焦慮", "緊繃", "咖啡"],
-        "advice": "鈣與鎂同時補充（加上維生素 D3）不僅能補骨，睡前補充「鎂」更能幫助放鬆好睡。請優先選好吸收且不脹氣的「海藻鈣」或「檸檬酸鈣」，避開容易脹氣的碳酸鈣。"
+        "label": "骨骼牙齒發育與幫助入睡",
+        "keywords": ["睡不好", "淺眠", "難入睡", "半夜醒", "骨頭", "關節", "長輩", "少喝牛奶", "缺鈣", "緊繃", "咖啡", "補鈣"],
+        "advice": "海藻鈣或檸檬酸鈣搭配鎂與維生素 D3，有助於維持骨骼與牙齒正常發育，鎂亦有助於心臟、肌肉及神經正常功能；睡前補充並與鐵劑間隔 2 小時以上較佳。"
     },
     {
         "category": "膠原蛋白",
         "goal_key": "beauty",
-        "label": "氣色澎潤與基底保養",
-        "keywords": ["皮膚", "氣色", "乾燥", "膠原蛋白", "美顏", "暗沉", "細紋", "彈力", "美白", "保養", "愛美"],
-        "advice": "膠原蛋白需選擇「小分子好吸收配方」且無添加過多糖分香料，並搭配「維生素 C」才能在體內真正幫助合成。"
+        "label": "日常氣色與養顏美容補給",
+        "keywords": ["皮膚", "氣色", "乾燥", "膠原蛋白", "美顏", "暗沉", "保養", "愛美"],
+        "advice": "挑選膠原蛋白可比較小分子標示、每日有效克數（3,000~5,000mg）及是否無額外添加糖分香料，並可搭配日常蔬果攝取維生素 C 促進膠原蛋白形成。"
     }
 ]
+
+
+def parse_item_nutrients(item):
+    raw = item.get("nutrients_json")
+    if isinstance(raw, str):
+        try:
+            return json.loads(raw) or {}
+        except Exception:
+            return {}
+    return item.get("nutrients") or {}
+
+
+def check_bundle_ul_safety(items):
+    """確定性檢核：確認組合中任一營養素加總皆不超過衛福部 DRIs 第八版 UL 上限"""
+    totals = {}
+    for item in items:
+        nut = parse_item_nutrients(item)
+        for k, val in nut.items():
+            v = float(val or 0)
+            if v > 0:
+                totals[k] = totals.get(k, 0.0) + v
+    exceeded = []
+    for k, total_val in totals.items():
+        std = NUTRIENT_STANDARDS.get(k)
+        if std and total_val > std["ul"]:
+            exceeded.append({
+                "nutrientKey": k,
+                "name": std["name"],
+                "totalAmount": round(total_val, 1),
+                "ul": std["ul"],
+                "unit": std["unit"]
+            })
+    return {
+        "allSafe": len(exceeded) == 0,
+        "exceededNutrients": exceeded,
+        "checkedCount": len(totals)
+    }
+
+
+def detect_high_risk_keywords(free_text):
+    hits = [kw for kw in HIGH_RISK_MEDICAL_KEYWORDS if kw in free_text]
+    return list(dict.fromkeys(hits))
 
 def parse_budget_limit(budget_tier):
     mapping = {
@@ -188,6 +247,9 @@ def analyze_finder(payload):
         if idx == len(search_pools):
             if not current_list:
                 return
+            # 嚴格合規把關：拒絕任何加總超過衛福部 DRIs 第八版 UL 上限的組合
+            if not check_bundle_ul_safety(current_list)["allSafe"]:
+                return
             in_range = 1 if (min_budget <= current_cost <= max_budget) else 0
             if in_range == 1:
                 cand_tuple = (1, len(current_list), round(current_score, 2), -current_cost)
@@ -251,6 +313,23 @@ def analyze_finder(payload):
     if "膠原蛋白" in matched_categories and "B群" not in matched_categories:
         money_saving_tips.append("若日常飲食維生素 C 攝取不足（少吃芭樂、奇異果），單吃膠原蛋白粉吸收合成率有限，可從天然蔬果補足維生素 C。")
 
+    bundle_ul_check = check_bundle_ul_safety(recommended_bundle)
+    risk_hits = detect_high_risk_keywords(free_text)
+    high_risk_message = (
+        f"偵測到您輸入了涉及特殊生理狀態、慢性狀況或用藥相關字詞（{'、'.join(risk_hits)}）。"
+        "一般保健食品不具預防或治療疾病效能，亦不可取代處方藥物；補充前請務必攜帶產品營養標示諮詢醫師或藥師，下方僅提供公開標示比價參考。"
+    ) if risk_hits else ""
+
+    compliance_notice = {
+        "engineMode": "deterministic_rules_only",
+        "standardBasis": COMPLIANCE_STANDARD_BASIS,
+        "noBrandSponsorship": True,
+        "highRiskDetected": len(risk_hits) > 0,
+        "matchedRiskKeywords": risk_hits,
+        "highRiskMessage": high_risk_message,
+        "generalDisclaimer": COMPLIANCE_GENERAL_DISCLAIMER
+    }
+
     return {
         "matchedCategories": matched_categories,
         "skippedCategories": skipped_categories,
@@ -261,6 +340,8 @@ def analyze_finder(payload):
         "recommendedBundle": recommended_bundle,
         "bundleMonthlyCost": int(round(running_monthly_cost)),
         "bundleDailyCost": int(round(running_monthly_cost / 30.0)),
+        "bundleUlCheck": bundle_ul_check,
+        "complianceNotice": compliance_notice,
         "categoryComparisons": category_comparisons,
         "moneySavingTips": money_saving_tips
     }

@@ -1,23 +1,85 @@
 /**
  * supplementEngine.js
- * 跨品牌保健食品需求解析、成分重疊精算與去冗效益評估引擎
- * 結合：
- * 1. Python 關鍵字與營養素劑量精算腳本 (scripts/supplement_analyzer.py)
- * 2. 嚴格的 LLM 深度評估 (支援 Google Gemini / Groq / Ollama 雲端與本地推理)
+ * 跨品牌保健食品需求解析、成分重疊精算與去冗效益評估引擎（100% 確定性規則合規版）
+ *
+ * 合規設計原則：
+ * 1. 所有搜尋排序、組合推薦、劑量加總與去冗判斷均由「衛福部 DRIs 第八版 UL × 公開營養標示」
+ *    確定性規則引擎完成，不交由生成式 AI 自由發揮，杜絕 AI 幻覺、違法宣稱醫療效能或越界診斷。
+ * 2. 內建高風險生理狀態／慢性病／用藥關鍵字偵測，觸發時強制回傳醫師／藥師諮詢分流提醒。
+ * 3. 優先執行 Python 確定性精算腳本 (scripts/supplement_analyzer.py)，若無 Python 環境則無縫
+ *    切換至等效 JS 確定性規則引擎。
  */
 
 require('dotenv').config();
 const { spawn } = require('child_process');
 const path = require('path');
 
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-1.5-flash';
-const GROQ_API_KEY = process.env.GROQ_API_KEY || '';
-const GROQ_MODEL = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
-const OLLAMA_BASE_URL = process.env.OLLAMA_BASE_URL || 'http://localhost:11434';
-const OLLAMA_MODEL = process.env.OLLAMA_MODEL || 'llama3.2';
-
 const PYTHON_SCRIPT_PATH = path.resolve(__dirname, 'scripts', 'supplement_analyzer.py');
+
+const HIGH_RISK_MEDICAL_KEYWORDS = [
+  '懷孕', '孕婦', '哺乳', '備孕', '產後',
+  '慢性病', '高血壓', '糖尿病', '高血脂', '三高', '心臟病', '心血管',
+  '腎臟', '洗腎', '肝病', '脂肪肝', '癌症', '腫瘤', '甲狀腺', '痛風', '氣喘', '自體免疫',
+  '憂鬱', '焦慮症', '失眠症',
+  '手術', '開刀', '拔牙', '西藥', '處方藥', '抗凝血', '阿斯匹靈', '降血壓', '降血糖', '降血脂', '抗生素',
+  '治療', '治病', '發燒'
+];
+
+const COMPLIANCE_STANDARD_BASIS = '衛生福利部《國人膳食營養素參考攝取量》第八版（DRIs）上限攝取量（UL）與產品公開營養標示';
+const COMPLIANCE_GENERAL_DISCLAIMER =
+  '本推薦結果由公開營養標示與衛福部 DRIs 第八版上限（UL）之確定性規則引擎試算排序，' +
+  '非 AI 醫療診斷、不含品牌業配；保健食品屬一般食品，不具預防、改善或治療疾病之醫療效能。' +
+  '慢性病用藥、懷孕哺乳或特殊體質者，補充前請務必諮詢醫師或藥師。';
+
+function parseItemNutrients(item) {
+  if (item && item.nutrients && typeof item.nutrients === 'object') return item.nutrients;
+  try { return JSON.parse(item?.nutrients_json || '{}') || {}; } catch (e) { return {}; }
+}
+
+function checkBundleUlSafety(items) {
+  const totals = {};
+  for (const item of items || []) {
+    const nut = parseItemNutrients(item);
+    for (const [k, v] of Object.entries(nut)) {
+      const num = Number(v || 0);
+      if (num > 0) totals[k] = (totals[k] || 0) + num;
+    }
+  }
+  const exceeded = [];
+  for (const [k, totalVal] of Object.entries(totals)) {
+    const std = NUTRIENT_STANDARDS[k];
+    if (std && totalVal > std.ul) {
+      exceeded.push({
+        nutrientKey: k,
+        name: std.name,
+        totalAmount: Math.round(totalVal * 10) / 10,
+        ul: std.ul,
+        unit: std.unit
+      });
+    }
+  }
+  return {
+    allSafe: exceeded.length === 0,
+    exceededNutrients: exceeded,
+    checkedCount: Object.keys(totals).length
+  };
+}
+
+function buildComplianceNotice(freeText = '') {
+  const text = String(freeText || '').trim();
+  const hits = [...new Set(HIGH_RISK_MEDICAL_KEYWORDS.filter(kw => text.includes(kw)))];
+  return {
+    engineMode: 'deterministic_rules_only',
+    standardBasis: COMPLIANCE_STANDARD_BASIS,
+    noBrandSponsorship: true,
+    highRiskDetected: hits.length > 0,
+    matchedRiskKeywords: hits,
+    highRiskMessage: hits.length > 0
+      ? `偵測到您輸入了涉及特殊生理狀態、慢性狀況或用藥相關字詞（${hits.join('、')}）。一般保健食品不具預防或治療疾病效能，亦不可取代處方藥物；補充前請務必攜帶產品營養標示諮詢醫師或藥師，下方僅提供公開標示比價參考。`
+      : '',
+    generalDisclaimer: COMPLIANCE_GENERAL_DISCLAIMER
+  };
+}
 
 // 台灣衛福部 DRIs 與上限攝取量 (作為 JS 雙重保障)
 const NUTRIENT_STANDARDS = {
@@ -274,12 +336,12 @@ function runJsFallbackAnalyzer(payload) {
   const [minB, maxB] = budgetLimits[budgetTier] || [1200, 2000];
 
   const rules = [
-    { category: '葉黃素', key: 'eye', label: '晶亮護眼', kws: ['眼', '螢幕', '電腦', '手機', '乾澀', '酸'], advice: '建議選擇好吸收的游離型葉黃素搭配玉米黃素 10:2 比例，每日 6~10 毫克即可穩定補充。' },
-    { category: '魚油', key: 'cardio', label: '外食循環與思緒', kws: ['外食', '魚', '油', '循環', '血脂', '思緒', '專注'], advice: '建議挑選有效成分濃度達 80% 以上的高吸收型魚油，避免買到低濃度一般油脂。' },
-    { category: 'B群', key: 'energy', label: '精神體力與代謝', kws: ['累', '熬夜', '疲勞', '精神', '加班', '體力', '嘴破'], advice: '建議挑選長效慢慢釋放的 B 群，維持整天精神與體力。' },
-    { category: '益生菌', key: 'gut', label: '消化道順暢', kws: ['便秘', '排便', '脹氣', '消化', '腸胃', '過敏', '換季'], advice: '選擇公開好菌種類、無添加砂糖與輕瀉成分、好菌數 100~300 億即可。' },
-    { category: '鈣鎂D', key: 'bone', label: '骨骼行動與舒眠', kws: ['睡', '失眠', '淺眠', '抽筋', '骨', '關節', '長輩'], advice: '海藻鈣搭配鎂與維生素 D3 於睡前補充，兼顧補鈣與夜間放鬆好眠。' },
-    { category: '膠原蛋白', key: 'beauty', label: '氣色澎潤保養', kws: ['皮膚', '氣色', '膠原', '美顏'], advice: '選擇小分子好吸收且無糖配方，並搭配日常維生素 C 攝取。' }
+    { category: '葉黃素', key: 'eye', label: '晶亮日常保養', kws: ['眼', '螢幕', '電腦', '手機', '乾澀', '酸'], advice: '建議選擇游離型葉黃素搭配玉米黃素 10:2 比例，每日 6~10 毫克即可作為日常晶亮營養補給。' },
+    { category: '魚油', key: 'cardio', label: '外食族 Omega-3 補給', kws: ['外食', '魚', '油', '循環', '思緒', '專注'], advice: '建議挑選有效成分濃度達 80% 以上之 rTG 型魚油，並換算每 1000mg Omega-3 的每日花費。' },
+    { category: 'B群', key: 'energy', label: '日常能量代謝與精神補給', kws: ['累', '熬夜', '疲勞', '精神', '加班', '體力'], advice: '可依標示挑選緩釋型綜合 B 群，有助於維持能量正常代謝與日常精神補給。' },
+    { category: '益生菌', key: 'gut', label: '維持消化道機能', kws: ['排便', '脹氣', '消化', '腸胃', '換季'], advice: '建議核對公開菌株編號、無添加砂糖與助瀉成分、好菌數 100~300 億即可作為日常消化道營養補給。' },
+    { category: '鈣鎂D', key: 'bone', label: '骨骼牙齒發育與幫助入睡', kws: ['睡', '淺眠', '骨', '關節', '長輩', '補鈣'], advice: '海藻鈣搭配鎂與維生素 D3 有助於骨骼與牙齒正常發育，睡前補充並與鐵劑間隔 2 小時以上較佳。' },
+    { category: '膠原蛋白', key: 'beauty', label: '日常氣色與養顏美容補給', kws: ['皮膚', '氣色', '膠原', '美顏'], advice: '可比較小分子標示與無糖配方，並搭配日常蔬果攝取維生素 C 促進膠原蛋白形成。' }
   ];
 
   const matchedCategories = [];
@@ -364,6 +426,7 @@ function runJsFallbackAnalyzer(payload) {
     if (idx === searchPools.length) {
       const cnt = currentList.length;
       if (cnt > 0) {
+        if (!checkBundleUlSafety(currentList).allSafe) return;
         const inRange = (currentCost >= minB && currentCost <= maxB) ? 1 : 0;
         const candTuple = inRange === 1
           ? [1, cnt, Math.round(currentScore * 100) / 100, -currentCost]
@@ -427,6 +490,9 @@ function runJsFallbackAnalyzer(payload) {
   }
   moneySavingTips.push('買保健品請看「每日實際花費」與「有效成分達標率」，單盒便宜但有效濃度過低的商品反而最花冤枉錢。');
 
+  const bundleUlCheck = checkBundleUlSafety(recommendedBundle);
+  const complianceNotice = buildComplianceNotice(freeText);
+
   return {
     matchedCategories,
     skippedCategories,
@@ -437,108 +503,18 @@ function runJsFallbackAnalyzer(payload) {
     recommendedBundle,
     bundleMonthlyCost: Math.round(runningCost),
     bundleDailyCost: Math.round(runningCost / 30),
+    bundleUlCheck,
+    complianceNotice,
     categoryComparisons,
     moneySavingTips
   };
 }
 
 /**
- * 呼叫嚴格 LLM (Gemini / Groq / Ollama) 進行深度個人化文字解析
- */
-async function callStrictLLM(systemPrompt, userPrompt, timeoutMs = 10000) {
-  // 1. 優先嘗試 Google Gemini API
-  if (GEMINI_API_KEY) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-    try {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`;
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
-          systemInstruction: { parts: [{ text: systemPrompt }] },
-          generationConfig: { temperature: 0.2, responseMimeType: 'application/json' }
-        }),
-        signal: controller.signal
-      });
-      clearTimeout(timer);
-      if (res.ok) {
-        const data = await res.json();
-        const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (text) return JSON.parse(text);
-      }
-    } catch (e) {
-      clearTimeout(timer);
-    }
-  }
-
-  // 2. 嘗試 Groq 雲端 API
-  if (GROQ_API_KEY) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-    try {
-      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${GROQ_API_KEY}`
-        },
-        body: JSON.stringify({
-          model: GROQ_MODEL,
-          messages: [
-            { role: 'system', content: systemPrompt },
-            { role: 'user', content: userPrompt }
-          ],
-          temperature: 0.2,
-          response_format: { type: 'json_object' }
-        }),
-        signal: controller.signal
-      });
-      clearTimeout(timer);
-      if (res.ok) {
-        const data = await res.json();
-        const text = data.choices?.[0]?.message?.content;
-        if (text) return JSON.parse(text);
-      }
-    } catch (e) {
-      clearTimeout(timer);
-    }
-  }
-
-  // 3. 嘗試本地 Ollama
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 4500);
-  try {
-    const res = await fetch(`${OLLAMA_BASE_URL}/api/generate`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: OLLAMA_MODEL,
-        prompt: `${systemPrompt}\n\n${userPrompt}`,
-        stream: false,
-        format: 'json',
-        options: { temperature: 0.2 }
-      }),
-      signal: controller.signal
-    });
-    clearTimeout(timer);
-    if (res.ok) {
-      const data = await res.json();
-      if (data.response) return JSON.parse(data.response);
-    }
-  } catch (e) {
-    clearTimeout(timer);
-  }
-
-  return null;
-}
-
-/**
- * 整合分析一：【尋找】互動表單與自由輸入需求解析
+ * 整合分析一：【尋找】確定性規則引擎需求解析與預算／UL 合規比對
+ * （嚴格不呼叫生成式 AI 自由推薦，杜絕 AI 幻覺、違法宣稱療效或越界診斷）
  */
 async function evaluateFinderSolution({ freeText, goals, diet, formPref, budgetTier, supplements }) {
-  // 1. 先執行 Python 關鍵字與預算商品比對
   const pyResult = await runPythonAnalyzer({
     mode: 'finder',
     freeText,
@@ -549,113 +525,79 @@ async function evaluateFinderSolution({ freeText, goals, diet, formPref, budgetT
     supplements
   });
 
-  // 2. 若使用者有輸入自由描述或勾選目標，呼叫嚴格 LLM 產出個人化深度點評
-  const systemPrompt = `你是一位完全站在消費者立場、不收廠商廣告費的專業營養師與保健品精算顧問。
-請根據消費者的「生活困擾」、「勾選需求」與「每月預算」，給出極度精煉、一眼讀懂的購買重點。
-注意：不可出現任何技術名詞（如AI、模型、演算法、LLM等），文字務必精簡俐落。請直接輸出 JSON 格式：
-{
-  "personalizedSummary": "1~2句話講完最優先補充項目與日常飲食配合重點（嚴格控制在 40~65 字以內）",
-  "dontWasteMoneyOn": "1句話點出不需花冤枉錢買的規格（嚴格控制在 30~45 字以內）"
-}`;
-
-  const budgetLabels = {
-    under_500: '每月 NT$ 500 以下',
-    '500_1200': '每月 NT$ 500 ~ 1,200',
-    '1200_2000': '每月 NT$ 1,200 ~ 2,000',
-    '2000_3000': '每月 NT$ 2,000 ~ 3,000',
-    above_3000: '每月 NT$ 3,000 以上'
-  };
-
   const bundleItems = pyResult.recommendedBundle || [];
   const skippedCats = pyResult.skippedCategories || [];
   const closestItem = pyResult.closestSingleItem || null;
   const maxBudgetNum = pyResult.budgetRange?.max || 2000;
+  const bundleUlCheck = pyResult.bundleUlCheck || checkBundleUlSafety(bundleItems);
+  const complianceNotice = pyResult.complianceNotice || buildComplianceNotice(freeText);
 
-  const userPrompt = `
-消費者自述狀況：${freeText || '未填寫自由文字，僅勾選項目'}
-命中保養類別：${(pyResult.matchedCategories || []).join('、')}
-飲食偏好：${diet === 'vegan' ? '素食' : '一般飲食'}
-每月預算區間：${budgetLabels[budgetTier] || budgetTier}（嚴格上限 NT$ ${maxBudgetNum}/月）
-系統精算推薦組合總月費：NT$ ${pyResult.bundleMonthlyCost}/月
-推薦商品：${bundleItems.length > 0 ? bundleItems.map(x => `${x.brand} ${x.name} ($${x.monthly_cost}/月)`).join('、') : '無（因勾選類別市售最低月費皆超過預算上限）'}
-${skippedCats.length > 0 ? `為守住預算上限而暫緩納入之類別：${skippedCats.join('、')}` : ''}
-`;
-
-  const llmAdvice = await callStrictLLM(systemPrompt, userPrompt, 7000);
-
-  let defaultSummary = '';
+  let deterministicSummary = '';
   if (bundleItems.length === 0 && closestItem) {
-    defaultSummary = `【${(pyResult.matchedCategories || []).join('＋')}】市售最低月費約 NT$ ${Math.round(Number(closestItem.monthly_cost || 0))}，超過每月 NT$ ${maxBudgetNum} 上限，建議參考下方單品或先從天然飲食補充。`;
+    deterministicSummary = `依公開標示試算，【${(pyResult.matchedCategories || []).join('＋')}】市售最低月費約 NT$ ${Math.round(Number(closestItem.monthly_cost || 0))}，超過每月 NT$ ${maxBudgetNum} 上限，系統已嚴格把關不強行湊單，您可參考下方單品標示或從日常均衡飲食補充。`;
   } else {
     const skipNote = skippedCats.length > 0 ? `（已略過超額之「${skippedCats.join('、')}」）` : '';
-    defaultSummary = `鎖定【${bundleItems.map(x => x.category).join('＋')}】核心需求，嚴格於預算內挑出有效濃度與單價最划算的 ${bundleItems.length} 款組合${skipNote}。`;
+    deterministicSummary = `依公開營養標示與衛福部 DRIs 第八版 UL 規則試算，於預算內鎖定【${bundleItems.map(x => x.category).join('＋')}】共 ${bundleItems.length} 款不重疊且未超標組合${skipNote}。`;
   }
 
-  const defaultDontWaste = (pyResult.moneySavingTips && pyResult.moneySavingTips[0])
-    || '不需要購買單盒看似便宜但有效成分濃度過低、或是添加大量果汁粉與賦形劑的商品；先從最核心的 1~2 項足量補充即可。';
+  const deterministicDontWaste = (pyResult.moneySavingTips && pyResult.moneySavingTips[0])
+    || '選購一般保健食品建議以「每日實際花費」與「公開有效成分標示」比較，避開單盒低價但有效濃度偏低或添加大量糖分香料之品項。';
 
   return {
     ...pyResult,
-    personalizedSummary: llmAdvice?.personalizedSummary || defaultSummary,
-    dontWasteMoneyOn: llmAdvice?.dontWasteMoneyOn || defaultDontWaste
+    bundleUlCheck,
+    complianceNotice,
+    personalizedSummary: deterministicSummary,
+    dontWasteMoneyOn: deterministicDontWaste
   };
 }
 
 /**
- * 整合分析二：【管理 - 有興趣清單】嚴格重疊去冗分析
+ * 整合分析二：【管理 - 有興趣清單】確定性重疊去冗與 DRIs/UL 劑量試算
+ * （嚴格不交由生成式 AI 自由評斷，確保劑量與省錢金額 100% 忠於確定性規則公式）
  */
 async function evaluateWishlistPortfolio({ wishlist, purchased }) {
-  // 1. 執行 Python 嚴格成分重疊、DRIs/UL 劑量檢核與去冗省錢精算
   const pyResult = await runPythonAnalyzer({
     mode: 'wishlist',
     wishlist,
     purchased
   });
 
+  const complianceNotice = buildComplianceNotice('');
+
   if (wishlist.length === 0 && purchased.length === 0) {
     return {
       ...pyResult,
-      overallVerdict: '目前尚未加入考慮購買商品。請先至「尋找」挑選商品，系統將為您比對重複與精算開銷。'
+      complianceNotice,
+      overallVerdict: '目前尚未加入考慮購買商品。請先至「尋找」挑選商品，系統將依公開營養標示與衛福部 DRIs 第八版 UL 為您比對重複與試算開銷。'
     };
   }
 
-  // 2. 呼叫嚴格 LLM 針對目前的「有興趣清單 + 已購買清單」進行總體審視（精簡摘要，控制在 40~60 字以內）
-  const systemPrompt = `你是一位嚴格替消費者把關荷包與劑量安全的保健品精算師。
-請檢視消費者「考慮購買（有興趣）」與「已經購買正在吃」的保健品清單，給出一段簡明俐落、聚焦核心的總評結論（字數請精簡控制在 40~60 字以內，不超過 2 句話）。
-重點：
-1. 若有重複：直接點出發現幾處重複，建議剔除哪款多餘商品，每個月可省下多少錢。
-2. 若無重複：簡明說明挑選商品配置均衡無重複、花費合理。
-注意：不可贅述過多細項數據（留給下方詳細報告），不可出現任何技術名詞（如 AI、LLM、Python 等）。請輸出 JSON 格式：
-{
-  "overallVerdict": "精簡總評結論"
-}`;
-
-  const userPrompt = `
-【考慮購買（有興趣清單）】：${wishlist.map(x => `${x.brand} ${x.name} (${x.category}, $${x.monthly_cost}/月, 核心成分:${x.active_summary})`).join('；') || '無'}
-【已購買（正在吃）】：${purchased.map(x => `${x.brand} ${x.name} (${x.category}, $${x.monthly_cost}/月, 核心成分:${x.active_summary})`).join('；') || '無'}
-【精算發現的重複品項】：${(pyResult.redundancyAlerts || []).map(a => a.reason).join(' ')}
-【每月可省下金額】：NT$ ${pyResult.potentialMonthlySavings}
-`;
-
-  const llmVerdict = await callStrictLLM(systemPrompt, userPrompt, 7000);
-
-  let defaultVerdict = '';
-  if ((pyResult.redundancyAlerts || []).length > 0) {
-    defaultVerdict = `比對發現共有 ${pyResult.redundancyAlerts.length} 處成分重疊，建議依照下方提示剔除重複商品，每月可直接省下 NT$ ${pyResult.potentialMonthlySavings}。`;
+  const exceedCount = (pyResult.dosageChecks || []).filter(d => d.status === 'exceed_ul').length;
+  let deterministicVerdict = '';
+  if (exceedCount > 0 && (pyResult.redundancyAlerts || []).length > 0) {
+    deterministicVerdict = `規則試算發現 ${pyResult.redundancyAlerts.length} 處成分重疊，且有 ${exceedCount} 項營養素超過衛福部 DRIs 第八版 UL 上限；依下方標示精簡後每月約可省 NT$ ${pyResult.potentialMonthlySavings}。`;
+  } else if (exceedCount > 0) {
+    deterministicVerdict = `規則試算發現 ${exceedCount} 項營養素加總超過衛福部 DRIs 第八版每日上限（UL），請核對下方標示並調整每日份數或諮詢醫師／藥師。`;
+  } else if ((pyResult.redundancyAlerts || []).length > 0) {
+    deterministicVerdict = `規則比對發現共有 ${pyResult.redundancyAlerts.length} 處成分重疊，依下方標示剔除重複商品後，每月約可省下 NT$ ${pyResult.potentialMonthlySavings}。`;
   } else if (wishlist.length > 0) {
-    defaultVerdict = `目前挑選的 ${wishlist.length} 款商品配置均衡無重複，主要成分皆在每日建議範圍內，每月預計花費 NT$ ${pyResult.wishlistMonthlyCost}。`;
+    deterministicVerdict = `目前挑選的 ${wishlist.length} 款商品經公開標示試算無品類重複，主要營養素皆低於衛福部 UL 上限，每月預計花費 NT$ ${pyResult.wishlistMonthlyCost}。`;
   } else {
-    defaultVerdict = `目前服用中共 ${purchased.length} 款商品。加入新商品時系統將自動比對重複並精算荷包。`;
+    deterministicVerdict = `目前服用中共 ${purchased.length} 款商品。加入新商品時系統將自動依公開標示比對重複並試算開銷。`;
   }
 
   return {
     ...pyResult,
-    overallVerdict: llmVerdict?.overallVerdict || defaultVerdict
+    complianceNotice,
+    overallVerdict: deterministicVerdict
   };
 }
 
 module.exports = {
   evaluateFinderSolution,
   evaluateWishlistPortfolio,
-  NUTRIENT_STANDARDS
+  NUTRIENT_STANDARDS,
+  COMPLIANCE_STANDARD_BASIS,
+  COMPLIANCE_GENERAL_DISCLAIMER
 };

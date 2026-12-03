@@ -1012,10 +1012,46 @@ function renderFinderResult(result) {
     `;
   }).join('');
 
+  const compliance = result.complianceNotice || {
+    highRiskDetected: false,
+    highRiskMessage: '',
+    generalDisclaimer: '本推薦結果由公開營養標示與衛福部 DRIs 第八版上限（UL）之確定性規則引擎試算排序，非 AI 醫療診斷、不含品牌業配；保健食品屬一般食品，不具預防、改善或治療疾病之醫療效能。慢性病用藥、懷孕哺乳或特殊體質者，補充前請務必諮詢醫師或藥師。'
+  };
+  const ulSafeLabel = (result.bundleUlCheck && result.bundleUlCheck.allSafe === false)
+    ? '需留意 UL 上限'
+    : 'DRIs 第八版 UL 檢核通過';
+
+  const highRiskAlertHtml = compliance.highRiskDetected
+    ? `
+      <div class="finder-highrisk-alert" role="alert">
+        <div class="finder-highrisk-head">
+          <strong>⚠️ 醫療／特殊體質分流提醒（非疾病治療建議）</strong>
+          <button type="button" class="btn btn-sm btn-outline finder-highrisk-btn" onclick="openDoctorFullscreenModal()">
+            開啟看診保健卡 &rarr;
+          </button>
+        </div>
+        <p>${escapeHtml(compliance.highRiskMessage)}</p>
+      </div>
+    `
+    : '';
+
+  const complianceBoxHtml = `
+    <div class="finder-compliance-box" role="note" aria-label="推薦合規與試算依據">
+      <div class="finder-compliance-tags">
+        <span class="finder-compliance-tag is-rule">確定性規則引擎試算（非 AI 自由推薦）</span>
+        <span class="finder-compliance-tag">${ulSafeLabel}</span>
+        <span class="finder-compliance-tag">0 品牌業配</span>
+        <span class="finder-compliance-tag is-neutral">一般食品・非醫療診斷</span>
+      </div>
+      <p class="finder-compliance-text">${escapeHtml(compliance.generalDisclaimer)}</p>
+    </div>
+  `;
+
   const isOpen = !!state.finderCriteriaOpen;
   area.style.display = 'block';
   area.innerHTML = `
     <div class="card finder-result-card">
+      ${highRiskAlertHtml}
       ${bundleBarHtml}
 
       <div class="result-summary-box result-summary-slim">
@@ -1032,6 +1068,8 @@ function renderFinderResult(result) {
           </div>
         </div>
       </div>
+
+      ${complianceBoxHtml}
 
       ${comparisonsHtml}
     </div>
@@ -2301,7 +2339,7 @@ function renderWeeklySummary() {
           <span>本週配方進化建議：專利包埋 300 億益生菌替換</span>
         </div>
         <p class="weekly-upgrade-desc">
-          診斷分析：低菌數或無包埋的益生菌易在胃酸環境失活。建議升級為：<strong>營養師輕食 300億機能益生菌 或 娘家 NTU 101 專利益生菌</strong>，具備耐酸耐膽鹽專利技術，確保活性定殖。
+          標示比對參考：低菌數或無包埋的益生菌易在胃酸環境失活。可比較具耐酸耐膽鹽包埋技術之品項，如 <strong>營養師輕食 300億機能益生菌 或 娘家 NTU 101 專利益生菌</strong>，作為日常維持消化道機能之營養補給參考。
         </p>
         <div class="weekly-upgrade-footer">
           <span class="weekly-price-impact">足量 300 億活菌保障｜告別無感安慰劑</span>

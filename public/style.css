@@ -8083,6 +8083,176 @@ body {
   }
 }
 
+/* =====================================================================
+   v4.9.4 尋找頁面合規與確定性試算標示區塊（食安法／營養師法合規 UI）
+   ===================================================================== */
+.finder-catalog-compliance-strip,
+.finder-compliance-box {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-left: 3.5px solid #0E6251;
+  border-radius: 12px;
+  padding: 0.72rem 0.95rem;
+  margin-bottom: 1rem;
+  min-width: 0;
+}
+
+.finder-compliance-box {
+  margin-top: 0.15rem;
+  margin-bottom: 0.95rem;
+  background: rgba(248, 250, 252, 0.92);
+}
+
+.finder-compliance-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  margin-bottom: 0.42rem;
+}
+
+.finder-compliance-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.52rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: #E8F8F5;
+  color: #0E6251;
+  border: 1px solid rgba(26, 188, 156, 0.28);
+  line-height: 1.3;
+}
+
+.finder-compliance-tag.is-rule {
+  background: #0E6251;
+  color: #FFFFFF;
+  border-color: #0E6251;
+}
+
+.finder-compliance-tag.is-neutral {
+  background: #F1F5F9;
+  color: #475569;
+  border-color: #CBD5E1;
+}
+
+.finder-compliance-text {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: #475569;
+  overflow-wrap: break-word;
+}
+
+.finder-compliance-text strong {
+  color: #1E293B;
+}
+
+.finder-highrisk-alert {
+  background: #FFF1F2;
+  border: 1.5px solid #FDA4AF;
+  border-left: 4px solid #E11D48;
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.9rem;
+  color: #881337;
+}
+
+.finder-highrisk-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.4rem;
+}
+
+.finder-highrisk-head strong {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #9F1239;
+}
+
+.finder-highrisk-alert p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #881337;
+}
+
+.finder-highrisk-btn {
+  border-color: #FB7185 !important;
+  color: #9F1239 !important;
+  background: #FFFFFF !important;
+  font-weight: 700;
+}
+
+html[data-theme="dark"] .finder-catalog-compliance-strip,
+html[data-theme="dark"] .finder-compliance-box {
+  background: #0F172A;
+  border-color: #1E293B;
+  border-left-color: #1ABC9C;
+}
+
+html[data-theme="dark"] .finder-compliance-tag {
+  background: rgba(26, 188, 156, 0.16);
+  color: #5EEAD4;
+  border-color: rgba(45, 212, 191, 0.3);
+}
+
+html[data-theme="dark"] .finder-compliance-tag.is-rule {
+  background: #14B8A6;
+  color: #042F2E;
+  border-color: #14B8A6;
+}
+
+html[data-theme="dark"] .finder-compliance-tag.is-neutral {
+  background: #1E293B;
+  color: #CBD5E1;
+  border-color: #334155;
+}
+
+html[data-theme="dark"] .finder-compliance-text {
+  color: #94A3B8;
+}
+
+html[data-theme="dark"] .finder-compliance-text strong {
+  color: #E2E8F0;
+}
+
+html[data-theme="dark"] .finder-highrisk-alert {
+  background: rgba(225, 29, 72, 0.16);
+  border-color: rgba(251, 113, 133, 0.4);
+  border-left-color: #FB7185;
+  color: #FFE4E6;
+}
+
+html[data-theme="dark"] .finder-highrisk-head strong,
+html[data-theme="dark"] .finder-highrisk-alert p {
+  color: #FFE4E6;
+}
+
+html[data-theme="dark"] .finder-highrisk-btn {
+  background: rgba(15, 23, 42, 0.85) !important;
+  color: #FDA4AF !important;
+  border-color: rgba(251, 113, 133, 0.5) !important;
+}
+
+@media (max-width: 768px) {
+  .finder-catalog-compliance-strip,
+  .finder-compliance-box {
+    padding: 0.65rem 0.78rem;
+  }
+
+  .finder-compliance-tag {
+    font-size: 0.68rem;
+    padding: 0.14rem 0.45rem;
+  }
+
+  .finder-compliance-text {
+    font-size: 0.74rem;
+  }
+}
+
 
 
 

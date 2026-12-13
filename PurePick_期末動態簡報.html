@@ -1,748 +1,2240 @@
-<!doctype html>
-<html lang="zh-Hant">
+<!DOCTYPE html>
+<html lang="zh-Hant" data-palette="lavender">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>好選保健 PurePick｜創創入門第八組期末簡報</title>
-<style>
-/* ============================================================================
-   Visual World: PurePick Warm Clinical Paper Stage (1920x1080)
-   Derived directly from PurePick brand (#1ABC9C teal) + proposal warm editorial
-   paper (#F8F5EE) + vermilion highlight (#E05324). Zero cards, zero glass,
-   zero AI gradients — actors carry every state change on one continuous stage.
-   ============================================================================ */
-:root{
-  --paper:#F8F5EE;
-  --ink:#161B22;
-  --muted:#646C77;
-  --rule:#DDD6C9;
-  --spent:#E4DDD1;
-  --teal:#0F8A72;
-  --teal-bright:#1ABC9C;
-  --teal-tint:#E6F5F1;
-  --accent:#E05324;
-  --danger:#D63348;
-  --blue:#2B6CB0;
-  --display:"Noto Serif TC","Songti TC","PMingLiU",Georgia,serif;
-  --text:"Noto Sans TC","PingFang TC","Microsoft JhengHei",-apple-system,BlinkMacSystemFont,sans-serif;
-  --mono:ui-monospace,"SF Mono",Consolas,monospace;
-  --bd-paper:var(--paper);
-  --bd-ink:var(--ink);
-  --bd-accent:var(--accent);
-  --bd-viewport:#111317;
-}
-body{font-family:var(--text);-webkit-font-smoothing:antialiased}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>好選保健 PurePick｜創創入門第八組 6 分鐘期末動態簡報</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <style>
+    /* =========================================================================
+       PurePick 6-Min Scrollytelling Final Deck — Inspired by losien.to
+       Focused on: One-Liner -> 4 Core Pillars -> 2-Phase MVP -> Phase 1 N=20
+       Results -> Phase 2 Feedback Iterations -> Co-Management Model & QR
+       ========================================================================= */
+    :root {
+      --canvas: #E6E1EE;
+      --canvas-elev: #EFEBF5;
+      --card: #FAF8FD;
+      --card-warm: #FFFDF9;
+      --ink: #231B1A;
+      --ink-soft: #4E4342;
+      --ink-muted: #7C7073;
+      --line: rgba(35, 27, 26, 0.12);
+      --line-strong: rgba(35, 27, 26, 0.22);
 
-/* ---------- Persistent brand anchor ---------- */
-#brand-bar{
-  position:absolute;left:140px;top:44px;z-index:30;
-  display:flex;align-items:center;gap:14px;pointer-events:none;
-}
-.brand-mark{
-  width:38px;height:38px;border-radius:10px;background:var(--teal);
-  display:flex;align-items:center;justify-content:center;
-}
-.brand-mark svg{width:22px;height:22px;stroke:#FFFFFF;stroke-width:2.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.brand-title{font:700 22px/1 var(--text);color:var(--ink);letter-spacing:.02em}
-.brand-title span{font-weight:500;color:var(--muted);margin-left:8px;font-size:18px}
+      --teal: #0F8A72;
+      --teal-soft: rgba(15, 138, 114, 0.13);
+      --amber: #D95D24;
+      --amber-soft: rgba(217, 93, 36, 0.13);
+      --danger: #C92A42;
+      --danger-soft: rgba(201, 42, 66, 0.13);
+      --violet: #6D4AFF;
+      --violet-soft: rgba(109, 74, 255, 0.13);
 
-/* ---------- Cast: Protagonist (選寶 Picky, full SVG from PurePick) ---------- */
-#picky{width:340px;height:340px}
-#picky svg{width:100%;height:100%;display:block}
+      --spectrum: linear-gradient(90deg, #F59E7A 0%, #F2C97D 24%, #7AD1B8 52%, #8EB8F7 78%, #C39BF5 100%);
+      --shadow-soft: 0 18px 44px rgba(35, 27, 26, 0.08);
+      --shadow-card: 0 24px 58px rgba(35, 27, 26, 0.13);
+      --font-sans: 'IBM Plex Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Noto Serif TC', Georgia, serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-/* ---------- Cast: Supplement Bottles (6 real products from interviews) ---------- */
-.bottle{
-  width:152px;height:228px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
-}
-.bottle-cap{
-  width:78px;height:24px;border-radius:6px 6px 2px 2px;background:#2C3440;border:2px solid var(--ink);
-}
-.bottle-neck{
-  width:64px;height:14px;background:#E8E2D5;border-left:2px solid var(--ink);border-right:2px solid var(--ink);
-}
-.bottle-body{
-  width:136px;height:178px;border-radius:18px 18px 14px 14px;
-  background:#FFFDF9;border:2.5px solid var(--ink);
-  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
-  padding:16px 10px 14px;box-sizing:border-box;
-  box-shadow:0 10px 24px rgba(22,27,34,.08);
-}
-.bottle-band{
-  width:100%;height:12px;border-radius:4px;background:var(--teal);
-}
-.bottle-name{
-  font:700 22px/1.2 var(--text);color:var(--ink);text-align:center;
-}
-.bottle-sub{
-  font:600 15px/1.2 var(--text);color:var(--muted);text-align:center;
-}
-.bottle.warn .bottle-body{border-color:var(--danger);background:#FFF5F6}
-.bottle.warn .bottle-band{background:var(--danger)}
-.bottle.warn .bottle-sub{color:var(--danger)}
-.bottle.amber .bottle-band{background:var(--accent)}
-.bottle.spent .bottle-body{background:var(--spent);border-color:#BDB5A6;box-shadow:none}
-.bottle.spent .bottle-band{background:#B8B0A0}
-.bottle.spent .bottle-name,.bottle.spent .bottle-sub{color:#8E877A}
+    html[data-palette="paper"] {
+      --canvas: #F4EFE6;
+      --canvas-elev: #FAF6EF;
+      --card: #FFFFFF;
+      --card-warm: #FFFDF8;
+      --ink: #1F1A17;
+      --ink-soft: #4A423C;
+      --ink-muted: #7A7067;
+    }
 
-/* ---------- Cast: 20 Real Surveyed People Dots ---------- */
-.person{
-  width:46px;height:46px;border-radius:50%;
-  background:var(--teal);border:2px solid var(--ink);box-sizing:border-box;
-}
-.person.dim{background:#D8D2C5;border-color:#C2BAA9}
-.person.hot{background:var(--danger);border-color:#9B1C2E}
-.person.safe{background:var(--teal);border-color:var(--ink)}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* ---------- Cast: Horizontal Rule / Threshold / Bridge Line ---------- */
-#rule{width:1460px;height:3px;background:var(--ink)}
-#rule.dashed{background:repeating-linear-gradient(90deg,var(--danger) 0 18px,transparent 18px 30px);height:4px}
-#rule.teal{background:var(--teal);height:4px}
+    html {
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
 
-/* ---------- Cast: Dosage Meter (UL Safety Proof) ---------- */
-#meter-track{
-  width:520px;height:36px;border-radius:999px;background:#E9E3D7;border:2px solid var(--ink);box-sizing:border-box;
-}
-#meter-fill{
-  width:240px;height:32px;border-radius:999px;background:var(--danger);
-}
-#ul-marker{
-  width:4px;height:86px;background:var(--ink);
-}
+    body {
+      background: var(--canvas);
+      color: var(--ink);
+      overflow-x: hidden;
+      transition: background-color 360ms ease, color 360ms ease;
+    }
 
-/* ---------- Cast: Caregiver & Elder Silhouettes (Pivot 02) ---------- */
-#care-nurse,#care-elder{width:230px;height:290px}
-#care-nurse svg,#care-elder svg{width:100%;height:100%;display:block}
+    /* ---------- Top Spectrum Scroll Progress Bar ---------- */
+    .scroll-progress-track {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: rgba(35, 27, 26, 0.07);
+      z-index: 200;
+    }
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--spectrum);
+      border-radius: 0 99px 99px 0;
+      transition: width 60ms linear;
+    }
 
-/* ---------- Cast: Real PurePick Phone Product Frame ---------- */
-#phone{
-  width:398px;height:804px;border-radius:48px;background:#161B22;
-  padding:14px;box-sizing:border-box;
-  box-shadow:0 26px 60px rgba(22,27,34,.22);
-  overflow:hidden;
-}
-#phone img{
-  width:100%;height:100%;object-fit:cover;object-position:top center;
-  border-radius:36px;display:block;
-}
+    /* ---------- Minimalist Top Nav ---------- */
+    .top-nav {
+      position: fixed;
+      top: 4px; left: 0; right: 0;
+      z-index: 150;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px clamp(20px, 4vw, 56px);
+      background: linear-gradient(180deg, var(--canvas) 55%, rgba(230, 225, 238, 0) 100%);
+      pointer-events: none;
+    }
+    html[data-palette="paper"] .top-nav {
+      background: linear-gradient(180deg, var(--canvas) 55%, rgba(244, 239, 230, 0) 100%);
+    }
+    .top-nav > * { pointer-events: auto; }
 
-/* ---------- Cast: Live QR Artifact ---------- */
-#qr{
-  width:300px;height:300px;background:#FFFFFF;border:2.5px solid var(--ink);
-  border-radius:20px;padding:18px;box-sizing:border-box;
-  box-shadow:0 16px 38px rgba(22,27,34,.1);
-}
-#qr img{width:100%;height:100%;display:block;image-rendering:pixelated}
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      width: 32px; height: 32px;
+      border-radius: 9px;
+      background: var(--ink);
+      color: var(--card);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-badge svg {
+      width: 18px; height: 18px;
+      stroke: currentColor; stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
 
-/* ---------- Cast: Timeline & Architecture Nodes ---------- */
-.node-dot{
-  width:34px;height:34px;border-radius:50%;background:var(--teal);border:3px solid var(--ink);box-sizing:border-box;
-}
-.node-dot.orange{background:var(--accent)}
+    .nav-chapters {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: rgba(250, 248, 253, 0.78);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .nav-chapters a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 0.81rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      transition: background 200ms ease, color 200ms ease;
+    }
+    .nav-chapters a:hover,
+    .nav-chapters a.active {
+      background: var(--ink);
+      color: var(--card);
+    }
 
-.arch-box{
-  width:420px;height:140px;border-radius:18px;background:#FFFDF9;border:2.5px solid var(--ink);
-  box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
-}
-.arch-box.teal{background:var(--teal);border-color:var(--ink);color:#FFFFFF}
-.arch-title{font:700 28px/1.2 var(--text)}
-.arch-sub{font:500 20px/1.2 var(--text);opacity:.78}
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill-toggle {
+      border: 1px solid var(--line-strong);
+      background: rgba(250, 248, 253, 0.80);
+      backdrop-filter: blur(10px);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 160ms ease, background 200ms ease;
+    }
+    .pill-toggle:hover { transform: translateY(-1px); background: var(--card); }
 
-/* ---------- Typography Layer ---------- */
-.chap{font:700 22px/1 var(--text);letter-spacing:.14em;color:var(--accent)}
-.h1{font:700 84px/1.12 var(--display);color:var(--ink);letter-spacing:-.01em}
-.h2{font:700 66px/1.15 var(--display);color:var(--ink)}
-.so-word{font:700 180px/1 var(--display);color:var(--ink);letter-spacing:-.03em}
-.body{font:500 32px/1.55 var(--text);color:var(--muted)}
-.body strong{color:var(--ink);font-weight:700}
-.num{font:700 180px/1.15 var(--display);color:var(--ink);letter-spacing:-.02em}
-.num.danger{color:var(--danger)}
-.num.teal{color:var(--teal)}
-.unit{font:600 32px/1.35 var(--text);color:var(--ink);margin-top:42px}
-.unit small{display:block;font-weight:500;font-size:24px;color:var(--muted);margin-top:8px}
-.but-tag{font:700 26px/1 var(--display);color:var(--danger);letter-spacing:.08em;margin-bottom:12px}
-.but-line{font:700 34px/1.45 var(--text);color:var(--ink)}
-.col-head{font:700 34px/1.25 var(--text);color:var(--ink);margin-bottom:14px}
-.col-head.teal{color:var(--teal)}
-.col-head.accent{color:var(--accent)}
-.col-item{font:500 27px/1.55 var(--text);color:var(--ink);padding:8px 0;border-bottom:1px solid var(--rule)}
-.col-item:last-child{border-bottom:none}
-.col-item span{color:var(--muted);font-size:23px;display:block;margin-top:2px}
-.callout{font:600 24px/1.4 var(--text);color:var(--ink)}
-.callout small{display:block;font-weight:500;font-size:20px;color:var(--muted);margin-top:4px}
-.url-line{font:600 28px/1.3 var(--mono);color:var(--teal);letter-spacing:-.01em}
-.tag-line{font:600 24px/1.4 var(--text);color:var(--teal);letter-spacing:.06em}
-.meter-cap{font:700 24px/1.3 var(--text);color:var(--danger)}
-.meter-ul{font:700 22px/1.3 var(--text);color:var(--ink)}
-em.hl{font-style:normal;color:var(--accent)}
-em.tl{font-style:normal;color:var(--teal)}
-em.dg{font-style:normal;color:var(--danger)}
-</style>
+    /* ---------- Shared Layout ---------- */
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 clamp(22px, 4.5vw, 64px);
+    }
+
+    .spectrum-strip {
+      display: inline-block;
+      width: 84px;
+      height: 6px;
+      border-radius: 99px;
+      background: var(--spectrum);
+      margin-bottom: 16px;
+    }
+
+    .eyebrow {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .display-h2 {
+      font-size: clamp(2rem, 3.85vw, 3.25rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .lead-p {
+      font-size: clamp(1.04rem, 1.48vw, 1.24rem);
+      line-height: 1.68;
+      color: var(--ink-soft);
+      max-width: 760px;
+    }
+
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 640ms var(--ease), transform 640ms var(--ease);
+    }
+    [data-reveal].in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================================
+       00. HERO SECTION (FINAL REPORT + 2D Falling Capsules Physics)
+       ========================================================================= */
+    .hero-section {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding: 110px 0 120px;
+      border-bottom: 1px solid var(--line);
+    }
+    #pill-physics-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: auto;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      pointer-events: none;
+    }
+    .hero-content a, .hero-content button { pointer-events: auto; }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(250, 248, 253, 0.88);
+      border: 1px solid var(--line-strong);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-bottom: 22px;
+      backdrop-filter: blur(8px);
+    }
+    .hero-kicker-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--teal);
+    }
+    .hero-title {
+      font-size: clamp(2.85rem, 6.2vw, 5.2rem);
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+    .hero-title .serif-em {
+      font-family: var(--font-serif);
+      font-weight: 900;
+      background: linear-gradient(95deg, #0F8A72 0%, #6D4AFF 58%, #D95D24 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-sub {
+      font-size: clamp(1.1rem, 1.7vw, 1.38rem);
+      line-height: 1.65;
+      color: var(--ink-soft);
+      max-width: 660px;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 25px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--card);
+      text-decoration: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: transform 200ms var(--ease);
+    }
+    .btn-dark:hover { transform: translateY(-2px); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      background: rgba(250, 248, 253, 0.86);
+      color: var(--ink);
+      text-decoration: none;
+      border: 1px solid var(--line-strong);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 200ms ease;
+    }
+    .btn-ghost:hover { background: var(--card); }
+
+    .scroll-cue {
+      margin-top: 30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .kbd-chip {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--card);
+      border: 1px solid var(--line-strong);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* =========================================================================
+       01. ONE-LINER POSITIONING (Replaces Pivot for 6-min Pitch)
+       ========================================================================= */
+    .oneliner-section {
+      padding: 120px 0 110px;
+      border-bottom: 1px solid var(--line);
+      overflow-x: clip;
+    }
+    .scrub-paragraph {
+      font-size: clamp(1.75rem, 3.5vw, 3.05rem);
+      font-weight: 900;
+      line-height: 1.42;
+      letter-spacing: -0.025em;
+      max-width: 1020px;
+      margin: 14px 0 28px;
+    }
+    .scrub-paragraph .sw {
+      color: var(--ink);
+      opacity: 0.19;
+      transition: opacity 220ms ease, color 220ms ease;
+    }
+    .scrub-paragraph .sw.on { opacity: 1; }
+    .scrub-paragraph .sw.hl-teal.on { color: var(--teal); }
+    .scrub-paragraph .sw.hl-amber.on { color: var(--amber); }
+
+    .convergence-box {
+      margin-top: 56px;
+      padding: 46px 28px;
+      border-radius: 28px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+      overflow: hidden;
+      --apart: 1;
+    }
+    .convergence-kicker {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+      letter-spacing: 0.08em;
+    }
+    .convergence-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: clamp(1.6rem, 3.3vw, 2.75rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+    .conv-left { transform: translateX(calc(var(--apart) * -105px)); transition: transform 90ms linear; }
+    .conv-right { transform: translateX(calc(var(--apart) * 105px)); transition: transform 90ms linear; }
+    .conv-amp {
+      font-family: var(--font-serif);
+      color: var(--violet);
+      padding: 4px 16px;
+      border-radius: 999px;
+      background: var(--violet-soft);
+      font-size: 0.85em;
+    }
+    .convergence-tags {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .tag-pill {
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: var(--canvas-elev);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    /* =========================================================================
+       02. PLATFORM 4 PILLARS + STICKY PHONE REEL (Aligned with PDF Page 3)
+       ========================================================================= */
+    .ways-section {
+      padding: 105px 0 115px;
+      border-bottom: 1px solid var(--line);
+    }
+    .ways-header { margin-bottom: 52px; }
+    .ways-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: clamp(30px, 5vw, 72px);
+      align-items: start;
+    }
+    .ways-chapters {
+      display: flex;
+      flex-direction: column;
+      gap: 26vh;
+      padding-bottom: 34vh;
+    }
+    .way-chapter {
+      padding: 32px 32px 34px;
+      border-radius: 26px;
+      background: rgba(250, 248, 253, 0.58);
+      border: 1.5px solid var(--line);
+      transition: background 300ms ease, border-color 300ms ease, box-shadow 300ms ease, transform 300ms var(--ease);
+    }
+    .way-chapter.is-active {
+      background: var(--card);
+      border-color: var(--ink);
+      box-shadow: var(--shadow-card);
+      transform: translateY(-3px);
+    }
+    .way-num-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .way-pain-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+    .way-step-index {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+    }
+    .way-title {
+      font-size: clamp(1.42rem, 2.15vw, 1.9rem);
+      font-weight: 900;
+      line-height: 1.28;
+      margin-bottom: 11px;
+      color: var(--ink);
+    }
+    .way-desc {
+      font-size: 1rem;
+      line-height: 1.66;
+      color: var(--ink-soft);
+      margin-bottom: 16px;
+    }
+    .way-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .way-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .way-bullets li::before {
+      content: "✓";
+      color: var(--teal);
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .ways-sticky-col {
+      position: sticky;
+      top: 82px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .phone-shell {
+      width: 332px;
+      height: 664px;
+      border-radius: 44px;
+      background: #1C191A;
+      padding: 12px;
+      box-shadow: 0 32px 72px rgba(35, 27, 26, 0.26);
+      position: relative;
+    }
+    .phone-notch {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 94px;
+      height: 21px;
+      border-radius: 99px;
+      background: #1C191A;
+      z-index: 20;
+    }
+    .phone-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 34px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+    .phone-screen {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(1.03);
+      transition: opacity 400ms var(--ease), transform 440ms var(--ease);
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .phone-screen.is-active {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+    .phone-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .phone-caption-pill {
+      margin-top: 14px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    /* Screen 4: 20s Clinic Card + 5-Person Co-Management UI */
+    .clinic-mock {
+      width: 100%; height: 100%;
+      background: #F7FAF9;
+      padding: 40px 17px 18px;
+      display: flex; flex-direction: column; gap: 11px;
+      color: #161B22;
+    }
+    .family-switcher {
+      display: flex; gap: 5px; overflow: hidden;
+      padding: 4px; background: #E8F2EF; border-radius: 999px;
+    }
+    .fam-chip {
+      font-size: 0.7rem; font-weight: 800; padding: 5px 9px;
+      border-radius: 999px; color: #475569; white-space: nowrap;
+    }
+    .fam-chip.active { background: #0F8A72; color: #FFFFFF; }
+    .clinic-banner {
+      background: #0F8A72; color: #FFFFFF; padding: 13px 15px; border-radius: 17px;
+    }
+    .clinic-banner-tag { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; opacity: 0.88; }
+    .clinic-banner-title { font-size: 1.1rem; font-weight: 900; margin-top: 3px; }
+    .clinic-alert-box {
+      background: #FFF1F2; border: 1.5px solid #FDA4AF; border-radius: 14px;
+      padding: 10px 12px; font-size: 0.76rem; line-height: 1.45; color: #9F1239; font-weight: 700;
+    }
+    .clinic-med-item {
+      background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 13px;
+      padding: 10px 12px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .clinic-med-name { font-size: 0.85rem; font-weight: 800; color: #0F172A; }
+    .clinic-med-sub { font-size: 0.7rem; color: #64748B; margin-top: 2px; }
+    .clinic-med-dose {
+      font-size: 0.73rem; font-weight: 800; padding: 4px 8px; border-radius: 999px;
+      background: #FEE2E2; color: #B91C1C; white-space: nowrap;
+    }
+    .clinic-med-dose.ok { background: #E6F5F1; color: #0F8A72; }
+    .clinic-sync-foot {
+      margin-top: auto; padding: 9px 11px; border-radius: 12px;
+      background: #ECFDF5; border: 1px solid #A7F3D0;
+      font-size: 0.72rem; font-weight: 700; color: #065F46; text-align: center;
+    }
+
+    /* =========================================================================
+       03. TWO-STAGE MVP METHODOLOGY & PHASE 1 RESULTS (N=20 CSV!)
+       ========================================================================= */
+    .mvp-section {
+      padding: 115px 0 115px;
+      border-bottom: 1px solid var(--line);
+      overflow-x: clip;
+    }
+    .phase-steps-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin: 36px 0 42px;
+    }
+    .phase-card {
+      padding: 32px;
+      border-radius: 26px;
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .phase-pill {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+    .phase-card.p2 .phase-pill {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+    .phase-card h3 { font-size: 1.52rem; font-weight: 900; color: var(--ink); }
+    .phase-card p { font-size: 0.98rem; line-height: 1.66; color: var(--ink-soft); }
+    .phase-step-list {
+      list-style: none;
+      margin-top: 4px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Phase 1 N=20 KPI Row */
+    .kpi-4-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 26px 0 30px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 22px;
+      padding: 22px 20px;
+      box-shadow: var(--shadow-soft);
+    }
+    .kpi-card.highlight {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--card);
+    }
+    .kpi-num {
+      font-size: clamp(2rem, 3.2vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--teal);
+    }
+    .kpi-card.danger .kpi-num { color: var(--danger); }
+    .kpi-card.amber .kpi-num { color: var(--amber); }
+    .kpi-card.highlight .kpi-num { color: #A7F3D0; }
+    .kpi-label {
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+    .kpi-sub {
+      font-size: 0.78rem;
+      opacity: 0.76;
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    /* Interactive N=20 Q1-Q4 Dashboard */
+    .n20-stage {
+      padding: 36px;
+      border-radius: 28px;
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 34px;
+      align-items: center;
+      margin-bottom: 46px;
+    }
+    .n20-tabs {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .n20-tab {
+      border: 1px solid var(--line-strong);
+      background: var(--canvas-elev);
+      color: var(--ink-soft);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 180ms ease;
+    }
+    .n20-tab.active {
+      background: var(--ink);
+      color: var(--card);
+      border-color: var(--ink);
+    }
+    .n20-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 16px 0 18px;
+    }
+    .n20-bar-row { display: flex; flex-direction: column; gap: 5px; }
+    .n20-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .n20-bar-track {
+      height: 11px;
+      border-radius: 99px;
+      background: var(--canvas-elev);
+      overflow: hidden;
+    }
+    .n20-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 380ms var(--ease);
+    }
+    .n20-quote-box {
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: var(--canvas-elev);
+      border-left: 4px solid var(--teal);
+      font-size: 0.9rem;
+      line-height: 1.58;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    .dots-grid-20 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+    .person-dot {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      line-height: 1.1;
+      border: 2px solid var(--line-strong);
+      background: var(--canvas-elev);
+      color: var(--ink-muted);
+      transition: transform 320ms var(--ease), background 260ms ease, border-color 260ms ease, color 260ms ease;
+    }
+    .person-dot.c-teal {
+      background: var(--teal);
+      border-color: #0B6B58;
+      color: #FFFFFF;
+      transform: scale(1.04);
+    }
+    .person-dot.c-danger {
+      background: var(--danger);
+      border-color: #881337;
+      color: #FFFFFF;
+      transform: scale(1.04);
+    }
+    .person-dot.c-amber {
+      background: var(--amber);
+      border-color: #9A3412;
+      color: #FFFFFF;
+      transform: scale(1.02);
+    }
+    .person-dot.c-violet {
+      background: var(--violet);
+      border-color: #4C1D95;
+      color: #FFFFFF;
+      transform: scale(1.02);
+    }
+    .person-dot.c-dim {
+      opacity: 0.36;
+      transform: scale(0.88);
+    }
+
+    /* Tilted Real Interview Case Cards */
+    .cases-board-title {
+      font-size: 1.2rem;
+      font-weight: 900;
+      margin-bottom: 20px;
+    }
+    .cases-board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+    .case-note-card {
+      background: var(--card-warm);
+      border: 1.5px solid var(--line-strong);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      transform: rotate(var(--rot, 0deg)) translateY(var(--py, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .case-tag-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .case-who { font-size: 1.06rem; font-weight: 900; color: var(--ink); }
+    .case-warn-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: var(--danger-soft);
+      color: var(--danger);
+      white-space: nowrap;
+    }
+    .case-warn-pill.wtp {
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+    .case-bottles {
+      font-size: 0.91rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      line-height: 1.52;
+    }
+    .case-insight {
+      margin-top: auto;
+      padding-top: 11px;
+      border-top: 1px dashed var(--line-strong);
+      font-size: 0.86rem;
+      line-height: 1.56;
+      color: var(--ink-soft);
+    }
+
+    .lean-cost-banner {
+      margin-top: 38px;
+      padding: 22px 28px;
+      border-radius: 22px;
+      background: var(--ink);
+      color: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================================================
+       04. PHASE 2 FEEDBACK & AGILE ITERATIONS
+       ========================================================================= */
+    .iter-section {
+      padding: 110px 0 110px;
+      border-bottom: 1px solid var(--line);
+    }
+    .iter-list {
+      margin-top: 38px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .iter-card {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 22px;
+      padding: 24px 28px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: 0.95fr auto 1.25fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .iter-feedback-side { display: flex; flex-direction: column; gap: 7px; }
+    .iter-source-tag {
+      display: inline-flex; align-self: flex-start;
+      padding: 4px 11px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 800;
+      background: var(--amber-soft); color: var(--amber);
+    }
+    .iter-quote { font-size: 1rem; font-weight: 800; line-height: 1.48; color: var(--ink); }
+    .iter-arrow {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--canvas-elev); border: 1px solid var(--line-strong);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; color: var(--teal);
+    }
+    .iter-action-side { padding-left: 16px; border-left: 3px solid var(--teal); }
+    .iter-action-title { font-size: 1.04rem; font-weight: 900; color: var(--teal); margin-bottom: 5px; }
+    .iter-action-desc { font-size: 0.93rem; line-height: 1.6; color: var(--ink-soft); }
+
+    /* =========================================================================
+       05. 5-CARD FAMILY CO-MANAGEMENT FAN & CLOSING QR (NO Future Outlook)
+       ========================================================================= */
+    .fan-section {
+      padding: 110px 0 110px;
+      overflow-x: clip;
+    }
+    .fan-header {
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto 24px;
+    }
+    .fan-header .lead-p { margin: 12px auto 0; }
+
+    .fan-stage {
+      position: relative;
+      height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 30px 0 42px;
+    }
+    .fan-card {
+      position: absolute;
+      width: 220px;
+      height: 310px;
+      border-radius: 24px;
+      background: var(--card-warm);
+      border: 1.5px solid var(--ink);
+      box-shadow: var(--shadow-card);
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      will-change: transform;
+    }
+    .fan-card.is-center { background: var(--ink); color: var(--card); z-index: 20; }
+    .fan-role-chip {
+      align-self: flex-start; padding: 4px 10px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 800; background: var(--teal-soft); color: var(--teal);
+    }
+    .fan-card.is-center .fan-role-chip { background: rgba(255,255,255,0.16); color: #A7F3D0; }
+    .fan-card h4 { font-size: 1.2rem; font-weight: 900; line-height: 1.3; margin-top: 9px; }
+    .fan-card p { font-size: 0.86rem; line-height: 1.54; opacity: 0.86; }
+    .fan-card-foot { font-size: 0.77rem; font-weight: 800; padding-top: 9px; border-top: 1px solid rgba(125,125,125,0.22); }
+
+    .models-3-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 84px;
+    }
+    .mini-model-card {
+      background: var(--card);
+      border: 1.5px solid var(--ink);
+      border-radius: 20px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-soft);
+    }
+    .mini-model-badge { font-size: 0.74rem; font-weight: 800; color: var(--amber); margin-bottom: 5px; }
+    .mini-model-card h5 { font-size: 1.06rem; font-weight: 900; margin-bottom: 5px; }
+    .mini-model-price { font-size: 0.86rem; font-weight: 800; color: var(--teal); margin-bottom: 7px; }
+    .mini-model-card p { font-size: 0.86rem; line-height: 1.55; color: var(--ink-soft); }
+
+    /* Closing Punchline + PDF Page 10 QR Card */
+    .sincere-block {
+      max-width: 900px;
+      margin: 0 auto 56px;
+      text-align: center;
+    }
+    .sincere-quote {
+      font-size: clamp(1.8rem, 3.5vw, 2.9rem);
+      font-weight: 900;
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+    }
+    .draw-underline-wrap { display: inline-block; position: relative; padding-bottom: 10px; }
+    .draw-underline {
+      position: absolute; left: 0; bottom: 0; height: 8px;
+      width: calc(var(--draw, 0) * 100%);
+      background: var(--spectrum); border-radius: 99px;
+      transition: width 80ms linear;
+    }
+
+    .qr-closing-card {
+      background: var(--card);
+      border: 2px solid var(--ink);
+      border-radius: 30px;
+      padding: 40px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 34px;
+      align-items: center;
+    }
+    .qr-box-frame {
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 22px;
+      padding: 18px;
+      width: 220px;
+      height: 220px;
+      margin: 0 auto;
+    }
+    .qr-box-frame img {
+      width: 100%; height: 100%; display: block; image-rendering: pixelated;
+    }
+
+    /* ---------- Floating Presenter Step Bar ---------- */
+    .presenter-pill {
+      position: fixed;
+      right: 22px; bottom: 20px; z-index: 160;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 10px; border-radius: 999px;
+      background: rgba(35, 27, 26, 0.88); color: #FAF8FD;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      font-size: 0.78rem; font-weight: 700;
+    }
+    .presenter-pill button {
+      border: none; background: rgba(255,255,255,0.14); color: #FFFFFF;
+      width: 28px; height: 28px; border-radius: 50%;
+      cursor: pointer; font-weight: 900; font-size: 0.85rem;
+    }
+    .presenter-pill button:hover { background: rgba(255,255,255,0.28); }
+    .presenter-step-label { padding: 0 8px; font-variant-numeric: tabular-nums; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 960px) {
+      .nav-chapters { display: none; }
+      .ways-grid, .phase-steps-grid, .kpi-4-grid, .n20-stage,
+      .cases-board, .iter-card, .models-3-grid, .qr-closing-card {
+        grid-template-columns: 1fr;
+      }
+      .ways-sticky-col { position: relative; top: 0; margin-top: 24px; }
+      .ways-chapters { gap: 22px; padding-bottom: 0; }
+      .iter-arrow { display: none; }
+      .fan-stage { height: auto; flex-direction: column; gap: 14px; }
+      .fan-card { position: relative; width: 100%; height: auto; transform: none !important; }
+    }
+  </style>
 </head>
 <body>
-<div id="viewport"><div id="stage">
-  <div id="brand-bar" data-persist>
-    <div class="brand-mark">
-      <svg viewBox="0 0 24 24">
-        <path d="M10.5 20.5 3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7Z"/>
-        <line x1="8.5" y1="8.5" x2="15.5" y2="15.5"/>
-        <path d="m15 11 2.5 2.5 4.5-4.5"/>
-      </svg>
-    </div>
-    <div class="brand-title">PurePick</div>
+  <!-- Top Spectrum Scroll Progress Bar -->
+  <div class="scroll-progress-track">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
   </div>
 
-  <div id="world">
-    <!-- Persistent structural rule / threshold / bridge -->
-    <div id="rule" data-cast="rule" data-x="960" data-y="540"></div>
-    <div id="node-p1" class="node-dot" data-cast="nodeP1" data-x="520" data-y="560"></div>
-    <div id="node-p2" class="node-dot orange" data-cast="nodeP2" data-x="1380" data-y="560"></div>
+  <!-- Minimalist Sticky Top Nav -->
+  <header class="top-nav">
+    <a href="#sec-hero" class="brand-link">
+      <span class="brand-badge">
+        <svg viewBox="0 0 24 24">
+          <path d="M10.5 20.5 3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7Z"/>
+          <line x1="8.5" y1="8.5" x2="15.5" y2="15.5"/>
+          <path d="m15 11 2.5 2.5 4.5-4.5"/>
+        </svg>
+      </span>
+      <span>好選保健 PurePick</span>
+    </a>
 
-    <!-- Dosage UL Meter Actors -->
-    <div id="meter-track" data-cast="meterTrack" data-x="1380" data-y="770"></div>
-    <div id="meter-fill" data-cast="meterFill" data-x="1260" data-y="770"></div>
-    <div id="ul-marker" data-cast="ulMarker" data-x="1380" data-y="770"></div>
+    <nav class="nav-chapters" aria-label="6 分鐘簡報章節導覽">
+      <a href="#sec-oneliner" data-nav="sec-oneliner">01 一句話定位</a>
+      <a href="#sec-platform" data-nav="sec-platform">02 平台簡介</a>
+      <a href="#sec-mvp" data-nav="sec-mvp">03 兩階段步驟</a>
+      <a href="#sec-phase1" data-nav="sec-phase1">04 第一階段成果</a>
+      <a href="#sec-iter" data-nav="sec-iter">05 回饋與改版</a>
+      <a href="#sec-model" data-nav="sec-model">06 共管商模與體驗</a>
+    </nav>
 
-    <!-- Caregiver & Elder Actors (Pivot 02) -->
-    <div id="care-nurse" data-cast="careNurse" data-x="1220" data-y="540">
-      <svg viewBox="0 0 200 260" fill="none">
-        <circle cx="100" cy="56" r="32" fill="#E6F5F1" stroke="#161B22" stroke-width="4"/>
-        <path d="M46 214 C46 142, 66 112, 100 112 C134 112, 154 142, 154 214 Z" fill="#B7EFE4" stroke="#161B22" stroke-width="4"/>
-        <path d="M90 148 h20 M100 138 v20" stroke="#0F8A72" stroke-width="5" stroke-linecap="round"/>
-        <rect x="64" y="22" width="72" height="16" rx="6" fill="#FFFFFF" stroke="#161B22" stroke-width="3.5"/>
-      </svg>
+    <div class="nav-actions">
+      <button type="button" class="pill-toggle" id="palette-btn" onclick="togglePalette()">色調：薰衣草霧灰</button>
+      <button type="button" class="pill-toggle" onclick="toggleFullScreen()" title="全螢幕簡報 (F)">全螢幕</button>
     </div>
-    <div id="care-elder" data-cast="careElder" data-x="1560" data-y="540">
-      <svg viewBox="0 0 200 260" fill="none">
-        <circle cx="100" cy="64" r="30" fill="#FDE8D3" stroke="#161B22" stroke-width="4"/>
-        <path d="M52 214 C52 148, 70 120, 100 120 C130 120, 148 148, 148 214 Z" fill="#F5DFC9" stroke="#161B22" stroke-width="4"/>
-        <line x1="158" y1="142" x2="158" y2="218" stroke="#646C77" stroke-width="5" stroke-linecap="round"/>
-        <path d="M158 142 C158 128, 142 128, 142 142" stroke="#646C77" stroke-width="5" stroke-linecap="round"/>
-      </svg>
-    </div>
+  </header>
 
-    <!-- Real Supplement Bottles Group (6 bottles with real names) -->
-    <div data-group="bottles">
-      <div class="bottle">
-        <div class="bottle-cap"></div><div class="bottle-neck"></div>
-        <div class="bottle-body"><div class="bottle-band"></div><div class="bottle-name">納豆紅麴</div><div class="bottle-sub">含 Q10 30mg</div></div>
+  <!-- =========================================================================
+       00. HERO SECTION (FINAL REPORT · 6-MIN DEMO)
+       ========================================================================= -->
+  <section class="hero-section" id="sec-hero" data-stop>
+    <canvas id="pill-physics-canvas" aria-hidden="true"></canvas>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-kicker">
+          <span class="hero-kicker-dot"></span>
+          <span>FINAL REPORT · 創創入門第八組期末 Demo（6 分鐘精華版）</span>
+        </div>
+        <h1 class="hero-title">
+          好選保健 <span class="serif-em">PurePick</span>
+        </h1>
+        <p class="hero-sub">
+          獨立第三方跨品牌保健食品去冗精算、每日安全劑量把關與親友共管守護平台。<br/>
+          不收保健品牌業配，替你和家人抓出「隱形複方重疊」與冤枉錢。
+        </p>
+        <div class="hero-cta-row">
+          <a href="#sec-oneliner" class="btn-dark">開始 6 分鐘簡報 &darr;</a>
+          <a href="#sec-phase1" class="btn-ghost">直達第一階段 N=20 成果</a>
+          <button type="button" class="btn-ghost" onclick="spawnBurstPills()">+ 再倒幾罐保健品</button>
+        </div>
+        <div class="scroll-cue">
+          <span>滾輪自由捲動，或按鍵盤</span>
+          <span class="kbd-chip">&darr;</span>
+          <span class="kbd-chip">&uarr;</span>
+          <span>精準停靠簡報節點（點擊背景膠囊可彈開）</span>
+        </div>
       </div>
-      <div class="bottle">
-        <div class="bottle-cap"></div><div class="bottle-neck"></div>
-        <div class="bottle-body"><div class="bottle-band"></div><div class="bottle-name">單方 Q10</div><div class="bottle-sub">30mg 輔酶</div></div>
-      </div>
-      <div class="bottle">
-        <div class="bottle-cap"></div><div class="bottle-neck"></div>
-        <div class="bottle-body"><div class="bottle-band"></div><div class="bottle-name">銀寶善存</div><div class="bottle-sub">含鋅 15mg</div></div>
-      </div>
-      <div class="bottle">
-        <div class="bottle-cap"></div><div class="bottle-neck"></div>
-        <div class="bottle-body"><div class="bottle-band"></div><div class="bottle-name">南瓜籽複方</div><div class="bottle-sub">含鋅 15mg</div></div>
-      </div>
-      <div class="bottle">
-        <div class="bottle-cap"></div><div class="bottle-neck"></div>
-        <div class="bottle-body"><div class="bottle-band"></div><div class="bottle-name">螯合鋅</div><div class="bottle-sub">單方 20mg</div></div>
-      </div>
-      <div class="bottle">
-        <div class="bottle-cap"></div><div class="bottle-neck"></div>
-        <div class="bottle-body"><div class="bottle-band"></div><div class="bottle-name">游離葉黃素</div><div class="bottle-sub">10:2 護眼</div></div>
-      </div>
     </div>
+  </section>
 
-    <!-- 20 Real Surveyed Consumers Group -->
-    <div data-group="people"></div>
+  <!-- =========================================================================
+       01. ONE-LINER POSITIONING (PDF Page 2)
+       ========================================================================= -->
+  <section class="oneliner-section" id="sec-oneliner" data-stop>
+    <div class="container">
+      <span class="spectrum-strip"></span>
+      <div class="eyebrow">CHAPTER 01 · ONE-LINER 用一句話來說</div>
 
-    <!-- Real PurePick Phone Product Screenshot -->
-    <div id="phone" data-cast="phone" data-x="1400" data-y="540">
-      <img src="deck_assets/screen_analysis.png" alt="好選保健 PurePick 手機分析實機畫面">
-    </div>
+      <p class="scrub-paragraph" data-scrub>
+        <span class="sw">PurePick 透過 Web App，</span>
+        <span class="sw">替使用多種保健食品的人，</span>
+        <span class="sw hl-teal">用最少的錢買到效益最大的保健食品組合，</span>
+        <span class="sw hl-amber">並持續管理自己與家人的每日安全攝取。</span>
+      </p>
 
-    <!-- Future Architecture Nodes -->
-    <div id="nhi-node" class="arch-box" data-cast="nhiNode" data-x="540" data-y="430">
-      <div class="arch-title">健保快易通 SDK</div>
-      <div class="arch-sub">健康存摺・西藥處方紀錄</div>
+      <div class="convergence-box" id="convergence-box">
+        <div class="convergence-kicker">INDEPENDENT THIRD-PARTY POSITIONING · 零業配中立把關</div>
+        <div class="convergence-line">
+          <span class="conv-left">用最少的錢抓出重複</span>
+          <span class="conv-amp">&times;</span>
+          <span class="conv-right">全家跨品牌安全共管</span>
+        </div>
+        <div class="convergence-tags">
+          <span class="tag-pill">#獨立第三方（0保健品牌業配）</span>
+          <span class="tag-pill">#跨品牌保健品精算</span>
+          <span class="tag-pill">#健康管理與親友共管平台</span>
+        </div>
+      </div>
     </div>
-    <div id="pp-node" class="arch-box teal" data-cast="ppNode" data-x="1380" data-y="430">
-      <div class="arch-title">PurePick 精算引擎</div>
-      <div class="arch-sub">跨品牌保健櫃・體感日誌</div>
-    </div>
+  </section>
 
-    <!-- Scannable Live QR Code -->
-    <div id="qr" data-cast="qr" data-x="1460" data-y="540">
-      <img src="deck_assets/qr_purepick.png" alt="好選保健 PurePick 網站 QR Code">
-    </div>
+  <!-- =========================================================================
+       02. PLATFORM 4 PILLARS + STICKY PHONE REEL (PDF Page 3)
+       ========================================================================= -->
+  <section class="ways-section" id="sec-platform">
+    <div class="container">
+      <div class="ways-header" data-reveal data-stop>
+        <span class="spectrum-strip"></span>
+        <div class="eyebrow">CHAPTER 02 · PLATFORM INTRODUCTION 平台四大痛點與功能亮點</div>
+        <h2 class="display-h2">從掃瓶精算到親友共管，四步守住荷包與健康。</h2>
+        <p class="lead-p" style="margin-top: 10px;">
+          左側隨捲動依序展開四大核心功能，右側手機同步展示已上線運行（<code>carenav-nin9.onrender.com</code>）的實機畫面。
+        </p>
+      </div>
 
-    <!-- Protagonist: 選寶 Picky (Full-fidelity SVG from PurePick web app) -->
-    <div id="picky" data-cast="picky" data-protagonist data-x="1440" data-y="560">
-      <svg viewBox="0 0 120 120" aria-label="選寶 Picky">
-        <ellipse cx="60" cy="108" rx="34" ry="6" fill="rgba(22,27,34,0.12)"/>
-        <path d="M84 88 C104 82, 108 58, 92 54 C84 52, 80 62, 86 68" fill="#F59E0B" stroke="#B45309" stroke-width="2.5" stroke-linecap="round"/>
-        <circle cx="91" cy="59" r="5.5" fill="#FFFBEB"/>
-        <path d="M36 70 C32 86, 35 104, 60 104 C85 104, 88 86, 84 70 Z" fill="#F59E0B" stroke="#B45309" stroke-width="2.5"/>
-        <path d="M45 75 C44 88, 48 102, 60 102 C72 102, 76 88, 75 75 Z" fill="#FFFBEB"/>
-        <path d="M39 70 Q60 84 81 70 L75 83 Q60 91 45 83 Z" fill="#1ABC9C" stroke="#0E6251" stroke-width="2"/>
-        <path d="M60 75 v6 M57 78 h6" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round"/>
-        <ellipse cx="47" cy="103" rx="8" ry="5.5" fill="#FFFBEB" stroke="#B45309" stroke-width="2.2"/>
-        <ellipse cx="73" cy="103" rx="8" ry="5.5" fill="#FFFBEB" stroke="#B45309" stroke-width="2.2"/>
-        <polygon points="32,42 25,15 49,26" fill="#F59E0B" stroke="#B45309" stroke-width="2.5" stroke-linejoin="round"/>
-        <polygon points="34,38 29,21 45,28" fill="#FDE68A"/>
-        <polygon points="88,42 95,15 71,26" fill="#F59E0B" stroke="#B45309" stroke-width="2.5" stroke-linejoin="round"/>
-        <polygon points="86,38 91,21 75,28" fill="#FDE68A"/>
-        <ellipse cx="60" cy="49" rx="31" ry="26" fill="#F59E0B" stroke="#B45309" stroke-width="2.5"/>
-        <path d="M33 52 C33 67, 46 74, 60 74 C74 74, 87 67, 87 52 C81 46, 72 48, 60 55 C48 48, 39 46, 33 52 Z" fill="#FFFBEB"/>
-        <ellipse cx="47" cy="38" rx="4.2" ry="2.6" fill="#FFFBEB"/>
-        <ellipse cx="73" cy="38" rx="4.2" ry="2.6" fill="#FFFBEB"/>
-        <circle cx="46" cy="48" r="3.8" fill="#161B22"/>
-        <circle cx="44.8" cy="46.6" r="1.3" fill="#FFFFFF"/>
-        <circle cx="74" cy="48" r="3.8" fill="#161B22"/>
-        <circle cx="72.8" cy="46.6" r="1.3" fill="#FFFFFF"/>
-        <ellipse cx="38" cy="56" rx="4.5" ry="2.5" fill="#FDA4AF" opacity="0.65"/>
-        <ellipse cx="82" cy="56" rx="4.5" ry="2.5" fill="#FDA4AF" opacity="0.65"/>
-        <ellipse cx="60" cy="55" rx="4.2" ry="3" fill="#161B22"/>
-        <path d="M53 60 Q56.5 64.5 60 60 Q63.5 64.5 67 60" fill="none" stroke="#161B22" stroke-width="2.3" stroke-linecap="round"/>
-        <circle cx="84" cy="68" r="12" fill="rgba(235,245,251,0.9)" stroke="#2B6CB0" stroke-width="3.2"/>
-        <line x1="92.5" y1="76.5" x2="103" y2="87" stroke="#161B22" stroke-width="4" stroke-linecap="round"/>
-      </svg>
+      <div class="ways-grid">
+        <div class="ways-chapters">
+          <!-- Pillar 1 -->
+          <article class="way-chapter is-active" data-phone-step="0" data-stop>
+            <span class="spectrum-strip" style="width:64px; margin-bottom:12px;"></span>
+            <div class="way-num-row">
+              <span class="way-pain-badge">✕ 痛點一：成分重複超標</span>
+              <span class="way-step-index">01 / 04</span>
+            </div>
+            <h3 class="way-title">AI 掃瓶 &times; 安全把關</h3>
+            <p class="way-desc">
+              拍照擷取外包裝公開營養標示，底層採 <strong>100% 確定性規則引擎</strong>，依衛福部 DRIs 第八版每日上限（UL）自動加總並攔截過量組合。
+            </p>
+            <ul class="way-bullets">
+              <li>解決跨品牌「隱形複方重疊」（如納豆紅麴含 Q10、瑪卡與綜合維他命皆含鋅）。</li>
+              <li>嚴守《食安法》與《營養師法》，偵測慢性病／懷孕／西藥字詞自動跳出紅色就醫警語。</li>
+            </ul>
+          </article>
+
+          <!-- Pillar 2 -->
+          <article class="way-chapter" data-phone-step="1" data-stop>
+            <span class="spectrum-strip" style="width:64px; margin-bottom:12px;"></span>
+            <div class="way-num-row">
+              <span class="way-pain-badge">✕ 痛點二：重複花錢</span>
+              <span class="way-step-index">02 / 04</span>
+            </div>
+            <h3 class="way-title">跨品牌去冗精算引擎</h3>
+            <p class="way-desc">
+              交叉比對「已購服藥櫃」與「考慮購買清單」，抓出跨品類重複成分，統一換算每日真實花費（NT$/日）與透明比價。
+            </p>
+            <ul class="way-bullets">
+              <li>紅綠燈標示「推薦保留／重複建議刪」，下單前直接算出每月可省金額。</li>
+              <li>一鍵匯出直式單頁 A4 個人化評估報告（含 DRIs 水位尺與交互提醒）。</li>
+            </ul>
+          </article>
+
+          <!-- Pillar 3 -->
+          <article class="way-chapter" data-phone-step="2" data-stop>
+            <span class="spectrum-strip" style="width:64px; margin-bottom:12px;"></span>
+            <div class="way-num-row">
+              <span class="way-pain-badge">✕ 痛點三：生活執行成本</span>
+              <span class="way-step-index">03 / 04</span>
+            </div>
+            <h3 class="way-title">LINE 智能提醒 &times; 低打擾補貨倒數</h3>
+            <p class="way-desc">
+              依空腹／隨餐／睡前分流提醒防吸收拮抗，支援生病吃西藥一鍵暫停；並依第一階段訪談回饋，主打「快吃完前低打擾補貨比價通知」。
+            </p>
+            <ul class="way-bullets">
+              <li>滿足不同生活型態：上班族開低打擾補貨倒數（不封鎖），熟齡族開每日定時提醒。</li>
+              <li>結合免安裝 PWA 與 LINE 生態系，點擊即打卡零下載門檻。</li>
+            </ul>
+          </article>
+
+          <!-- Pillar 4 -->
+          <article class="way-chapter" data-phone-step="3" data-stop>
+            <span class="spectrum-strip" style="width:64px; margin-bottom:12px;"></span>
+            <div class="way-num-row">
+              <span class="way-pain-badge">✕ 痛點四：家人／朋友共管與看診斷層</span>
+              <span class="way-step-index">04 / 04</span>
+            </div>
+            <h3 class="way-title">付費共管模式 &times; 20 秒全螢幕看診卡</h3>
+            <p class="way-desc">
+              最多 5 人遠端同步守護長輩與孩童，甚至是伴侶與朋友一起共管湊團購；看診時一鍵展開全螢幕大字看診卡防西藥交互風險。
+            </p>
+            <ul class="way-bullets">
+              <li>子女在自己手機維護清單，分析頁即時顯示跨品項超標警告並同步至爸媽 LINE 看診卡；日常僅採低調補貨倒數、不亂跳通知。</li>
+              <li>徹底突破個人工具「查完一次就刪 App」的低留存魔咒。</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="ways-sticky-col">
+          <div class="phone-shell">
+            <div class="phone-notch"></div>
+            <div class="phone-viewport">
+              <div class="phone-screen is-active" data-screen="0">
+                <img src="deck_assets/screen_finder.png" alt="PurePick 尋找與透明比價實機畫面" />
+              </div>
+              <div class="phone-screen" data-screen="1">
+                <img src="deck_assets/screen_analysis.png" alt="PurePick 重複去冗分析實機畫面" />
+              </div>
+              <div class="phone-screen" data-screen="2">
+                <img src="deck_assets/screen_calendar.png" alt="PurePick 服用打卡日曆與看診卡入口" />
+              </div>
+              <div class="phone-screen" data-screen="3">
+                <div class="clinic-mock">
+                  <div class="family-switcher">
+                    <span class="fam-chip">本人</span>
+                    <span class="fam-chip active">爸爸 (58歲)</span>
+                    <span class="fam-chip">媽媽</span>
+                    <span class="fam-chip">小寶 (兒童UL)</span>
+                  </div>
+                  <div class="clinic-banner">
+                    <div class="clinic-banner-tag">20 秒全螢幕門診溝通卡</div>
+                    <div class="clinic-banner-title">醫師您好，以下為目前每日保健品：</div>
+                  </div>
+                  <div class="clinic-alert-box">
+                    ⚠️ 交互與超標提醒：<br/>
+                    1. 每日「鋅」合計達 50mg（超衛福部上限 35mg）<br/>
+                    2. 含紅麴與高濃度魚油：拔牙手術前請停用，勿與 Statin 降血脂藥併服。
+                  </div>
+                  <div class="clinic-med-item">
+                    <div>
+                      <div class="clinic-med-name">銀寶善存 ＋ 南瓜籽 ＋ 螯合鋅</div>
+                      <div class="clinic-med-sub">跨 3 罐複方疊加（15 + 15 + 20 mg）</div>
+                    </div>
+                    <span class="clinic-med-dose">鋅 50mg 超標</span>
+                  </div>
+                  <div class="clinic-med-item">
+                    <div>
+                      <div class="clinic-med-name">納豆紅麴複方膠囊</div>
+                      <div class="clinic-med-sub">晚餐後 2 顆（內含輔酶 Q10 30mg）</div>
+                    </div>
+                    <span class="clinic-med-dose">留意 Statin</span>
+                  </div>
+                  <div class="clinic-med-item">
+                    <div>
+                      <div class="clinic-med-name">游離型葉黃素 10:2</div>
+                      <div class="clinic-med-sub">早餐後 1 顆（葉黃素 10mg）</div>
+                    </div>
+                    <span class="clinic-med-dose ok">安全達標</span>
+                  </div>
+                  <div class="clinic-sync-foot">
+                    ✓ 已由子女遠端更新・即時同步至爸爸 LINE 看診卡
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="phone-caption-pill" id="phone-caption-pill">實機畫面 01｜AI 掃瓶與確定性透明比價庫</div>
+        </div>
+      </div>
     </div>
+  </section>
+
+  <!-- =========================================================================
+       03. TWO-STAGE MVP METHODOLOGY (PDF Page 4) + PHASE 1 RESULTS (N=20 CSV!)
+       ========================================================================= -->
+  <section class="mvp-section" id="sec-mvp">
+    <div class="container">
+      <div data-reveal data-stop>
+        <span class="spectrum-strip"></span>
+        <div class="eyebrow">CHAPTER 03 · OUR MVP METHODOLOGY 兩階段精實驗證步驟</div>
+        <h2 class="display-h2">Our MVP methodology is simple: 先深訪驗證，再廣度行銷迭代。</h2>
+        <p class="lead-p" style="margin-top: 10px;">
+          我們將驗證拆分為清楚的兩階段，並完整記錄收集問卷與訪談過程當中的每一次產品與商模改進：
+        </p>
+      </div>
+
+      <div class="phase-steps-grid" data-reveal>
+        <div class="phase-card">
+          <span class="phase-pill">Phase 1 · 已完成（N = 20 深度訪談）✓</span>
+          <h3>手動產生分析報告並深度訪談</h3>
+          <p>
+            針對 <strong>20 位</strong>日常固定服用 3～6 種保健品之跨世代目標客群（24～67 歲），實際為每位受訪者產製個人化成分重疊與劑量評估報告，並逐一深訪 4 大核心驗證題：
+          </p>
+          <ul class="phase-step-list">
+            <li>• Step 1：蒐集 20 位受訪者固定服用清單與個人財務／家庭背景</li>
+            <li>• Step 2：產製專屬分析報告，揭露跨品牌複方重疊與 UL 水位</li>
+            <li>• Step 3：深訪 Q1 重疊痛點、Q2 提醒偏好、Q3 看診卡、Q4 家庭共管與願付價格</li>
+          </ul>
+        </div>
+
+        <div class="phase-card p2">
+          <span class="phase-pill">Phase 2 · 行銷平台 × 紀錄問卷改進</span>
+          <h3>開放平台行銷推廣 ＆ 紀錄收斂改進</h3>
+          <p>
+            將線上平台全功能免登入免費開放，透過 Dcard、Threads 與親友社群擴散引導實機試用，並銜接 SurveyCake 收集量化回饋與營運模式偏好：
+          </p>
+          <ul class="phase-step-list">
+            <li>• Step 1：免註冊開放全功能，網頁端刻意隱藏抽獎資訊過濾純抽獎客</li>
+            <li>• Step 2：以 5 杯星巴克電子券作感謝禮，總驗證現金支出控制在 NT$ 1,000 內</li>
+            <li>• Step 3：即時追蹤操作卡點與導師反饋，落實 48 小時敏捷改版並紀錄迭代歷程</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ==================== PHASE 1 RESULTS (N = 20) ==================== -->
+      <div id="sec-phase1" style="padding-top: 26px;" data-reveal data-stop>
+        <span class="spectrum-strip"></span>
+        <div class="eyebrow">CHAPTER 04 · PHASE 1 VALIDATED RESULTS 第一階段訪談成果（N = 20）</div>
+        <h2 class="display-h2">20 位受訪者 90% 有複方盲區，70% 明確願意付費購買！</h2>
+
+        <!-- 4 Headline KPI Cards -->
+        <div class="kpi-4-grid">
+          <div class="kpi-card danger">
+            <div class="kpi-num">90.0%</div>
+            <div class="kpi-label">跨品牌複方重疊盲區</div>
+            <div class="kpi-sub">18 / 20 位在不知情下買重或逼近 UL 上限（50% 痛感白花錢、40% 怕傷身）</div>
+          </div>
+          <div class="kpi-card highlight">
+            <div class="kpi-num">70.0%</div>
+            <div class="kpi-label">最終明確願意付費購買</div>
+            <div class="kpi-sub">14 / 20 位願付費訂閱（6 位觀望／僅用免費版），成功驗證付費需求</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num">NT$ 406</div>
+            <div class="kpi-label">願付客群平均月費</div>
+            <div class="kpi-sub">14 位願付者區間 NT$ 199～599／月，遠高於我們親友共享定價 NT$ 110／月</div>
+          </div>
+          <div class="kpi-card amber">
+            <div class="kpi-num">75.0%</div>
+            <div class="kpi-label">偏好「低打擾補貨提醒」</div>
+            <div class="kpi-sub">15 / 20 位怕每天推播想封鎖，最愛快吃完前提醒比價補貨（佐證導購分潤）</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive N=20 Q1-Q4 + WTP Breakdown Stage -->
+      <div class="n20-stage" data-reveal data-stop>
+        <div>
+          <div class="eyebrow" style="margin-bottom: 10px;">INTERACTIVE N=20 DASHBOARD · 點擊切換五大驗證維度</div>
+          <div class="n20-tabs">
+            <button type="button" class="n20-tab active" onclick="setN20View('wtp')">最終購買意願</button>
+            <button type="button" class="n20-tab" onclick="setN20View('q1')">Q1 複方重疊痛點</button>
+            <button type="button" class="n20-tab" onclick="setN20View('q2')">Q2 LINE 提醒偏好</button>
+            <button type="button" class="n20-tab" onclick="setN20View('q3')">Q3 20 秒看診卡</button>
+            <button type="button" class="n20-tab" onclick="setN20View('q4')">Q4 家庭共管對象</button>
+          </div>
+          <h3 id="n20-title" style="font-size: 1.32rem; font-weight: 900; margin-bottom: 6px;">
+            整體購買意願：70.0%（14/20 位）願意付費，平均願付月費 NT$ 406
+          </h3>
+          <div class="n20-bars" id="n20-bars"></div>
+          <div class="n20-quote-box" id="n20-quote"></div>
+        </div>
+
+        <div>
+          <div class="dots-grid-20" id="dots-grid-20" aria-label="20位受訪者實證分佈圖"></div>
+          <div style="text-align:center; font-size:0.79rem; font-weight:700; color:var(--ink-muted); margin-top:13px;" id="dots-caption"></div>
+        </div>
+      </div>
+
+      <!-- Lean Cost Banner -->
+      <div class="lean-cost-banner" data-reveal>
+        <div>
+          <div style="font-size:0.78rem; font-weight:800; letter-spacing:0.1em; color:#A7F3D0;">LEAN MVP TOTAL CASH SPEND · 極致精實驗證預算</div>
+          <div style="font-size:1.02rem; font-weight:700; margin-top:4px;">
+            全端與規則引擎自主開發（$0）＋ Google Vertex AI 抵免（$0）＋ Render 常駐主機（≈$225）＋ 問卷感謝禮（≈$750–850）
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:1.95rem; font-weight:900; color:#F59E7A;">&asymp; NT$ 1,000</div>
+          <div style="font-size:0.78rem; opacity:0.78;">千元內完成 20 人深訪 ＋ 全站開放實機驗證</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       04. PHASE 2 FEEDBACK & AGILE ITERATIONS (What Changed)
+       ========================================================================= -->
+  <section class="iter-section" id="sec-iter">
+    <div class="container">
+      <div data-reveal data-stop>
+        <span class="spectrum-strip"></span>
+        <div class="eyebrow">CHAPTER 05 · FEEDBACK &amp; ITERATIONS 收集訪談與問卷過程中的 4 大改進</div>
+        <h2 class="display-h2">把每一則真實反饋，轉化成 48 小時內的實作改版。</h2>
+      </div>
+
+      <div class="iter-list">
+        <div class="iter-card" data-reveal data-stop>
+          <div class="iter-feedback-side">
+            <span class="iter-source-tag">Phase 1 訪談驗證 01｜低打擾提醒定位</span>
+            <div class="iter-quote">「75% 受訪者希望是低調的補貨提醒，不希望每天被 LINE 推播轟炸而想封鎖！」</div>
+          </div>
+          <div class="iter-arrow">&rarr;</div>
+          <div class="iter-action-side">
+            <div class="iter-action-title">實作對齊：共管與提醒全面採「低調補貨倒數為主、不亂跳通知」</div>
+            <div class="iter-action-desc">
+              驗證了我們目前的共管設計方向：平常不發干擾推播，以「快吃完前低調補貨倒數與比價通知」為核心（自然銜接導購分潤），每日定時提醒則僅保留給有需要的熟齡族自由開啟。
+            </div>
+          </div>
+        </div>
+
+        <div class="iter-card" data-reveal>
+          <div class="iter-feedback-side">
+            <span class="iter-source-tag">Phase 2 試用反饋 02｜操作與手機適配</span>
+            <div class="iter-quote">「預算配單有時超支；首次進站字太多不知點哪，手機用 LINE 點開畫面會超出寬度！」</div>
+          </div>
+          <div class="iter-arrow">&rarr;</div>
+          <div class="iter-action-side">
+            <div class="iter-action-title">改版實作：嚴格預算區間演算法 ＋ 文案減半 ＋ 手機 0px 零溢出修復</div>
+            <div class="iter-action-desc">
+              強制組合月費精準落在預算上下限內，精簡 50% 說明文字並加入柴犬「選寶 Picky」3 步互動配單；全面重構 RWD，實測 375px 手機達成 0px 橫向溢出。
+            </div>
+          </div>
+        </div>
+
+        <div class="iter-card" data-reveal data-stop>
+          <div class="iter-feedback-side">
+            <span class="iter-source-tag">法規風險審視 03｜醫療與食安紅線</span>
+            <div class="iter-quote">「用 AI 推薦保健品會不會產生幻覺、踩到《食安法》療效宣稱與《營養師法》紅線？」</div>
+          </div>
+          <div class="iter-arrow">&rarr;</div>
+          <div class="iter-action-side">
+            <div class="iter-action-title">改版實作：全面改為 100% 確定性規則引擎 ＋ 高風險紅色醫療分流警語</div>
+            <div class="iter-action-desc">
+              徹底移除生成式 AI 自由推薦與「AI 營養師」字眼（AI 僅限包裝標示 OCR 擷取）；搜尋與 UL 把關 100% 由確定性公式運算，輸入慢性病／懷孕／西藥即時跳出紅色就醫警語。
+            </div>
+          </div>
+        </div>
+
+        <div class="iter-card" data-reveal>
+          <div class="iter-feedback-side">
+            <span class="iter-source-tag">訪談與留存反思 04｜突破用完即丟</span>
+            <div class="iter-quote">「個人抓完一次重複後半年不會打開，為什麼要一直付月費？」</div>
+          </div>
+          <div class="iter-arrow">&rarr;</div>
+          <div class="iter-action-side">
+            <div class="iter-action-title">改版實作：個人永久免費引流 × 最多 5 人親友共管才收費（NT$ 110/月）</div>
+            <div class="iter-action-desc">
+              結合第一階段 85% 家庭共管焦慮與 70% 付費意願（平均願付 $406/月），將個人單機版設為永久免費（鎖跨帳號動態同步防套利），把訂閱牆精準設在長輩／兒童／伴侶／朋友 5 人共管。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       05. 5-CARD FAMILY CO-MANAGEMENT FAN & CLOSING QR (PDF Page 10)
+       ========================================================================= -->
+  <section class="fan-section" id="sec-model">
+    <div class="container">
+      <div class="fan-header" data-reveal data-stop>
+        <span class="spectrum-strip"></span>
+        <div class="eyebrow">CHAPTER 06 · CO-MANAGEMENT MODEL &amp; LIVE DEMO 純 B2C 親友共管與立即體驗</div>
+        <h2 class="display-h2">個人免費引流裂變，親友 5 人共管創造長尾訂閱。</h2>
+        <p class="lead-p">
+          訪談實證願付客群平均願付 <strong>NT$ 406/月</strong>，我們採極具穿透力的親民定價 <strong>NT$ 110/月（年繳 NT$ 1,200，最多 5 人共享、平均每人每月僅 NT$ 20）</strong>，搭配透明導購分潤與非保健品類廣告：
+        </p>
+      </div>
+
+      <!-- 5-Card Scroll-Driven Fan -->
+      <div class="fan-stage" id="fan-stage">
+        <div class="fan-card" data-fan-idx="-2">
+          <div>
+            <span class="fan-role-chip">成員 01 · 年邁長輩 (35%)</span>
+            <h4>爸媽慢箋與電台瓶罐遠端代管</h4>
+          </div>
+          <p>子女遠端幫爸媽掃瓶把關，自動同步 20 秒大字看診卡至爸媽 LINE。</p>
+          <div class="fan-card-foot">高情感剛需・遠端守護</div>
+        </div>
+
+        <div class="fan-card" data-fan-idx="-1">
+          <div>
+            <span class="fan-role-chip">成員 02 · 未成年子女 (20%)</span>
+            <h4>兒童年齡層專屬 DRIs 安全上限</h4>
+          </div>
+          <p>兒童安全上限遠低於成人，防止維他命軟糖與葉黃素果凍吃過量。</p>
+          <div class="fan-card-foot">高焦慮家長藍海客群</div>
+        </div>
+
+        <div class="fan-card is-center" data-fan-idx="0">
+          <div>
+            <span class="fan-role-chip">主帳號 · 免費引流核心</span>
+            <h4>本人永久免費（鎖動態同步防套利）</h4>
+          </div>
+          <p>個人比價與 UL 試算永久 NT$ 0，一鍵輸出靜態健檢圖卡丟家族群組裂變獲客。</p>
+          <div class="fan-card-foot">升級共享：NT$ 1,200 / 年</div>
+        </div>
+
+        <div class="fan-card" data-fan-idx="1">
+          <div>
+            <span class="fan-role-chip">成員 04 · 伴侶配偶 (45%)</span>
+            <h4>防跟風團購與雙人庫存共管</h4>
+          </div>
+          <p>共享伴侶保健櫃，快吃完前低打擾提醒補貨並導引全網公開最低價。</p>
+          <div class="fan-card-foot">第一階段最高佔比場景</div>
+        </div>
+
+        <div class="fan-card" data-fan-idx="2">
+          <div>
+            <span class="fan-role-chip">成員 05 · 室友朋友</span>
+            <h4>好市多／iHerb 湊單合買分攤團</h4>
+          </div>
+          <p>5 位朋友合資年繳 1,200 元，平均一人每月僅 20 元，零阻力揪團訂閱。</p>
+          <div class="fan-card-foot">每人每月僅 NT$ 20</div>
+        </div>
+      </div>
+
+      <!-- 3-Track Zero-Sponsored Revenue Summary -->
+      <div class="models-3-grid" data-reveal>
+        <div class="mini-model-card">
+          <div class="mini-model-badge">軌道一（核心訂閱）</div>
+          <h5>親友共享守護方案</h5>
+          <div class="mini-model-price">NT$ 110 / 月・NT$ 1,200 / 年</div>
+          <p>最多 5 人跨帳號共管、分析頁超標警告與看診卡即時同步，搭配低調補貨倒數（日常不亂跳通知），具 3.7 倍願付價格安全邊際。</p>
+        </div>
+        <div class="mini-model-card">
+          <div class="mini-model-badge">軌道二（交易分潤）</div>
+          <h5>透明電商比價導購</h5>
+          <div class="mini-model-price">用戶免費・公開聯盟分潤</div>
+          <p>順應 75% 受訪者「補貨提醒」需求，導引 momo／蝦皮／iHerb 公開最低價，排序絕不受分潤干預。</p>
+        </div>
+        <div class="mini-model-card">
+          <div class="mini-model-badge">軌道三（流量變現）</div>
+          <h5>非保健品類一般廣告</h5>
+          <div class="mini-model-price">用戶免費・嚴格品類隔離</div>
+          <p>全面封鎖保健品與藥廠廣告主，隨「A 牌 vs B 牌公開比較頁」SEO 自然流量穩健變現。</p>
+        </div>
+      </div>
+
+      <!-- Sincerity Punchline with Scroll-Drawn Spectrum Underline -->
+      <div class="sincere-block" id="sincere-block" data-reveal>
+        <p class="sincere-quote">
+          市面上有一千個叫你多買一罐的電商，<br/>
+          卻只有一個<span class="draw-underline-wrap">敢幫全家少買一罐的 PurePick。<span class="draw-underline" id="draw-underline"></span></span>
+        </p>
+      </div>
+
+      <!-- Closing Card (Aligned with PDF Page 10) -->
+      <div class="qr-closing-card" data-reveal data-stop>
+        <div>
+          <div class="eyebrow" style="color:var(--amber);">SCAN RIGHT NOW! · 現場掃碼實機體驗</div>
+          <h2 class="display-h2" style="margin-bottom: 10px;">Always Make the Optimal Choice.</h2>
+          <p class="lead-p" style="font-size: 1.05rem; margin-bottom: 22px;">
+            <strong>THE END · Thank You For Listening</strong><br/>
+            MVP 驗證期間免登入全功能免費開放，歡迎掃描右側 QR Code 親自體驗好選保健 PurePick！
+          </p>
+          <div class="hero-cta-row">
+            <a href="https://carenav-nin9.onrender.com" target="_blank" rel="noopener noreferrer" class="btn-dark">
+              開啟線上實機 carenav-nin9.onrender.com &nearr;
+            </a>
+            <a href="#sec-hero" class="btn-ghost">&uarr; 回到簡報頂部</a>
+          </div>
+          <div style="margin-top: 18px; font-size: 0.88rem; font-weight: 700; color: var(--ink-muted);">
+            國立政治大學 創新創業入門第八組（The Navigators）｜好選保健 PurePick
+          </div>
+        </div>
+
+        <div style="text-align:center;">
+          <div class="qr-box-frame">
+            <img src="deck_assets/qr_purepick.png" alt="好選保健 PurePick 實機體驗 QR Code"
+                 onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=https%3A%2F%2Fcarenav-nin9.onrender.com'" />
+          </div>
+          <div style="margin-top: 12px; font-size: 0.86rem; font-weight: 800; color: var(--ink);">
+            Scan right now! 免下載即開即用
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Presenter Step Bar -->
+  <div class="presenter-pill" title="台上簡報可用鍵盤 ↑ / ↓ 精準跳段">
+    <button type="button" onclick="stepStop(-1)" aria-label="上一段">&uarr;</button>
+    <span class="presenter-step-label" id="presenter-step-label">01 / 15</span>
+    <button type="button" onclick="stepStop(1)" aria-label="下一段">&darr;</button>
   </div>
-</div></div>
 
-<script src="beatdeck-stage.js"></script>
-<script>
-const { spawn, lines, count } = Beatdeck;
-spawn('[data-group="people"]', 20, 'person');
-
-// ---------- Coordinates & Spatial Formations ----------
-const shelf6 = (i) => ({ x: 1120 + (i % 3) * 205, y: 400 + Math.floor(i / 3) * 290, s: 0.92 });
-const peopleGrid = (i) => ({ x: 1140 + (i % 5) * 124, y: 340 + Math.floor(i / 5) * 124 });
-const stagger = (i, step = 45, base = 0) => base + i * step;
-
-// ---------- Keyed Text Helpers (unified left edge = 140px) ----------
-const chap = (label) => ({ k: 'chap', at: 'left:140px;top:140px', html: `<div class="chap">${label}</div>` });
-const head = (k, arr, n, top = 196, cls = 'h1', w = 860, d = 0) => ({
-  k,
-  at: `left:140px;top:${top}px;width:${w}px`,
-  html: `<div class="${cls}" data-expected-lines="${n}">${lines(arr, d)}</div>`
-});
-const body = (k, html, top, w = 780, d = 420) => ({
-  k,
-  at: `left:140px;top:${top}px;width:${w}px`,
-  html: `<div class="body">${html}</div>`,
-  d
-});
-const stat = (k, val, unitHtml, top = 460, cls = 'num', dec = 0) => ({
-  k,
-  at: `left:140px;top:${top}px;width:780px`,
-  html: `<div class="${cls}">${count(val, { dec })}</div><div class="unit">${unitHtml}</div>`
-});
-
-const beats = [
-  // ==================== 01 · 軸轉歷程 ====================
-  {
-    id: 'cover',
-    chapter: '01 · 軸轉歷程',
-    say: '大家好，我們是政大創創入門第八組。今天帶大家看我們從高齡用藥出發，最後做出好選保健的完整歷程。',
-    note: '開場先建立輕鬆節奏，帶出兩次軸轉與最終實機成果。',
-    cast: { picky: { x: 1440, y: 540, s: 1.15 } },
-    groups: {
-      bottles: (i) => i < 3
-        ? { x: 1180 + i * 240, y: 760, s: 0.62, cls: i === 0 ? 'amber' : '', d: stagger(i, 70, 220) }
-        : null
-    },
-    text: [
-      chap('FINAL REPORT · 政大創創第八組'),
-      head('lead', ['好選保健', '<em class="tl">PurePick</em>'], 2, 230, 'h1', 820),
-      body('sub', '獨立第三方跨品牌保健食品精算與管理平台。<br>從軸轉起點、實機驗證到未來展望的期末報告。', 490, 740, 500)
-    ]
-  },
-
-  {
-    id: 'pivot-rx',
-    chapter: '01 · 軸轉歷程',
-    say: '我們最早從台灣六十五歲以上長者出發，平均有三點一個慢性病，跨科拿藥常有重複風險。但訪談發現，醫院內部系統和新健保制度正在直接解決處方藥問題。',
-    note: '強調不是需求不存在，而是醫院與健保系統已進場覆蓋。',
-    groups: {
-      bottles: (i) => ({
-        x: 1120 + (i % 3) * 185,
-        y: 380 + Math.floor(i / 3) * 265,
-        s: 0.78,
-        cls: 'spent',
-        d: stagger(i, 45, 100)
-      })
-    },
-    cast: { rule: { x: 1305, y: 515, w: 620, h: 4, cls: 'dashed', d: 350 } },
-    text: [
-      chap('01 · 軸轉歷程 · 起點'),
-      head('lead', ['長者平均 3.1 個慢性病', '但醫院系統已進場'], 2, 196, 'h2', 820),
-      stat('num', 3.1, '項平均慢性病（65 歲以上長者）<small>醫院內部系統與新健保整合正在解決處方藥重複</small>', 410, 'num', 1)
-    ]
-  },
-
-  {
-    id: 'pivot-care',
-    chapter: '01 · 軸轉歷程',
-    say: '於是我們第一次軸轉，改做面向中高收入子女的智慧陪病服務，以人為主、軟體為輔。但實際推進立刻撞牆，很難媒合到足夠的沉睡護理師人才。',
-    note: '停頓一下，點出人力供給端是線下服務最大瓶頸。',
-    cast: {
-      careNurse: { x: 1140, y: 540, s: 1.05 },
-      careElder: { x: 1620, y: 540, s: 1.05 },
-      rule: { x: 1380, y: 540, w: 220, h: 4, cls: 'dashed', d: 280 }
-    },
-    text: [
-      chap('01 · 軸轉歷程 · 第二站'),
-      head('lead', ['轉做智慧陪病服務', '卻卡在護理師供給'], 2, 196, 'h2', 820),
-      body('desc', '原規劃以<strong>陪病服務為主、軟體為輔</strong>，服務中高收入子女家庭。', 430, 740, 260),
-      { k: 'but', at: 'left:140px;top:600px;width:760px', html: '<div class="but-tag">現實瓶頸</div><div class="but-line">難以媒合沉睡護理師人才，<br>線下重人力無法快速規模化。</div>', d: 480 }
-    ]
-  },
-
-  {
-    id: 'pivot-turn',
-    chapter: '01 · 軸轉歷程',
-    cut: true,
-    say: '所以我們問自己一個問題：處方藥有醫院和健保管，那每天擺在餐桌上、跨品牌亂買亂吃的保健食品，誰來把關？',
-    note: '語氣放慢，引出主角選寶 Picky 與核心市場盲區。',
-    cast: { picky: { x: 1380, y: 540, s: 1.25 } },
-    groups: {
-      bottles: (i) => ({ ...shelf6(i), s: 0.72, o: 0.35, d: stagger(i, 40, 220) })
-    },
-    text: [
-      chap('01 · 軸轉歷程 · 轉折'),
-      { k: 'so', at: 'left:140px;top:240px;width:820px', html: `<div class="so-word" data-expected-lines="1">${lines(['SO……'])}</div>` },
-      body('lead2', '處方藥有醫院與健保系統把關。<br>我們把鏡頭轉向<strong>沒有把關者的跨品牌保健食品</strong>。', 510, 780, 420)
-    ]
-  },
-
-  // ==================== 02 · 好選保健平台 ====================
-  {
-    id: 'platform-core',
-    chapter: '02 · 好選保健平台',
-    say: '這就是好選保健 PurePick。我們站在獨立第三方立場，透過跨品牌比較、精算引擎和 LINE 智慧提醒，直接解決吃超標、多花錢和忘記吃三大痛點。',
-    note: '點出三個核心標籤：獨立第三方、跨品牌保健品、健康管理平台。',
-    cast: { picky: { x: 1740, y: 760, s: 0.72 } },
-    groups: {
-      bottles: (i) => ({ ...shelf6(i), x: 1090 + (i % 3) * 185, y: 350 + Math.floor(i / 3) * 260, s: 0.82, d: stagger(i, 35) })
-    },
-    text: [
-      chap('02 · 好選保健平台'),
-      head('lead', ['獨立第三方跨品牌把關'], 1, 196, 'h2', 820),
-      { k: 'tags', at: 'left:140px;top:292px;width:800px', html: '<div class="tag-line">#獨立第三方　#跨品牌　#健康管理</div>', d: 200 },
-      {
-        k: 'cols',
-        at: 'left:140px;top:384px;width:780px',
-        html: '<div class="col-item"><strong>成分超標 → 跨品牌比較</strong><span>衛福部上限攝取量 (UL)</span></div>'
-            + '<div class="col-item"><strong>花費冗餘 → 精算引擎</strong><span>換算日費、挑出重複項</span></div>'
-            + '<div class="col-item"><strong>執行困難 → LINE 智慧提醒</strong><span>日曆打卡、推播、看診卡</span></div>',
-        d: 360
-      }
-    ]
-  },
-
-  {
-    id: 'signature-overlap',
-    chapter: '02 · 好選保健平台',
-    say: '看一個最常見的例子。許多人買了納豆紅麴，又單買一罐輔酶 Q10，沒注意到納豆紅麴本身已含三十毫克 Q10，兩罐加起來直接衝到六十毫克，突破食藥署每日上限。',
-    note: '招牌畫面一：觀眾看著兩罐移到一起、紅條衝破 30mg 警戒線。',
-    cast: {
-      picky: { x: 1030, y: 760, s: 0.68 },
-      meterTrack: { x: 1410, y: 760, w: 520, h: 36 },
-      meterFill: { x: 1410, y: 760, w: 516, h: 32, d: 350 },
-      ulMarker: { x: 1410, y: 760, w: 4, h: 96, d: 200 }
-    },
-    groups: {
-      bottles: (i) => {
-        if (i === 0) return { x: 1270, y: 470, s: 1.08, cls: 'warn', d: 120 };
-        if (i === 1) return { x: 1540, y: 470, s: 1.08, cls: 'warn', d: 220 };
-        return null;
-      }
-    },
-    text: [
-      chap('02 · 好選保健平台 · 核心精算'),
-      head('lead', ['不同品名的兩罐', '疊出 200% 超標劑量'], 2, 196, 'h2', 820),
-      stat('q10', 60, '毫克／日（納豆紅麴 ＋ 單方 Q10）<small>突破食藥署 Q10 每日上限 30 毫克</small>', 420, 'num danger'),
-      { k: 'ulCap', at: 'left:1340px;top:824px;width:240px', html: '<div class="meter-ul">法規上限 30 mg</div>', d: 350 },
-      { k: 'fillCap', at: 'left:1500px;top:694px;width:240px', html: '<div class="meter-cap">實測 60 mg</div>', d: 500 }
-    ]
-  },
-
-  {
-    id: 'platform-live',
-    chapter: '02 · 好選保健平台',
-    say: '這是目前已經上線運作的手機版畫面。使用者把想買和正在吃的品項放進清單，系統立刻算出重複項、標出建議刪除的品項，並換算每月能省下多少錢。',
-    note: '真實產品截圖：展示立省 3,780 元與紅綠燈建議保留／重複建議刪。',
-    cast: {
-      phone: { x: 1410, y: 540, s: 0.96 },
-      picky: { x: 1030, y: 770, s: 0.72 }
-    },
-    text: [
-      chap('02 · 好選保健平台 · 實機畫面'),
-      head('lead', ['買前先放進清單', '一秒抓出重複開銷'], 2, 196, 'h2', 780),
-      {
-        k: 'call1',
-        at: 'left:140px;top:430px;width:740px',
-        html: '<div class="col-item"><strong>1. 預算區間精算篩選</strong><span>選寶三步配出嚴格落在預算內的高效組合</span></div>'
-            + '<div class="col-item"><strong>2. 紅綠燈去冗分析</strong><span>紅標提醒重複建議刪，直接計算每月省下金額</span></div>'
-            + '<div class="col-item"><strong>3. 服用日曆與看診卡</strong><span>每日打卡、感冒暫停與 20 秒大字看診清單</span></div>',
-        d: 320
-      }
-    ]
-  },
-
-  {
-    id: 'programs',
-    chapter: '02 · 好選保健平台',
-    cut: true,
-    say: '商業模式採消費者訂閱制以維持獨立中立。免費版提供比價、表單推薦、三款清單分析與每日打卡；付費版年繳一千元，解鎖無上限比對、安全劑量把關與身體日誌每週總結。',
-    note: '年繳 NT$ 1,000（月繳 NT$ 99），少買半罐重複品就回本；現階段 MVP 全功能免費開放。',
-    cast: {
-      qr: { x: 1620, y: 740, s: 0.92 },
-      rule: { x: 760, y: 625, w: 2, h: 430 }
-    },
-    text: [
-      chap('02 · 好選保健平台 · 訂閱方案'),
-      head('lead', ['免費比價打底', 'Pro 年繳一千元把關'], 2, 196, 'h2', 900),
-      {
-        k: 'freeCol',
-        at: 'left:140px;top:400px;width:560px',
-        html: '<div class="col-head teal">免費版　NT$ 0</div>'
-            + '<div class="col-item">各品牌成分與日費比價</div>'
-            + '<div class="col-item">互動表單推薦組合</div>'
-            + '<div class="col-item">3 款清單重複分析</div>'
-            + '<div class="col-item">每日服用打卡</div>',
-        d: 260
-      },
-      {
-        k: 'proCol',
-        at: 'left:810px;top:400px;width:620px',
-        html: '<div class="col-head accent">付費版 Pro　年繳 NT$ 1,000</div>'
-            + '<div class="col-item">包含免費版全部功能</div>'
-            + '<div class="col-item">無上限清單重複比對</div>'
-            + '<div class="col-item">安全劑量 UL 把關</div>'
-            + '<div class="col-item">身體日誌與每週總結</div>'
-            + '<div class="col-item">週報反饋至尋找表單</div>',
-        d: 380
-      },
-      { k: 'qrNote', at: 'left:1480px;top:912px;width:280px', html: '<div class="callout" style="text-align:center">掃碼試用<small>驗證期全開放</small></div>', d: 480 }
-    ]
-  },
-
-  // ==================== 03 · 兩階段驗證 ====================
-  {
-    id: 'mvp-path',
-    chapter: '03 · 兩階段驗證',
-    cut: true,
-    say: '為了驗證痛點是不是真的夠痛，我們的 MVP 採先深後廣兩階段：第一階段先手動產製專屬分析報告並深度訪談，第二階段再把平台行銷出去收集廣泛回饋。',
-    note: 'Phase 1 已於 11/28 完成；Phase 2 持續收斂至 12/24 期末報告。',
-    cast: {
-      rule: { x: 960, y: 520, w: 1460, h: 4, cls: 'teal' },
-      nodeP1: { x: 520, y: 520, s: 1.3 },
-      nodeP2: { x: 1380, y: 520, s: 1.3 }
-    },
-    text: [
-      chap('03 · 兩階段驗證'),
-      head('lead', ['先深度報告訪談', '再廣度行銷收斂'], 2, 196, 'h2', 900),
-      {
-        k: 'p1',
-        at: 'left:140px;top:590px;width:740px',
-        html: '<div class="col-head teal">Phase 1 · 已完成</div><div class="body">手動產製專屬單頁 A4 分析報告，<br>逐一訪談目標客群，驗證痛點真偽。</div>',
-        d: 320
-      },
-      {
-        k: 'p2',
-        at: 'left:1020px;top:590px;width:740px',
-        html: '<div class="col-head accent">Phase 2 · 進行中至 12/24</div><div class="body">全功能免費開放試用，透過問卷行銷<br>收集大眾操作順暢度與付費意願。</div>',
-        d: 460
-      }
-    ]
-  },
-
-  {
-    id: 'mvp-funnel-20',
-    chapter: '03 · 兩階段驗證',
-    say: '第一階段我們先蒐集了二十位固定吃多罐保健品的真實消費者，涵蓋二十多歲到六十歲以上，平均每人每天同時吃四點二款。',
-    note: '招牌畫面二（第一拍）：20 顆圓點代表 20 位真實盤點對象。',
-    groups: {
-      people: (i) => ({ ...peopleGrid(i), d: stagger(i, 22, 120) })
-    },
-    text: [
-      chap('03 · 兩階段驗證 · Phase 1'),
-      head('lead', ['先盤點 20 位多瓶族群'], 1, 196, 'h2', 820),
-      stat('cnt', 20, '位日常多瓶服用者母體<small>平均每人同時服用 4.2 款保健食品</small>', 410, 'num teal')
-    ]
-  },
-
-  {
-    id: 'mvp-funnel-11',
-    chapter: '03 · 兩階段驗證',
-    pdfSkip: true,
-    say: '接著我們依購買力篩出月收入五萬元以上、扣除極端高收離群值的十一位核心目標客群，逐一產製專屬 A4 分析報告並深度採訪。',
-    note: '9 顆圓點變灰下沉，11 位核心對象留下。',
-    groups: {
-      people: (i) => i < 11
-        ? { ...peopleGrid(i), cls: 'safe', s: 1.08 }
-        : { ...peopleGrid(i), y: peopleGrid(i).y + 44, cls: 'dim', s: 0.78, d: (i - 11) * 45 }
-    },
-    text: [
-      chap('03 · 兩階段驗證 · Phase 1'),
-      head('lead', ['篩出 11 位核心客群', '交付專屬 A4 報告'], 2, 196, 'h2', 820),
-      stat('cnt', 11, '位月收 5 萬以上核心受訪者<small>每人皆取得個人化成分重疊與劑量健檢報告</small>', 430, 'num teal')
-    ]
-  },
-
-  {
-    id: 'mvp-funnel-10',
-    chapter: '03 · 兩階段驗證',
-    say: '訪談結果顛覆了原本的想像。大家很少買兩罐同名商品，但十一位裡面有十位、高達九成一，都在不知情下買到隱形複方重疊或超標，平均每月可直接省下五百三十五元。',
-    note: '10 顆亮起警示紅點，1 顆維持青綠安全；選寶 Picky 進場呼應。',
-    cast: { picky: { x: 1755, y: 830, s: 0.6 } },
-    groups: {
-      people: (i) => {
-        if (i < 10) return { ...peopleGrid(i), cls: 'hot', s: 1.15, d: i * 35 };
-        if (i === 10) return { ...peopleGrid(i), cls: 'safe', s: 1.0 };
-        return { ...peopleGrid(i), y: peopleGrid(i).y + 44, cls: 'dim', s: 0.72, o: 0.45 };
-      }
-    },
-    text: [
-      chap('03 · 兩階段驗證 · 實證結果'),
-      head('lead', ['11 人中有 10 人', '買到隱形複方重疊'], 2, 196, 'h2', 820),
-      stat('pct', 90.9, '％ 檢出隱形重疊或劑量超標<small>平均每人每月可省下 NT$ 535，一年省逾 6,000 元</small>', 430, 'num danger', 1)
-    ]
-  },
-
-  {
-    id: 'mvp-case-zinc',
-    chapter: '03 · 兩階段驗證',
-    say: '以受訪的郭總幹事為例，他每天吃銀寶善存、南瓜籽複方加一罐螯合鋅，三個包裝名稱完全不同，但每天合計吃進五十毫克鋅，遠超過衛福部三十五毫克上限。',
-    note: '鏡頭微推進，讓三個不同包裝的瓶子在舞台上並排堆疊出超標紅條。',
-    cam: [1020, 540, 1.06],
-    cast: {
-      meterTrack: { x: 1410, y: 760, w: 520, h: 36 },
-      meterFill: { x: 1380, y: 760, w: 460, h: 32, d: 300 },
-      ulMarker: { x: 1350, y: 760, w: 4, h: 96, d: 200 }
-    },
-    groups: {
-      bottles: (i) => {
-        if (i === 2) return { x: 1180, y: 470, s: 1.0, cls: 'warn', d: 100 };
-        if (i === 3) return { x: 1390, y: 470, s: 1.0, cls: 'warn', d: 200 };
-        if (i === 4) return { x: 1600, y: 470, s: 1.0, cls: 'warn', d: 300 };
-        return null;
-      }
-    },
-    text: [
-      chap('03 · 兩階段驗證 · 真實個案'),
-      head('lead', ['三個不同包裝', '疊出 50 毫克超標鋅'], 2, 196, 'h2', 820),
-      stat('zn', 50, '毫克／日（銀寶善存 ＋ 南瓜籽 ＋ 螯合鋅）<small>衛福部 DRIs 每日安全上限 (UL) 為 35 毫克</small>', 420, 'num danger'),
-      { k: 'ulCap', at: 'left:1280px;top:824px;width:240px', html: '<div class="meter-ul">安全上限 35 mg</div>', d: 350 },
-      { k: 'fillCap', at: 'left:1490px;top:694px;width:220px', html: '<div class="meter-cap">實測 50 mg</div>', d: 480 }
-    ]
-  },
-
-  {
-    id: 'mvp-phase2',
-    chapter: '03 · 兩階段驗證',
-    say: '接著進入第二階段問卷行銷。網頁端全功能免費開放，且刻意不在網頁上寫抽獎訊息，確保填寫問卷的人都先實際操作過平台。整體驗證期現金投入僅約一千元。',
-    note: 'SurveyCake 數據於 12/24 期末收斂，目標 50 份以上有效樣本、順暢度達 4 分以上；12/30 抽獎兌現。',
-    cast: { rule: { x: 960, y: 690, w: 1640, h: 3, cls: 'teal' } },
-    text: [
-      chap('03 · 兩階段驗證 · Phase 2'),
-      head('lead', ['一千元現金成本', '完成大眾實機驗證'], 2, 196, 'h2', 920),
-      {
-        k: 'm1',
-        at: 'left:140px;top:440px;width:480px',
-        html: '<div class="col-head teal">純粹試用</div><div class="body" style="font-size:28px">全功能免登入開放，網頁不寫抽獎。</div>',
-        d: 260
-      },
-      {
-        k: 'm2',
-        at: 'left:700px;top:440px;width:480px',
-        html: '<div class="col-head accent">12/24 目標</div><div class="body" style="font-size:28px">問卷回收 50 份以上，順暢度達 4.0。</div>',
-        d: 380
-      },
-      {
-        k: 'm3',
-        at: 'left:1260px;top:440px;width:520px',
-        html: '<div class="col-head">總投入 NT$ 1,000</div><div class="body" style="font-size:28px">雲端主機加感謝禮，AI 抵免 $0。</div>',
-        d: 500
-      },
-      { k: 'foot', at: 'left:140px;top:740px;width:1520px', html: '<div class="body" style="font-size:28px">已依首波回饋上線：預算上下限把關、文案精簡與手機適配。</div>', d: 620 }
-    ]
-  },
-
-  // ==================== 04 · 未來展望 ====================
-  {
-    id: 'future-nhi',
-    chapter: '04 · 未來展望',
-    cut: true,
-    say: '談完驗證，下一步是對接健保快易通的健康存摺 SDK。取得處方紀錄後，系統就能直接幫使用者檢查西藥和保健品的交互作用，並依個人體況給出更貼合的推薦。',
-    note: '呼應一開始的處方藥起點：改由官方 SDK 授權介接，形成結構性護城河。',
-    cast: {
-      nhiNode: { x: 540, y: 450 },
-      ppNode: { x: 1380, y: 450 },
-      rule: { x: 960, y: 450, w: 420, h: 4, cls: 'teal' }
-    },
-    text: [
-      chap('04 · 未來展望'),
-      head('lead', ['對接健保快易通', '補齊西藥交互防線'], 2, 180, 'h2', 920),
-      { k: 'bridge', at: 'left:770px;top:388px;width:380px', html: '<div class="callout" style="text-align:center;color:var(--accent)">HL7 FHIR 授權</div>', d: 280 },
-      {
-        k: 'f1',
-        at: 'left:140px;top:590px;width:740px',
-        html: '<div class="col-head accent">01 · 直接檢查交互作用</div><div class="body" style="font-size:29px">讀取處方西藥，取代手動看診卡，即時攔截交互風險。</div>',
-        d: 360
-      },
-      {
-        k: 'f2',
-        at: 'left:1020px;top:590px;width:740px',
-        html: '<div class="col-head teal">02 · 更智慧的保健推薦</div><div class="body" style="font-size:29px">結合用藥紀錄與體感日誌，推薦更貼合體況的組合。</div>',
-        d: 480
-      }
-    ]
-  },
-
-  // ==================== 05 · 立即體驗 ====================
-  {
-    id: 'closing',
-    chapter: '05 · 立即體驗',
-    cut: true,
-    say: '歡迎現在拿起手機掃描畫面上的 QR Code，親自體驗好選保健 PurePick，幫自己抓出多買的那一罐。謝謝各位老師與同學聆聽。',
-    note: '停留在這一頁讓評審與同學掃碼體驗並進入 Q&A。',
-    cast: {
-      qr: { x: 1450, y: 500, s: 1.15 },
-      picky: { x: 1120, y: 620, s: 0.92 }
-    },
-    text: [
-      chap('政大創創入門第八組 · 好選保健 PurePick'),
-      head('lead', ['現在掃碼體驗', '抓出多買的那一罐'], 2, 240, 'h1', 840),
-      body('slogan', 'Always Make the Greatest Choice.', 520, 760, 320),
-      { k: 'url', at: 'left:140px;top:630px;width:820px', html: '<div class="url-line">https://carenav-nin9.onrender.com</div>', d: 480 },
-      { k: 'qrTip', at: 'left:1290px;top:710px;width:320px', html: '<div class="callout" style="text-align:center">手機掃碼免登入即用<small>歡迎體驗並填寫回饋問卷</small></div>', d: 560 }
-    ]
-  }
-];
-
-Beatdeck.stage({
-  meta: {
-    title: '好選保健 PurePick｜創創入門第八組期末簡報',
-    lang: 'zh-Hant',
-    brand: true,
-    speechRate: 3.6,
-    targetMinutes: 7,
-    spine: {
-      promise: '好選保健以獨立第三方立場，替每天吃多罐保健品的消費者拆穿隱形複方重疊與超標風險。',
-      protagonist: '選寶 Picky，陪伴使用者檢查跨品牌成分重疊與劑量安全的柴犬助手',
-      shape: '軸轉歷程 → 產品解法 → 兩階段實證 → 未來展望 → 現場體驗',
-      from: '保健食品多吃無害，頂多是自己挑幾罐主流品牌來吃。',
-      to: '掃碼打開好選保健，檢查自己和家人的保健品有沒有隱形重疊與超標。',
-      sections: [
-        { chapter: '01 · 軸轉歷程', claim: '處方藥已有醫院與健保整合，陪病受限護理師供給，我們轉向無人把關的跨品牌保健食品。', why: '從起點出發' },
-        { chapter: '02 · 好選保健平台', claim: '好選保健以獨立第三方立場，跨品牌拆穿複方重疊、精算每日單價並協助日常服用。', why: '因此' },
-        { chapter: '03 · 兩階段驗證', claim: '先以 20 篩 11 深度報告確認 90.9% 隱形重疊痛點，再以低成本全功能試用搭配問卷收斂大眾回饋。', why: '為證明痛點真實存在' },
-        { chapter: '04 · 未來展望', claim: '對接健保快易通健康存摺後，能自動比對西藥處方交互作用並給出更貼合體況的推薦。', why: '在此基礎上' },
-        { chapter: '05 · 立即體驗', claim: '現場掃碼免登入即可試用好選保健，立刻抓出多買的那一罐。', why: '最後邀請現場驗證' }
-      ]
+  <script>
+    /* =========================================================================
+       1. PALETTE & FULLSCREEN TOGGLES
+       ========================================================================= */
+    function togglePalette() {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-palette') === 'lavender' ? 'paper' : 'lavender';
+      html.setAttribute('data-palette', next);
+      document.getElementById('palette-btn').textContent =
+        next === 'lavender' ? '色調：薰衣草霧灰' : '色調：暖霧臨床紙感';
     }
-  },
-  beats
-});
-</script>
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    /* =========================================================================
+       2. HERO 2D PHYSICS FALLING SUPPLEMENT CAPSULES
+          (11 desktop / 7 mobile, 480ms settle + 160ms stagger, sprite cached)
+       ========================================================================= */
+    (function initPillPhysics() {
+      const canvas = document.getElementById('pill-physics-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d', { alpha: true });
+      let W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const PILL_CATALOG = [
+        { text: '納豆紅麴 (含Q10)', bg: '#FDE2E4', fg: '#9F1239', warn: true },
+        { text: '單方 Q10 60mg !', bg: '#FECDD3', fg: '#881337', warn: true },
+        { text: '鋅 50mg 超上限 !', bg: '#FED7AA', fg: '#9A3412', warn: true },
+        { text: '高濃度魚油 EPA', bg: '#D8F3DC', fg: '#1B4332', warn: false },
+        { text: '游離葉黃素 10:2', bg: '#E0E7FF', fg: '#1E3A8A', warn: false },
+        { text: '銀寶善存 15mg鋅', bg: '#F3E8FF', fg: '#581C87', warn: false },
+        { text: '南瓜籽複方', bg: '#FEF3C7', fg: '#78350F', warn: false },
+        { text: '海藻鈣 + D3', bg: '#CCFBF1', fg: '#115E59', warn: false },
+        { text: '螯合鋅 20mg', bg: '#FFE4E6', fg: '#9F1239', warn: true },
+        { text: '緩釋 B 群', bg: '#E2ECE9', fg: '#1F2937', warn: false },
+        { text: 'PurePick 0業配 ✓', bg: '#231B1A', fg: '#FAF8FD', warn: false }
+      ];
+
+      const CANVAS_FONT = '700 13px "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif';
+      const spriteCache = new Map();
+      const pills = [];
+      let physicsRunning = false;
+      let restFrames = 0;
+      let lastTs = 0;
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        W = rect.width;
+        H = rect.height;
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function getPillSprite(item) {
+        const key = `${item.text}_${dpr}`;
+        if (spriteCache.has(key)) return spriteCache.get(key);
+
+        ctx.font = CANVAS_FONT;
+        const tw = ctx.measureText(item.text).width;
+        const w = Math.ceil(Math.max(112, tw + 30));
+        const h = 34;
+        const pad = 4;
+
+        const off = document.createElement('canvas');
+        off.width = Math.ceil((w + pad * 2) * dpr);
+        off.height = Math.ceil((h + pad * 2) * dpr);
+        const octx = off.getContext('2d');
+        octx.scale(dpr, dpr);
+
+        octx.beginPath();
+        octx.roundRect(pad, pad, w, h, h / 2);
+        octx.fillStyle = item.bg;
+        octx.fill();
+        octx.lineWidth = 1.4;
+        octx.strokeStyle = item.warn ? 'rgba(159, 18, 57, 0.38)' : 'rgba(35, 27, 26, 0.22)';
+        octx.stroke();
+
+        octx.font = CANVAS_FONT;
+        octx.textAlign = 'center';
+        octx.textBaseline = 'middle';
+        octx.fillStyle = item.fg;
+        octx.fillText(item.text, pad + w / 2, pad + h / 2 + 0.5);
+
+        const data = { canvas: off, w, h, drawW: w + pad * 2, drawH: h + pad * 2 };
+        spriteCache.set(key, data);
+        return data;
+      }
+
+      function wakePhysics() {
+        restFrames = 0;
+        if (!physicsRunning) {
+          physicsRunning = true;
+          lastTs = 0;
+          requestAnimationFrame(stepPhysics);
+        }
+      }
+
+      function createPill(item, x, y, delayMs = 0) {
+        const sprite = getPillSprite(item);
+        return {
+          x: x ?? (W * 0.62 + Math.random() * (W * 0.28)),
+          y: y ?? -32,
+          vx: (Math.random() - 0.5) * 1.3,
+          vy: 0.6 + Math.random() * 0.7,
+          w: sprite.w, h: sprite.h,
+          angle: (Math.random() - 0.5) * 0.22,
+          va: (Math.random() - 0.5) * 0.008,
+          releaseAt: performance.now() + delayMs,
+          sprite,
+          itemRef: item
+        };
+      }
+
+      resize();
+      window.addEventListener('resize', () => {
+        spriteCache.clear();
+        resize();
+        for (const p of pills) p.sprite = getPillSprite(p.itemRef);
+        wakePhysics();
+      });
+
+      const initialCount = window.innerWidth < 768 ? 7 : 11;
+      for (let i = 0; i < initialCount; i++) {
+        const item = PILL_CATALOG[i % PILL_CATALOG.length];
+        const minRatio = window.innerWidth < 960 ? 0.35 : 0.60;
+        const spanRatio = window.innerWidth < 960 ? 0.50 : 0.30;
+        const laneX = W * (minRatio + ((i * 0.11) % spanRatio)) + (Math.random() - 0.5) * 28;
+        pills.push(createPill(item, laneX, -36, 480 + i * 160));
+      }
+
+      window.spawnBurstPills = function () {
+        for (let i = 0; i < 4; i++) {
+          const item = PILL_CATALOG[Math.floor(Math.random() * PILL_CATALOG.length)];
+          pills.push(createPill(item, W * (0.58 + Math.random() * 0.32), -32, i * 140));
+        }
+        if (pills.length > 18) pills.splice(0, pills.length - 18);
+        wakePhysics();
+      };
+
+      canvas.addEventListener('click', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        let hit = false;
+        const now = performance.now();
+        for (const p of pills) {
+          if (now < p.releaseAt) continue;
+          const dx = p.x - mx, dy = p.y - my;
+          if (Math.hypot(dx, dy) < 105) {
+            p.vy = -6.5 - Math.random() * 3;
+            p.vx += (dx / 65) * 2.8;
+            p.va = (Math.random() - 0.5) * 0.045;
+            hit = true;
+          }
+        }
+        if (!hit && pills.length < 18) {
+          const item = PILL_CATALOG[Math.floor(Math.random() * PILL_CATALOG.length)];
+          pills.push(createPill(item, mx, my - 8, 0));
+        }
+        wakePhysics();
+      });
+
+      function stepPhysics(now) {
+        if (!lastTs) lastTs = now;
+        const dt = Math.min(2.0, Math.max(0.5, (now - lastTs) / 16.667));
+        lastTs = now;
+
+        if (window.scrollY > H + 40) {
+          physicsRunning = false;
+          return;
+        }
+
+        ctx.clearRect(0, 0, W, H);
+        const floorY = H - 18;
+        let totalMotion = 0;
+        let pendingCount = 0;
+
+        for (let i = 0; i < pills.length; i++) {
+          const p = pills[i];
+          if (now < p.releaseAt) { pendingCount++; continue; }
+
+          p.vy += 0.26 * dt;
+          const damp = Math.pow(0.988, dt);
+          p.vx *= damp;
+          p.vy *= damp;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.angle += p.va * dt;
+          p.va *= Math.pow(0.94, dt);
+
+          const hw = p.w * 0.48, hh = p.h * 0.5;
+          if (p.x - hw < 16) { p.x = 16 + hw; p.vx = Math.abs(p.vx) * 0.45; }
+          if (p.x + hw > W - 16) { p.x = W - 16 - hw; p.vx = -Math.abs(p.vx) * 0.45; }
+          if (p.y + hh > floorY) {
+            p.y = floorY - hh;
+            p.vy = p.vy > 1.2 ? -p.vy * 0.24 : 0;
+            p.vx *= 0.80;
+            p.angle *= 0.85;
+          }
+        }
+
+        for (let i = 0; i < pills.length; i++) {
+          const a = pills[i];
+          if (now < a.releaseAt) continue;
+          for (let j = i + 1; j < pills.length; j++) {
+            const b = pills[j];
+            if (now < b.releaseAt) continue;
+            const dx = b.x - a.x, dy = b.y - a.y;
+            const minX = (a.w + b.w) * 0.44, minY = (a.h + b.h) * 0.53;
+            if (Math.abs(dx) < minX && Math.abs(dy) < minY) {
+              const overlapX = minX - Math.abs(dx), overlapY = minY - Math.abs(dy);
+              if (overlapY <= overlapX) {
+                const upper = a.y < b.y ? a : b;
+                const lower = a.y < b.y ? b : a;
+                upper.y -= overlapY * 0.82;
+                lower.y += overlapY * 0.18;
+                if (upper.vy > lower.vy) upper.vy = lower.vy * 0.3;
+                upper.vx *= 0.9; upper.angle *= 0.9;
+              } else {
+                const sign = dx >= 0 ? 1 : -1;
+                const shift = overlapX * 0.5;
+                a.x -= sign * shift; b.x += sign * shift;
+                a.vx -= sign * 0.22; b.vx += sign * 0.22;
+              }
+            }
+          }
+        }
+
+        for (let i = 0; i < pills.length; i++) {
+          const p = pills[i];
+          if (now < p.releaseAt) continue;
+          const hh = p.h * 0.5;
+          if (p.y + hh > floorY) { p.y = floorY - hh; if (p.vy > 0) p.vy = 0; }
+          if (Math.abs(p.vx) < 0.04) p.vx = 0;
+          if (Math.abs(p.vy) < 0.06 && p.y + hh >= floorY - 0.5) p.vy = 0;
+          totalMotion += Math.abs(p.vx) + Math.abs(p.vy);
+
+          const sp = p.sprite;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(Math.max(-0.35, Math.min(0.35, p.angle)));
+          ctx.drawImage(sp.canvas, -sp.drawW / 2, -sp.drawH / 2, sp.drawW, sp.drawH);
+          ctx.restore();
+        }
+
+        if (pendingCount === 0 && totalMotion < 0.18) restFrames++;
+        else restFrames = 0;
+
+        if (pendingCount > 0 || restFrames < 35) requestAnimationFrame(stepPhysics);
+        else physicsRunning = false;
+      }
+
+      window.addEventListener('scroll', () => {
+        if (window.scrollY < H * 0.6 && restFrames < 35) wakePhysics();
+      }, { passive: true });
+
+      wakePhysics();
+    })();
+
+    /* =========================================================================
+       3. PHASE 1 N=20 INTERACTIVE VALIDATION DASHBOARD (Exact CSV Data)
+       ========================================================================= */
+    const N20_DATA = [
+      { id: 1, name: '陳', wtp: 1, q1: 'money', q2: 'restock', q3: 'mid', q4: 'parents' },
+      { id: 2, name: '林', wtp: 1, q1: 'exact', q2: 'restock', q3: 'high', q4: 'partner' },
+      { id: 3, name: '黃', wtp: 0, q1: 'money', q2: 'restock', q3: 'low', q4: 'kids' },
+      { id: 4, name: '張', wtp: 1, q1: 'ul',    q2: 'restock', q3: 'high', q4: 'kids' },
+      { id: 5, name: '李', wtp: 1, q1: 'ul',    q2: 'daily',   q3: 'high', q4: 'partner' },
+      { id: 6, name: '王', wtp: 1, q1: 'ul',    q2: 'restock', q3: 'high', q4: 'parents' },
+      { id: 7, name: '吳', wtp: 0, q1: 'money', q2: 'restock', q3: 'mid', q4: 'partner' },
+      { id: 8, name: '劉', wtp: 1, q1: 'ul',    q2: 'daily',   q3: 'high', q4: 'partner' },
+      { id: 9, name: '蔡', wtp: 1, q1: 'money', q2: 'restock', q3: 'mid', q4: 'partner' },
+      { id: 10, name: '楊', wtp: 0, q1: 'money', q2: 'restock', q3: 'mid', q4: 'parents' },
+      { id: 11, name: '許', wtp: 1, q1: 'money', q2: 'restock', q3: 'low', q4: 'parents' },
+      { id: 12, name: '鄭', wtp: 1, q1: 'ul',    q2: 'restock', q3: 'high', q4: 'kids' },
+      { id: 13, name: '謝', wtp: 1, q1: 'ul',    q2: 'restock', q3: 'mid', q4: 'partner' },
+      { id: 14, name: '郭', wtp: 0, q1: 'money', q2: 'daily',   q3: 'high', q4: 'partner' },
+      { id: 15, name: '洪', wtp: 1, q1: 'money', q2: 'restock', q3: 'mid', q4: 'partner' },
+      { id: 16, name: '邱', wtp: 0, q1: 'money', q2: 'restock', q3: 'mid', q4: 'parents' },
+      { id: 17, name: '曾', wtp: 1, q1: 'ul',    q2: 'daily',   q3: 'high', q4: 'parents' },
+      { id: 18, name: '廖', wtp: 0, q1: 'exact', q2: 'restock', q3: 'low', q4: 'parents' },
+      { id: 19, name: '賴', wtp: 1, q1: 'ul',    q2: 'restock', q3: 'high', q4: 'kids' },
+      { id: 20, name: '徐', wtp: 1, q1: 'money', q2: 'daily',   q3: 'high', q4: 'partner' }
+    ];
+
+    const N20_VIEWS = {
+      wtp: {
+        title: '最終購買意願：70.0%（14/20 位）明確願意付費，平均願付月費 NT$ 406',
+        bars: [
+          { label: '願意購買／付費訂閱（14 位・平均願付 NT$ 406/月）', pct: 70, color: '#0F8A72' },
+          { label: '暫不購買／觀望或僅用免費版（6 位）', pct: 30, color: '#94A3B8' }
+        ],
+        quote: '關鍵結論：願付月費分布於 NT$ 199～599（平均 NT$ 406），遠高於我們親友共享定價 NT$ 110/月；最大驅動力為「抓出跨品牌重疊」與「家庭共管把關」。',
+        caption: '青綠圓點：14 位明確願意付費購買（70%）｜灰點：6 位暫不購買（30%）',
+        dotClass: (d) => d.wtp ? 'c-teal' : 'c-dim'
+      },
+      q1: {
+        title: 'Q1 驗證：90.0%（18/20 位）檢出跨品牌複方重疊盲區',
+        bars: [
+          { label: '每月白花錢・重複開銷有感（10 位・50%）', pct: 50, color: '#D95D24' },
+          { label: '超標傷身・逼近 UL 上限／交互風險（8 位・40%）', pct: 40, color: '#C92A42' },
+          { label: '零浪費精準確認・數據背書（2 位・10%）', pct: 10, color: '#0F8A72' }
+        ],
+        quote: '受訪者普遍從未拿計算機加總跨品牌背面標示；就算沒有重複的 2 位（#2 軟體工程師、#18 房仲），也肯定系統為挑選邏輯提供安心數據背書。',
+        caption: '紅點：怕超標傷身（8人）｜橘點：痛感白花錢（10人）｜青綠：零浪費確認（2人）',
+        dotClass: (d) => d.q1 === 'ul' ? 'c-danger' : (d.q1 === 'money' ? 'c-amber' : 'c-teal')
+      },
+      q2: {
+        title: 'Q2 驗證：75.0%（15/20 位）偏好「低打擾補貨倒數提醒」',
+        bars: [
+          { label: '低打擾補貨倒數與比價提醒（15 位・75%）', pct: 75, color: '#0F8A72' },
+          { label: '每日定時飯後推播提醒（5 位・25%）', pct: 25, color: '#6D4AFF' }
+        ],
+        quote: '反轉設計洞察：高達 75% 受訪者表示「每天跳 LINE 推播會想封鎖」，最需要快吃完前提醒補貨與比價——直接帶出產品雙模式改版與電商導購分潤契機！',
+        caption: '青綠：15 位偏好低打擾補貨比價提醒（75%）｜紫點：5 位需要每日定時推播（25%）',
+        dotClass: (d) => d.q2 === 'restock' ? 'c-teal' : 'c-violet'
+      },
+      q3: {
+        title: 'Q3 驗證：85.0%（17/20 位）肯定 20 秒「看診保健卡」實用場景',
+        bars: [
+          { label: '高意願・慢箋／術前／牙科拔牙必用（10 位・50%）', pct: 50, color: '#0F8A72' },
+          { label: '中立視情況・開抗生素或消炎藥才用（7 位・35%）', pct: 35, color: '#D95D24' },
+          { label: '較低・少看病或認為影響不大（3 位・15%）', pct: 15, color: '#94A3B8' }
+        ],
+        quote: '高意願集中於慢性病慢箋、三高追蹤、牙科植牙與醫療背景受訪者（#19 牙醫師直言：「臨床 9 成病人答不出魚油銀杏劑量，我想推薦給診所病人用！」）。',
+        caption: '青綠：高意願（10人）｜橘點：開特定藥視情況用（7人）｜灰點：較低（3人）',
+        dotClass: (d) => d.q3 === 'high' ? 'c-teal' : (d.q3 === 'mid' ? 'c-amber' : 'c-dim')
+      },
+      q4: {
+        title: 'Q4 驗證：跨世代皆有明確「親友共管焦慮」，成功突破用完即丟',
+        bars: [
+          { label: '伴侶或配偶・防跟風團購／雙人庫存重疊（9 位・45%）', pct: 45, color: '#6D4AFF' },
+          { label: '年邁父母長輩・防電視電台／親友推銷亂買（7 位・35%）', pct: 35, color: '#0F8A72' },
+          { label: '未成年子女・防兒童軟糖果凍超 UL 上限（4 位・20%）', pct: 20, color: '#D95D24' }
+        ],
+        quote: '85% 受訪者表示有明確家庭／親友共管焦慮：與其只針對長輩，底層設計「最多 5 人全包共管（伴侶＋父母＋子女＋朋友）」讓每個年齡層都找到長期付費理由！',
+        caption: '紫點：伴侶配偶（9人）｜青綠：年邁父母（7人）｜橘點：未成年子女（4人）',
+        dotClass: (d) => d.q4 === 'partner' ? 'c-violet' : (d.q4 === 'parents' ? 'c-teal' : 'c-amber')
+      }
+    };
+
+    const dotsGrid = document.getElementById('dots-grid-20');
+    if (dotsGrid) {
+      N20_DATA.forEach((d) => {
+        const el = document.createElement('div');
+        el.className = 'person-dot';
+        el.innerHTML = `<span>#${String(d.id).padStart(2, '0')}</span><span style="font-size:0.65rem;opacity:0.9;">${d.name}</span>`;
+        dotsGrid.appendChild(el);
+      });
+    }
+
+    function setN20View(key) {
+      const order = ['wtp', 'q1', 'q2', 'q3', 'q4'];
+      document.querySelectorAll('.n20-tab').forEach((btn, idx) => {
+        btn.classList.toggle('active', order[idx] === key);
+      });
+      const v = N20_VIEWS[key];
+      document.getElementById('n20-title').textContent = v.title;
+      document.getElementById('n20-quote').textContent = v.quote;
+      document.getElementById('dots-caption').textContent = v.caption;
+
+      const barsEl = document.getElementById('n20-bars');
+      barsEl.innerHTML = v.bars.map((b) => `
+        <div class="n20-bar-row">
+          <div class="n20-bar-meta"><span>${b.label}</span><span>${b.pct}%</span></div>
+          <div class="n20-bar-track"><div class="n20-bar-fill" style="width:${b.pct}%; background:${b.color};"></div></div>
+        </div>
+      `).join('');
+
+      const dots = document.querySelectorAll('.person-dot');
+      dots.forEach((dot, i) => {
+        dot.className = 'person-dot ' + v.dotClass(N20_DATA[i]);
+      });
+    }
+    setN20View('wtp');
+
+    /* =========================================================================
+       4. SCROLL-DRIVEN CHOREOGRAPHY
+       ========================================================================= */
+    const progressBar = document.getElementById('scroll-progress-bar');
+    const scrubBlocks = Array.from(document.querySelectorAll('[data-scrub]'));
+    const convBox = document.getElementById('convergence-box');
+    const wayChapters = Array.from(document.querySelectorAll('.way-chapter'));
+    const phoneScreens = Array.from(document.querySelectorAll('.phone-screen'));
+    const phoneCaption = document.getElementById('phone-caption-pill');
+    const parallaxCards = Array.from(document.querySelectorAll('[data-parallax]'));
+    const fanStage = document.getElementById('fan-stage');
+    const fanCards = Array.from(document.querySelectorAll('.fan-card'));
+    const sincereBlock = document.getElementById('sincere-block');
+    const drawUnderline = document.getElementById('draw-underline');
+    const navLinks = Array.from(document.querySelectorAll('.nav-chapters a'));
+    const stops = Array.from(document.querySelectorAll('[data-stop]'));
+    const stepLabel = document.getElementById('presenter-step-label');
+
+    const PHONE_CAPTIONS = [
+      '實機畫面 01｜AI 掃瓶與確定性透明比價庫',
+      '實機畫面 02｜跨品牌去冗精算與每月省下金額',
+      '實機畫面 03｜LINE 智能提醒日曆與看診卡入口',
+      '商轉核心畫面 04｜20 秒大字看診卡 × 最多 5 人親友共管'
+    ];
+
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('in');
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll('[data-reveal]').forEach((el) => revealObs.observe(el));
+
+    function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+
+    function onScrollFrame() {
+      const scrollY = window.scrollY || window.pageYOffset;
+      const vh = window.innerHeight;
+      const docH = Math.max(1, document.documentElement.scrollHeight - vh);
+
+      progressBar.style.width = (clamp01(scrollY / docH) * 100).toFixed(2) + '%';
+
+      scrubBlocks.forEach((block) => {
+        const rect = block.getBoundingClientRect();
+        const progress = clamp01((vh * 0.85 - rect.top) / (rect.height + vh * 0.35));
+        const spans = block.querySelectorAll('.sw');
+        const activeCount = Math.floor(progress * spans.length + 0.4);
+        spans.forEach((sp, idx) => sp.classList.toggle('on', idx < activeCount));
+      });
+
+      if (convBox) {
+        const r = convBox.getBoundingClientRect();
+        const p = clamp01((vh * 0.88 - r.top) / (vh * 0.52));
+        convBox.style.setProperty('--apart', (1 - p).toFixed(3));
+      }
+
+      let activePhoneIdx = 0;
+      let bestDist = Infinity;
+      const targetLine = vh * 0.42;
+      wayChapters.forEach((ch, idx) => {
+        const r = ch.getBoundingClientRect();
+        const dist = Math.abs((r.top + r.height * 0.42) - targetLine);
+        if (dist < bestDist) { bestDist = dist; activePhoneIdx = idx; }
+      });
+      wayChapters.forEach((ch, idx) => ch.classList.toggle('is-active', idx === activePhoneIdx));
+      phoneScreens.forEach((sc, idx) => sc.classList.toggle('is-active', idx === activePhoneIdx));
+      if (phoneCaption) phoneCaption.textContent = PHONE_CAPTIONS[activePhoneIdx];
+
+      parallaxCards.forEach((card) => {
+        const speed = parseFloat(card.getAttribute('data-parallax') || '0');
+        const r = card.getBoundingClientRect();
+        const rel = ((r.top + r.height * 0.5) - vh * 0.5) / vh;
+        card.style.setProperty('--py', (rel * speed * 1.6).toFixed(1) + 'px');
+      });
+
+      if (fanStage && window.innerWidth > 960) {
+        const r = fanStage.getBoundingClientRect();
+        const spread = clamp01((vh * 0.86 - r.top) / (vh * 0.56));
+        fanCards.forEach((card) => {
+          const idx = parseFloat(card.getAttribute('data-fan-idx') || '0');
+          const tx = idx * 238 * spread;
+          const ty = Math.abs(idx) * 18 * spread;
+          const rot = idx * 5.8 * spread;
+          card.style.zIndex = String(20 - Math.abs(idx) * 3);
+          card.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)`;
+        });
+      }
+
+      if (sincereBlock && drawUnderline) {
+        const r = sincereBlock.getBoundingClientRect();
+        const draw = clamp01((vh * 0.82 - r.top) / (vh * 0.36));
+        drawUnderline.style.setProperty('--draw', draw.toFixed(3));
+      }
+
+      const sections = ['sec-oneliner', 'sec-platform', 'sec-mvp', 'sec-phase1', 'sec-iter', 'sec-model'];
+      let currentSec = '';
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= vh * 0.45) currentSec = id;
+      }
+      navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('data-nav') === currentSec));
+
+      let currentStopIdx = 0;
+      stops.forEach((st, idx) => {
+        if (st.getBoundingClientRect().top <= vh * 0.36) currentStopIdx = idx;
+      });
+      if (stepLabel) {
+        stepLabel.textContent = `${String(currentStopIdx + 1).padStart(2, '0')} / ${String(stops.length).padStart(2, '0')}`;
+      }
+    }
+
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(() => { onScrollFrame(); ticking = false; });
+        ticking = true;
+      }
+    }, { passive: true });
+    window.addEventListener('resize', onScrollFrame);
+    onScrollFrame();
+
+    /* =========================================================================
+       5. PRESENTER KEYBOARD STEPPING (↑ / ↓ / PageDown / PageUp / F)
+       ========================================================================= */
+    let scrollAnimId = null;
+    function animateScrollTo(targetY, duration = 420) {
+      if (scrollAnimId) cancelAnimationFrame(scrollAnimId);
+      const startY = window.scrollY || window.pageYOffset;
+      const diff = targetY - startY;
+      if (Math.abs(diff) < 2) return;
+      const startTime = performance.now();
+      function frame(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const ease = 1 - Math.pow(1 - t, 3);
+        window.scrollTo(0, startY + diff * ease);
+        if (t < 1) scrollAnimId = requestAnimationFrame(frame);
+        else scrollAnimId = null;
+      }
+      scrollAnimId = requestAnimationFrame(frame);
+    }
+
+    document.querySelectorAll('a[href^="#sec-"]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const id = link.getAttribute('href').slice(1);
+        const target = document.getElementById(id);
+        if (target) {
+          e.preventDefault();
+          const y = id === 'sec-hero' ? 0 : Math.max(0, window.scrollY + target.getBoundingClientRect().top - 78);
+          animateScrollTo(y, 460);
+        }
+      });
+    });
+
+    function getCurrentStopIndex() {
+      let idx = 0;
+      stops.forEach((st, i) => {
+        if (st.getBoundingClientRect().top <= 125) idx = i;
+      });
+      return idx;
+    }
+
+    window.stepStop = function (dir) {
+      const cur = getCurrentStopIndex();
+      const next = Math.max(0, Math.min(stops.length - 1, cur + dir));
+      const target = stops[next];
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      const offset = next === 0 ? 0 : Math.max(0, window.scrollY + rect.top - 88);
+      animateScrollTo(offset, 420);
+    };
+
+    window.addEventListener('keydown', (e) => {
+      if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      if (e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) {
+        e.preventDefault();
+        window.stepStop(1);
+      } else if (e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)) {
+        e.preventDefault();
+        window.stepStop(-1);
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullScreen();
+      }
+    });
+  </script>
 </body>
 </html>

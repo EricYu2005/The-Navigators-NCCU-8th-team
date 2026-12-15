@@ -354,84 +354,44 @@
     }
 
     /* =========================================================================
-       01. ONE-LINER POSITIONING (Replaces Pivot for 6-min Pitch)
+       01. ONE-LINER POSITIONING (Centered Sticky + Scroll-Down Coloring)
        ========================================================================= */
     .oneliner-section {
-      padding: 120px 0 110px;
+      min-height: 175vh;
+      position: relative;
       border-bottom: 1px solid var(--line);
-      overflow-x: clip;
+    }
+    .oneliner-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 0 40px;
+    }
+    .oneliner-center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
     .scrub-paragraph {
-      font-size: clamp(1.75rem, 3.5vw, 3.05rem);
+      font-size: clamp(1.85rem, 3.6vw, 3.15rem);
       font-weight: 900;
-      line-height: 1.42;
+      line-height: 1.48;
       letter-spacing: -0.025em;
-      max-width: 1020px;
-      margin: 14px 0 28px;
+      max-width: 960px;
+      margin: 18px auto 0;
     }
     .scrub-paragraph .sw {
       color: var(--ink);
-      opacity: 0.19;
-      transition: opacity 220ms ease, color 220ms ease;
+      opacity: 0.22;
+      transition: opacity 260ms ease, color 260ms ease;
     }
     .scrub-paragraph .sw.on { opacity: 1; }
     .scrub-paragraph .sw.hl-teal.on { color: var(--teal); }
     .scrub-paragraph .sw.hl-amber.on { color: var(--amber); }
-
-    .convergence-box {
-      margin-top: 56px;
-      padding: 46px 28px;
-      border-radius: 28px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow-soft);
-      text-align: center;
-      overflow: hidden;
-      --apart: 1;
-    }
-    .convergence-kicker {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--ink-muted);
-      margin-bottom: 14px;
-      letter-spacing: 0.08em;
-    }
-    .convergence-line {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 18px;
-      font-size: clamp(1.6rem, 3.3vw, 2.75rem);
-      font-weight: 900;
-      letter-spacing: -0.03em;
-    }
-    .conv-left { transform: translateX(calc(var(--apart) * -105px)); transition: transform 90ms linear; }
-    .conv-right { transform: translateX(calc(var(--apart) * 105px)); transition: transform 90ms linear; }
-    .conv-amp {
-      font-family: var(--font-serif);
-      color: var(--violet);
-      padding: 4px 16px;
-      border-radius: 999px;
-      background: var(--violet-soft);
-      font-size: 0.85em;
-    }
-    .convergence-tags {
-      margin-top: 22px;
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .tag-pill {
-      padding: 7px 16px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      background: var(--canvas-elev);
-      border: 1px solid var(--line);
-      color: var(--ink);
-    }
 
     /* =========================================================================
        02. PLATFORM 4 PILLARS + STICKY PHONE REEL (Aligned with PDF Page 3)
@@ -450,7 +410,8 @@
     .ways-chapters {
       display: flex;
       flex-direction: column;
-      gap: 26vh;
+      gap: 32vh;
+      padding-top: 14vh;
       padding-bottom: 34vh;
     }
     .way-chapter {
@@ -526,7 +487,7 @@
 
     .ways-sticky-col {
       position: sticky;
-      top: 82px;
+      top: max(76px, calc(50vh - 344px));
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -931,45 +892,40 @@
       border-bottom: 1px solid var(--line);
     }
     .iter-list {
-      margin-top: 38px;
-      display: flex;
-      flex-direction: column;
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 16px;
     }
     .iter-card {
       background: var(--card);
       border: 1.5px solid var(--line);
       border-radius: 22px;
-      padding: 24px 28px;
+      padding: 20px 22px;
       box-shadow: var(--shadow-soft);
-      display: grid;
-      grid-template-columns: 0.95fr auto 1.25fr;
-      gap: 20px;
-      align-items: center;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
-    .iter-feedback-side { display: flex; flex-direction: column; gap: 7px; }
+    .iter-feedback-side { display: flex; flex-direction: column; gap: 6px; }
     .iter-source-tag {
       display: inline-flex; align-self: flex-start;
-      padding: 4px 11px; border-radius: 999px;
-      font-size: 0.75rem; font-weight: 800;
+      padding: 3px 10px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 800;
       background: var(--amber-soft); color: var(--amber);
     }
-    .iter-quote { font-size: 1rem; font-weight: 800; line-height: 1.48; color: var(--ink); }
-    .iter-arrow {
-      width: 38px; height: 38px; border-radius: 50%;
-      background: var(--canvas-elev); border: 1px solid var(--line-strong);
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 900; color: var(--teal);
-    }
-    .iter-action-side { padding-left: 16px; border-left: 3px solid var(--teal); }
-    .iter-action-title { font-size: 1.04rem; font-weight: 900; color: var(--teal); margin-bottom: 5px; }
-    .iter-action-desc { font-size: 0.93rem; line-height: 1.6; color: var(--ink-soft); }
+    .iter-quote { font-size: 0.94rem; font-weight: 800; line-height: 1.45; color: var(--ink); }
+    .iter-arrow { display: none; }
+    .iter-action-side { padding-left: 14px; border-left: 3px solid var(--teal); margin-top: auto; }
+    .iter-action-title { font-size: 0.96rem; font-weight: 900; color: var(--teal); margin-bottom: 4px; }
+    .iter-action-desc { font-size: 0.86rem; line-height: 1.56; color: var(--ink-soft); }
 
     /* =========================================================================
        05. 5-CARD FAMILY CO-MANAGEMENT FAN & CLOSING QR (NO Future Outlook)
        ========================================================================= */
     .fan-section {
       padding: 110px 0 110px;
+      border-bottom: 1px solid var(--line);
       overflow-x: clip;
     }
     .fan-header {
@@ -1015,7 +971,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
-      margin-bottom: 84px;
+      margin-bottom: 0;
     }
     .mini-model-card {
       background: var(--card);
@@ -1028,6 +984,289 @@
     .mini-model-card h5 { font-size: 1.06rem; font-weight: 900; margin-bottom: 5px; }
     .mini-model-price { font-size: 0.86rem; font-weight: 800; color: var(--teal); margin-bottom: 7px; }
     .mini-model-card p { font-size: 0.86rem; line-height: 1.55; color: var(--ink-soft); }
+
+    /* Social Post Proof Gallery (Phase 2 Dcard + Threads) */
+    .social-proof-grid {
+      display: grid;
+      grid-template-columns: 1.32fr 0.68fr;
+      gap: 22px;
+      margin: 28px 0 38px;
+      align-items: stretch;
+    }
+    .social-proof-card {
+      background: var(--card);
+      border: 1.5px solid var(--line-strong);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .social-proof-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .social-platform-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--ink);
+      color: var(--card);
+    }
+    .social-platform-pill.dcard {
+      background: #006AA6;
+      color: #FFFFFF;
+    }
+    .social-meta {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .social-img-frame {
+      flex: 1;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      max-height: 410px;
+      cursor: zoom-in;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .social-img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 280ms var(--ease);
+    }
+    .social-img-frame:hover img { transform: scale(1.015); }
+
+    /* Phase 2 Results Placeholder Section */
+    .p2-result-section {
+      padding: 105px 0 105px;
+      border-bottom: 1px solid var(--line);
+    }
+    .p2-pending-shell {
+      margin-top: 32px;
+      padding: 36px;
+      border-radius: 28px;
+      background: var(--card);
+      border: 2px dashed var(--line-strong);
+      box-shadow: var(--shadow-soft);
+    }
+    .p2-pending-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+    .p2-pending-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .p2-pending-box {
+      padding: 22px 18px;
+      border-radius: 20px;
+      background: var(--canvas-elev);
+      border: 1px solid var(--line);
+    }
+    .p2-pending-box.is-cr {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+    }
+    .p2-pending-val {
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: var(--ink-muted);
+      letter-spacing: -0.02em;
+    }
+    .p2-pending-box.is-cr .p2-pending-val { color: var(--teal); }
+    .p2-pending-label {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+    .p2-pending-sub {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+      line-height: 1.48;
+    }
+
+    /* Finance, Operations & Short/Mid/Long-Term Roadmap (30% + 20% Rubric) */
+    .fin-section {
+      padding: 110px 0 110px;
+      border-bottom: 1px solid var(--line);
+      overflow-x: clip;
+    }
+    .fin-ops-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 28px 0 24px;
+    }
+    .fin-op-card {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 20px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-soft);
+    }
+    .fin-op-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--teal);
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .fin-op-card h4 {
+      font-size: 1.06rem;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .fin-op-card p {
+      font-size: 0.87rem;
+      line-height: 1.58;
+      color: var(--ink-soft);
+    }
+    .fin-table-card {
+      background: var(--card);
+      border: 1.5px solid var(--ink);
+      border-radius: 24px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-soft);
+      overflow-x: auto;
+      margin-bottom: 34px;
+    }
+    .fin-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.9rem;
+    }
+    .fin-table th {
+      text-align: right;
+      padding: 10px 12px;
+      background: var(--ink);
+      color: var(--card);
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+    .fin-table th:first-child { text-align: left; border-radius: 10px 0 0 10px; }
+    .fin-table th:last-child { border-radius: 0 10px 10px 0; }
+    .fin-table td {
+      padding: 10px 12px;
+      text-align: right;
+      border-bottom: 1px solid var(--line);
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+    .fin-table td:first-child { text-align: left; font-weight: 800; color: var(--ink); }
+    .fin-table tr.is-hi td {
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-weight: 900;
+    }
+    .fin-table tr:last-child td { border-bottom: none; }
+    .fin-pos { color: var(--teal) !important; font-weight: 900 !important; }
+    .fin-neg { color: var(--danger) !important; }
+
+    .roadmap-3-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 14px;
+    }
+    .roadmap-card {
+      background: var(--card-warm);
+      border: 1.5px solid var(--line-strong);
+      border-radius: 22px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .roadmap-card.is-long {
+      background: var(--ink);
+      color: var(--card);
+      border-color: var(--ink);
+    }
+    .roadmap-horizon {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+    .roadmap-card.is-mid .roadmap-horizon { background: var(--amber-soft); color: var(--amber); }
+    .roadmap-card.is-long .roadmap-horizon { background: rgba(255,255,255,0.16); color: #A7F3D0; }
+    .roadmap-card h4 { font-size: 1.15rem; font-weight: 900; }
+    .roadmap-card p { font-size: 0.88rem; line-height: 1.6; opacity: 0.86; }
+
+    /* Closing Section */
+    .closing-section {
+      padding: 110px 0 110px;
+    }
+
+    /* Image Zoom Lightbox */
+    .img-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(20, 16, 18, 0.84);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      cursor: zoom-out;
+    }
+    .img-lightbox.is-open { display: flex; }
+    .img-lightbox-inner {
+      max-width: min(1180px, 94vw);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .img-lightbox-inner img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 16px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      background: #FFFFFF;
+    }
+    .img-lightbox-cap {
+      color: #FAF8FD;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
 
     /* Closing Punchline + PDF Page 10 QR Card */
     .sincere-block {
@@ -1096,7 +1335,8 @@
     @media (max-width: 960px) {
       .nav-chapters { display: none; }
       .ways-grid, .phase-steps-grid, .kpi-4-grid, .n20-stage,
-      .cases-board, .iter-card, .models-3-grid, .qr-closing-card {
+      .cases-board, .iter-list, .models-3-grid, .social-proof-grid,
+      .p2-pending-grid, .fin-ops-grid, .roadmap-3-grid, .qr-closing-card {
         grid-template-columns: 1fr;
       }
       .ways-sticky-col { position: relative; top: 0; margin-top: 24px; }
@@ -1127,12 +1367,13 @@
     </a>
 
     <nav class="nav-chapters" aria-label="6 分鐘簡報章節導覽">
-      <a href="#sec-oneliner" data-nav="sec-oneliner">01 一句話定位</a>
-      <a href="#sec-platform" data-nav="sec-platform">02 平台簡介</a>
-      <a href="#sec-mvp" data-nav="sec-mvp">03 兩階段步驟</a>
-      <a href="#sec-phase1" data-nav="sec-phase1">04 第一階段成果</a>
-      <a href="#sec-iter" data-nav="sec-iter">05 回饋與改版</a>
-      <a href="#sec-model" data-nav="sec-model">06 共管商模與體驗</a>
+      <a href="#sec-oneliner" data-nav="sec-oneliner">01 定位</a>
+      <a href="#sec-platform" data-nav="sec-platform">02 平台功能</a>
+      <a href="#sec-model" data-nav="sec-model">03 商業模式</a>
+      <a href="#sec-phase1" data-nav="sec-phase1">04 第一階段</a>
+      <a href="#sec-phase2" data-nav="sec-phase2">05 第二階段</a>
+      <a href="#sec-finance" data-nav="sec-finance">06 財務與藍圖</a>
+      <a href="#sec-closing" data-nav="sec-closing">07 結尾</a>
     </nav>
 
     <div class="nav-actions">
@@ -1178,29 +1419,17 @@
        01. ONE-LINER POSITIONING (PDF Page 2)
        ========================================================================= -->
   <section class="oneliner-section" id="sec-oneliner" data-stop>
-    <div class="container">
-      <span class="spectrum-strip"></span>
-      <div class="eyebrow">CHAPTER 01 · ONE-LINER 用一句話來說</div>
+    <div class="oneliner-sticky">
+      <div class="container oneliner-center">
+        <span class="spectrum-strip"></span>
+        <div class="eyebrow">CHAPTER 01 · ONE-LINER 用一句話來說</div>
 
-      <p class="scrub-paragraph" data-scrub>
-        <span class="sw">PurePick 透過 Web App，</span>
-        <span class="sw">替使用多種保健食品的人，</span>
-        <span class="sw hl-teal">用最少的錢買到效益最大的保健食品組合，</span>
-        <span class="sw hl-amber">並持續管理自己與家人的每日安全攝取。</span>
-      </p>
-
-      <div class="convergence-box" id="convergence-box">
-        <div class="convergence-kicker">INDEPENDENT THIRD-PARTY POSITIONING · 零業配中立把關</div>
-        <div class="convergence-line">
-          <span class="conv-left">用最少的錢抓出重複</span>
-          <span class="conv-amp">&times;</span>
-          <span class="conv-right">全家跨品牌安全共管</span>
-        </div>
-        <div class="convergence-tags">
-          <span class="tag-pill">#獨立第三方（0保健品牌業配）</span>
-          <span class="tag-pill">#跨品牌保健品精算</span>
-          <span class="tag-pill">#健康管理與親友共管平台</span>
-        </div>
+        <p class="scrub-paragraph" data-scrub>
+          <span class="sw">PurePick 透過 Web App，</span>
+          <span class="sw">替使用多種保健食品的人，</span>
+          <span class="sw hl-teal">用最少的錢買到效益最大的保健食品組合，</span>
+          <span class="sw hl-amber">並持續管理自己與家人的每日安全攝取。</span>
+        </p>
       </div>
     </div>
   </section>
@@ -1355,80 +1584,141 @@
   </section>
 
   <!-- =========================================================================
-       03. TWO-STAGE MVP METHODOLOGY (PDF Page 4) + PHASE 1 RESULTS (N=20 CSV!)
+       03. BUSINESS MODEL (IMMEDIATELY AFTER PLATFORM!)
        ========================================================================= -->
-  <section class="mvp-section" id="sec-mvp">
+  <section class="fan-section" id="sec-model">
     <div class="container">
-      <div data-reveal data-stop>
+      <div class="fan-header" data-reveal data-stop>
         <span class="spectrum-strip"></span>
-        <div class="eyebrow">CHAPTER 03 · OUR MVP METHODOLOGY 兩階段精實驗證步驟</div>
-        <h2 class="display-h2">Our MVP methodology is simple: 先深訪驗證，再廣度行銷迭代。</h2>
-        <p class="lead-p" style="margin-top: 10px;">
-          我們將驗證拆分為清楚的兩階段，並完整記錄收集問卷與訪談過程當中的每一次產品與商模改進：
+        <div class="eyebrow">CHAPTER 03 · BUSINESS MODEL 純 B2C 零業配商業模式</div>
+        <h2 class="display-h2">個人免費引流裂變，親友 5 人共管創造長尾訂閱。</h2>
+        <p class="lead-p">
+          單人工具容易「查完一次就離開」，因此我們將個人版設為<strong>永久免費引流</strong>，並把訂閱牆精準設在<strong>最多 5 人跨帳號親友共管（NT$ 110/月、年繳 NT$ 1,200，平均每人每月僅 NT$ 20）</strong>，搭配透明導購分潤與品類隔離廣告：
         </p>
       </div>
 
-      <div class="phase-steps-grid" data-reveal>
-        <div class="phase-card">
-          <span class="phase-pill">Phase 1 · 已完成（N = 20 深度訪談）✓</span>
-          <h3>手動產生分析報告並深度訪談</h3>
-          <p>
-            針對 <strong>20 位</strong>日常固定服用 3～6 種保健品之跨世代目標客群（24～67 歲），實際為每位受訪者產製個人化成分重疊與劑量評估報告，並逐一深訪 4 大核心驗證題：
-          </p>
-          <ul class="phase-step-list">
-            <li>• Step 1：蒐集 20 位受訪者固定服用清單與個人財務／家庭背景</li>
-            <li>• Step 2：產製專屬分析報告，揭露跨品牌複方重疊與 UL 水位</li>
-            <li>• Step 3：深訪 Q1 重疊痛點、Q2 提醒偏好、Q3 看診卡、Q4 家庭共管與願付價格</li>
-          </ul>
+      <!-- 5-Card Scroll-Driven Fan -->
+      <div class="fan-stage" id="fan-stage">
+        <div class="fan-card" data-fan-idx="-2">
+          <div>
+            <span class="fan-role-chip">成員 01 · 年邁長輩</span>
+            <h4>爸媽慢箋與電台瓶罐遠端代管</h4>
+          </div>
+          <p>子女遠端幫爸媽掃瓶把關，分析頁抓超標並自動同步 20 秒大字看診卡至爸媽 LINE。</p>
+          <div class="fan-card-foot">高情感剛需・遠端守護</div>
         </div>
 
-        <div class="phase-card p2">
-          <span class="phase-pill">Phase 2 · 行銷平台 × 紀錄問卷改進</span>
-          <h3>開放平台行銷推廣 ＆ 紀錄收斂改進</h3>
-          <p>
-            將線上平台全功能免登入免費開放，透過 Dcard、Threads 與親友社群擴散引導實機試用，並銜接 SurveyCake 收集量化回饋與營運模式偏好：
-          </p>
-          <ul class="phase-step-list">
-            <li>• Step 1：免註冊開放全功能，網頁端刻意隱藏抽獎資訊過濾純抽獎客</li>
-            <li>• Step 2：以 5 杯星巴克電子券作感謝禮，總驗證現金支出控制在 NT$ 1,000 內</li>
-            <li>• Step 3：即時追蹤操作卡點與導師反饋，落實 48 小時敏捷改版並紀錄迭代歷程</li>
-          </ul>
+        <div class="fan-card" data-fan-idx="-1">
+          <div>
+            <span class="fan-role-chip">成員 02 · 未成年子女</span>
+            <h4>兒童年齡層專屬 DRIs 安全上限</h4>
+          </div>
+          <p>兒童安全上限遠低於成人，防止維他命軟糖與葉黃素果凍吃過量。</p>
+          <div class="fan-card-foot">高焦慮家長藍海客群</div>
+        </div>
+
+        <div class="fan-card is-center" data-fan-idx="0">
+          <div>
+            <span class="fan-role-chip">主帳號 · 免費引流核心</span>
+            <h4>本人永久免費（鎖動態同步防套利）</h4>
+          </div>
+          <p>個人比價與 UL 試算永久 NT$ 0，一鍵輸出靜態健檢圖卡丟家族群組裂變獲客。</p>
+          <div class="fan-card-foot">升級共享：NT$ 1,200 / 年</div>
+        </div>
+
+        <div class="fan-card" data-fan-idx="1">
+          <div>
+            <span class="fan-role-chip">成員 04 · 伴侶配偶</span>
+            <h4>防跟風團購與雙人庫存共管</h4>
+          </div>
+          <p>共享伴侶保健櫃，快吃完前低調提醒補貨並導引全網公開最低價。</p>
+          <div class="fan-card-foot">高頻雙人共享場景</div>
+        </div>
+
+        <div class="fan-card" data-fan-idx="2">
+          <div>
+            <span class="fan-role-chip">成員 05 · 室友朋友</span>
+            <h4>好市多／iHerb 湊單合買分攤團</h4>
+          </div>
+          <p>5 位朋友合資年繳 1,200 元，平均一人每月僅 20 元，零阻力揪團訂閱。</p>
+          <div class="fan-card-foot">每人每月僅 NT$ 20</div>
         </div>
       </div>
 
-      <!-- ==================== PHASE 1 RESULTS (N = 20) ==================== -->
-      <div id="sec-phase1" style="padding-top: 26px;" data-reveal data-stop>
-        <span class="spectrum-strip"></span>
-        <div class="eyebrow">CHAPTER 04 · PHASE 1 VALIDATED RESULTS 第一階段訪談成果（N = 20）</div>
-        <h2 class="display-h2">20 位受訪者 90% 有複方盲區，70% 明確願意付費購買！</h2>
+      <!-- 3-Track Zero-Sponsored Revenue Summary -->
+      <div class="models-3-grid" data-reveal>
+        <div class="mini-model-card">
+          <div class="mini-model-badge">軌道一（核心訂閱）</div>
+          <h5>親友共享守護方案</h5>
+          <div class="mini-model-price">NT$ 110 / 月・NT$ 1,200 / 年</div>
+          <p>最多 5 人跨帳號共管、分析頁超標警告與看診卡即時同步，搭配低調補貨倒數（日常不亂跳通知）。</p>
+        </div>
+        <div class="mini-model-card">
+          <div class="mini-model-badge">軌道二（交易分潤）</div>
+          <h5>透明電商比價導購</h5>
+          <div class="mini-model-price">用戶免費・公開聯盟分潤</div>
+          <p>於低調補貨倒數或替換重複品時，導引 momo／蝦皮／iHerb 公開最低價，排序絕不受分潤干預。</p>
+        </div>
+        <div class="mini-model-card">
+          <div class="mini-model-badge">軌道三（流量變現）</div>
+          <h5>非保健品類一般廣告</h5>
+          <div class="mini-model-price">用戶免費・嚴格品類隔離</div>
+          <p>全面封鎖保健品與藥廠廣告主，隨「A 牌 vs B 牌公開比較頁」SEO 自然流量穩健變現。</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <!-- 4 Headline KPI Cards -->
-        <div class="kpi-4-grid">
-          <div class="kpi-card danger">
-            <div class="kpi-num">90.0%</div>
-            <div class="kpi-label">跨品牌複方重疊盲區</div>
-            <div class="kpi-sub">18 / 20 位在不知情下買重或逼近 UL 上限（50% 痛感白花錢、40% 怕傷身）</div>
-          </div>
-          <div class="kpi-card highlight">
-            <div class="kpi-num">70.0%</div>
-            <div class="kpi-label">最終明確願意付費購買</div>
-            <div class="kpi-sub">14 / 20 位願付費訂閱（6 位觀望／僅用免費版），成功驗證付費需求</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-num">NT$ 406</div>
-            <div class="kpi-label">願付客群平均月費</div>
-            <div class="kpi-sub">14 位願付者區間 NT$ 199～599／月，遠高於我們親友共享定價 NT$ 110／月</div>
-          </div>
-          <div class="kpi-card amber">
-            <div class="kpi-num">75.0%</div>
-            <div class="kpi-label">偏好「低打擾補貨提醒」</div>
-            <div class="kpi-sub">15 / 20 位怕每天推播想封鎖，最愛快吃完前提醒比價補貨（佐證導購分潤）</div>
-          </div>
+  <!-- =========================================================================
+       04. PHASE 1: STEPS & VALIDATED RESULTS (N = 20)
+       ========================================================================= -->
+  <section class="mvp-section" id="sec-phase1">
+    <div class="container">
+      <div data-reveal data-stop>
+        <span class="spectrum-strip"></span>
+        <div class="eyebrow">CHAPTER 04 · MVP PHASE 1 第一階段：手動報告訪談步驟與成果（N = 20）</div>
+        <h2 class="display-h2">第一階段：20 位受訪者 90% 有複方盲區，70% 願意付費！</h2>
+        <p class="lead-p" style="margin-top: 10px;">
+          Our MVP methodology is simple —— 第一階段先做深度驗證：手動替 <strong>20 位</strong>日常固定服用 3～6 種保健品之跨世代對象（24～67 歲）產製專屬評估報告並逐一深訪：
+        </p>
+      </div>
+
+      <!-- Phase 1 Steps Card -->
+      <div class="phase-card" style="margin: 26px 0 30px;" data-reveal>
+        <span class="phase-pill">Phase 1 執行三步驟 · 已完成驗證 ✓</span>
+        <ul class="phase-step-list" style="border-top:none; padding-top:0; margin-top:0;">
+          <li>• <strong>Step 1｜蒐集真實服用母體</strong>：盤點 20 位跨世代多瓶消費者（年齡 24～67 歲、固定服用 3～6 種保健品）之清單與家庭背景。</li>
+          <li>• <strong>Step 2｜手動產製專屬評估報告</strong>：為每位受訪者製作個人化單頁成分重疊、每日花費與衛福部 UL 安全水位分析報告。</li>
+          <li>• <strong>Step 3｜深度訪談四大驗證題</strong>：圍繞 Q1 複方痛點、Q2 提醒偏好、Q3 20 秒看診卡、Q4 家庭共管焦慮與最終願付價格逐一訪談。</li>
+        </ul>
+      </div>
+
+      <!-- 4 Headline KPI Cards -->
+      <div class="kpi-4-grid" data-reveal>
+        <div class="kpi-card danger">
+          <div class="kpi-num">90.0%</div>
+          <div class="kpi-label">跨品牌複方重疊盲區</div>
+          <div class="kpi-sub">18 / 20 位在不知情下買重或逼近 UL 上限（50% 痛感白花錢、40% 怕傷身）</div>
+        </div>
+        <div class="kpi-card highlight">
+          <div class="kpi-num">70.0%</div>
+          <div class="kpi-label">最終明確願意付費購買</div>
+          <div class="kpi-sub">14 / 20 位願付費訂閱（6 位觀望／僅用免費版），成功驗證付費需求</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">NT$ 406</div>
+          <div class="kpi-label">願付客群平均月費</div>
+          <div class="kpi-sub">14 位願付者區間 NT$ 199～599／月，遠高於我們親友共享定價 NT$ 110／月（3.7 倍安全邊際）</div>
+        </div>
+        <div class="kpi-card amber">
+          <div class="kpi-num">75.0%</div>
+          <div class="kpi-label">偏好「低打擾補貨提醒」</div>
+          <div class="kpi-sub">15 / 20 位怕每天推播想封鎖，最愛快吃完前低調提醒比價補貨（佐證導購分潤）</div>
         </div>
       </div>
 
       <!-- Interactive N=20 Q1-Q4 + WTP Breakdown Stage -->
-      <div class="n20-stage" data-reveal data-stop>
+      <div class="n20-stage" style="margin-bottom: 0;" data-reveal data-stop>
         <div>
           <div class="eyebrow" style="margin-bottom: 10px;">INTERACTIVE N=20 DASHBOARD · 點擊切換五大驗證維度</div>
           <div class="n20-tabs">
@@ -1450,6 +1740,117 @@
           <div style="text-align:center; font-size:0.79rem; font-weight:700; color:var(--ink-muted); margin-top:13px;" id="dots-caption"></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       05. PHASE 2: STEPS, SOCIAL MARKETING PROOF (DCARD/THREADS) & ITERATIONS
+       ========================================================================= -->
+  <section class="iter-section" id="sec-phase2">
+    <div class="container">
+      <div data-reveal data-stop>
+        <span class="spectrum-strip"></span>
+        <div class="eyebrow">CHAPTER 05 · MVP PHASE 2 STEPS 第二階段：行銷平台步驟與回饋改進</div>
+        <h2 class="display-h2">開放平台免費實機試用，透過社群擴散並即時敏捷改版。</h2>
+        <p class="lead-p" style="margin-top: 10px;">
+          第二階段將線上平台全功能免登入開放，透過組員實際發文至 <strong>Dcard 與 Threads</strong> 並串聯親友社群收集 SurveyCake 問卷回饋，同時記錄驗證過程中的每一次改進：
+        </p>
+      </div>
+
+      <!-- Phase 2 Steps Card -->
+      <div class="phase-card p2" style="margin: 26px 0 10px;" data-reveal>
+        <span class="phase-pill">Phase 2 執行三步驟 · 進行收斂中</span>
+        <ul class="phase-step-list" style="border-top:none; padding-top:0; margin-top:0;">
+          <li>• <strong>Step 1｜零門檻開放 ＋ 防抽獎客設計</strong>：免登入開放全功能，網頁端刻意不曝光抽獎資訊，確保填寫問卷者皆具備真實操作體驗。</li>
+          <li>• <strong>Step 2｜社群實戰推廣（Dcard / Threads / 親友群）</strong>：以 5 杯星巴克電子券為感謝禮（總現金投入 ≈ NT$ 1,000），引導試用後填寫 SurveyCake。</li>
+          <li>• <strong>Step 3｜紀錄回饋與 48 小時快速迭代</strong>：針對試用者操作卡點與合規風險即時修繕上線，並持續收斂量化回饋。</li>
+        </ul>
+      </div>
+
+      <!-- Real Social Marketing Proof: Threads + Dcard Screenshots -->
+      <div class="social-proof-grid" data-reveal data-stop>
+        <figure class="social-proof-card">
+          <div class="social-proof-head">
+            <span class="social-platform-pill">Threads 社群推廣實戰</span>
+            <span class="social-meta">11/27 首發・12/04 二次推廣｜檢視 252 次・瀏覽 86 人（點擊放大）</span>
+          </div>
+          <div class="social-img-frame" onclick="openLightbox('messageImage_1797163447677.jpg', 'Threads 實戰推廣發文與洞察數據（檢視 252 次・瀏覽 86 人）')">
+            <img src="messageImage_1797163447677.jpg" alt="組員發文至 Threads 推廣 PurePick 之真實截圖" />
+          </div>
+        </figure>
+
+        <figure class="social-proof-card">
+          <div class="social-proof-head">
+            <span class="social-platform-pill dcard">Dcard 閒聊板推廣</span>
+            <span class="social-meta">11/27 發文｜附實機畫面與連結（點擊放大）</span>
+          </div>
+          <div class="social-img-frame" onclick="openLightbox('messageImage_1797163637349.jpg', 'Dcard 閒聊板推廣貼文截圖（附 PurePick 連結與分析頁實機截圖）')">
+            <img src="messageImage_1797163637349.jpg" alt="組員發文至 Dcard 閒聊板推廣 PurePick 之真實截圖" />
+          </div>
+        </figure>
+      </div>
+
+      <!-- 4 Key Iterations During Validation -->
+      <div style="margin-top: 10px;" data-reveal data-stop>
+        <div class="eyebrow" style="margin-bottom: 14px;">VALIDATION FEEDBACK LOOP · 收集與驗證過程中的 4 大實作改進</div>
+        <div class="iter-list" style="margin-top: 0;">
+          <div class="iter-card">
+            <div class="iter-feedback-side">
+              <span class="iter-source-tag">Phase 1 訪談驗證 01｜低打擾提醒定位</span>
+              <div class="iter-quote">「75% 受訪者希望是低調的補貨提醒，不希望每天被 LINE 推播轟炸而想封鎖！」</div>
+            </div>
+            <div class="iter-arrow">&rarr;</div>
+            <div class="iter-action-side">
+              <div class="iter-action-title">實作對齊：共管與提醒全面採「低調補貨倒數為主、不亂跳通知」</div>
+              <div class="iter-action-desc">
+                驗證了我們目前的共管設計方向：平常不發干擾推播，以「快吃完前低調補貨倒數與比價通知」為核心（自然銜接導購分潤），每日定時提醒則僅保留給有需要的熟齡族自由開啟。
+              </div>
+            </div>
+          </div>
+
+          <div class="iter-card">
+            <div class="iter-feedback-side">
+              <span class="iter-source-tag">Phase 2 試用反饋 02｜操作與手機適配</span>
+              <div class="iter-quote">「預算配單有時超支；首次進站字太多不知點哪，手機用 LINE 點開畫面會超出寬度！」</div>
+            </div>
+            <div class="iter-arrow">&rarr;</div>
+            <div class="iter-action-side">
+              <div class="iter-action-title">改版實作：嚴格預算區間演算法 ＋ 文案減半 ＋ 手機 0px 零溢出修復</div>
+              <div class="iter-action-desc">
+                強制組合月費精準落在預算上下限內，精簡 50% 說明文字並加入柴犬「選寶 Picky」3 步互動配單；全面重構 RWD，實測 375px 手機達成 0px 橫向溢出。
+              </div>
+            </div>
+          </div>
+
+          <div class="iter-card">
+            <div class="iter-feedback-side">
+              <span class="iter-source-tag">法規風險審視 03｜醫療與食安紅線</span>
+              <div class="iter-quote">「用 AI 推薦保健品會不會產生幻覺、踩到《食安法》療效宣稱與《營養師法》紅線？」</div>
+            </div>
+            <div class="iter-arrow">&rarr;</div>
+            <div class="iter-action-side">
+              <div class="iter-action-title">改版實作：全面改為 100% 確定性規則引擎 ＋ 高風險紅色醫療分流警語</div>
+              <div class="iter-action-desc">
+                徹底移除生成式 AI 自由推薦與「AI 營養師」字眼（AI 僅限包裝標示 OCR 擷取）；搜尋與 UL 把關 100% 由確定性公式運算，輸入慢性病／懷孕／西藥即時跳出紅色就醫警語。
+              </div>
+            </div>
+          </div>
+
+          <div class="iter-card">
+            <div class="iter-feedback-side">
+              <span class="iter-source-tag">訪談與留存反思 04｜突破用完即丟</span>
+              <div class="iter-quote">「個人抓完一次重複後半年不會打開，為什麼要一直付月費？」</div>
+            </div>
+            <div class="iter-arrow">&rarr;</div>
+            <div class="iter-action-side">
+              <div class="iter-action-title">改版實作：個人永久免費引流 × 最多 5 人親友共管才收費（NT$ 110/月）</div>
+              <div class="iter-action-desc">
+                結合第一階段 85% 家庭共管焦慮與 70% 付費意願（平均願付 $406/月），將個人單機版設為永久免費（鎖跨帳號動態同步防套利），把訂閱牆精準設在長輩／兒童／伴侶／朋友 5 人共管。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <!-- Lean Cost Banner -->
       <div class="lean-cost-banner" data-reveal>
@@ -1461,77 +1862,48 @@
         </div>
         <div style="text-align:right;">
           <div style="font-size:1.95rem; font-weight:900; color:#F59E7A;">&asymp; NT$ 1,000</div>
-          <div style="font-size:0.78rem; opacity:0.78;">千元內完成 20 人深訪 ＋ 全站開放實機驗證</div>
+          <div style="font-size:0.78rem; opacity:0.78;">千元內完成 20 人深訪 ＋ 雙社群實機驗證</div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- =========================================================================
-       04. PHASE 2 FEEDBACK & AGILE ITERATIONS (What Changed)
+       05B. PHASE 2 RESULTS (WITH TRAFFIC-TO-FORM CR · CURRENTLY COLLECTING)
        ========================================================================= -->
-  <section class="iter-section" id="sec-iter">
+  <section class="p2-result-section" id="sec-phase2-result">
     <div class="container">
       <div data-reveal data-stop>
         <span class="spectrum-strip"></span>
-        <div class="eyebrow">CHAPTER 05 · FEEDBACK &amp; ITERATIONS 收集訪談與問卷過程中的 4 大改進</div>
-        <h2 class="display-h2">把每一則真實反饋，轉化成 48 小時內的實作改版。</h2>
+        <div class="eyebrow">CHAPTER 05 · PHASE 2 RESULTS 第二階段量化結果（含流量轉填表單 CR）</div>
+        <h2 class="display-h2">第二階段數據收斂中：追蹤真實觸及與填表轉換率。</h2>
+        <p class="lead-p" style="margin-top: 10px;">
+          透過 Dcard、Threads 陌生社群開發與親友擴散持續回收 SurveyCake 有效問卷，待結算後於下表補入最終實際用戶數、流量轉填表單 CR 與商模偏好：
+        </p>
       </div>
 
-      <div class="iter-list">
-        <div class="iter-card" data-reveal data-stop>
-          <div class="iter-feedback-side">
-            <span class="iter-source-tag">Phase 1 訪談驗證 01｜低打擾提醒定位</span>
-            <div class="iter-quote">「75% 受訪者希望是低調的補貨提醒，不希望每天被 LINE 推播轟炸而想封鎖！」</div>
+      <div class="p2-pending-shell" data-reveal>
+        <div class="p2-pending-badge">⏳ 目前尚無最終結算數據・持續回收收斂中（目標 30+ 份有效樣本）</div>
+        <div class="p2-pending-grid">
+          <div class="p2-pending-box">
+            <div class="p2-pending-val">252+ 次</div>
+            <div class="p2-pending-label">社群曝光與進站觸及</div>
+            <div class="p2-pending-sub">Threads 已累計檢視 252 次／瀏覽 86 人，另彙整 Dcard 與親友觸及基數</div>
           </div>
-          <div class="iter-arrow">&rarr;</div>
-          <div class="iter-action-side">
-            <div class="iter-action-title">實作對齊：共管與提醒全面採「低調補貨倒數為主、不亂跳通知」</div>
-            <div class="iter-action-desc">
-              驗證了我們目前的共管設計方向：平常不發干擾推播，以「快吃完前低調補貨倒數與比價通知」為核心（自然銜接導購分潤），每日定時提醒則僅保留給有需要的熟齡族自由開啟。
-            </div>
+          <div class="p2-pending-box">
+            <div class="p2-pending-val">-- 份</div>
+            <div class="p2-pending-label">有效填表單數</div>
+            <div class="p2-pending-sub">目標 30 份以上具真實操作經驗之有效問卷（結算後補入）</div>
           </div>
-        </div>
-
-        <div class="iter-card" data-reveal>
-          <div class="iter-feedback-side">
-            <span class="iter-source-tag">Phase 2 試用反饋 02｜操作與手機適配</span>
-            <div class="iter-quote">「預算配單有時超支；首次進站字太多不知點哪，手機用 LINE 點開畫面會超出寬度！」</div>
+          <div class="p2-pending-box is-cr">
+            <div class="p2-pending-val">-- %</div>
+            <div class="p2-pending-label">流量轉填表單轉換率 (CR)</div>
+            <div class="p2-pending-sub">計算公式：有效填表單數 &divide; 總觸及瀏覽人數（結算後補入）</div>
           </div>
-          <div class="iter-arrow">&rarr;</div>
-          <div class="iter-action-side">
-            <div class="iter-action-title">改版實作：嚴格預算區間演算法 ＋ 文案減半 ＋ 手機 0px 零溢出修復</div>
-            <div class="iter-action-desc">
-              強制組合月費精準落在預算上下限內，精簡 50% 說明文字並加入柴犬「選寶 Picky」3 步互動配單；全面重構 RWD，實測 375px 手機達成 0px 橫向溢出。
-            </div>
-          </div>
-        </div>
-
-        <div class="iter-card" data-reveal data-stop>
-          <div class="iter-feedback-side">
-            <span class="iter-source-tag">法規風險審視 03｜醫療與食安紅線</span>
-            <div class="iter-quote">「用 AI 推薦保健品會不會產生幻覺、踩到《食安法》療效宣稱與《營養師法》紅線？」</div>
-          </div>
-          <div class="iter-arrow">&rarr;</div>
-          <div class="iter-action-side">
-            <div class="iter-action-title">改版實作：全面改為 100% 確定性規則引擎 ＋ 高風險紅色醫療分流警語</div>
-            <div class="iter-action-desc">
-              徹底移除生成式 AI 自由推薦與「AI 營養師」字眼（AI 僅限包裝標示 OCR 擷取）；搜尋與 UL 把關 100% 由確定性公式運算，輸入慢性病／懷孕／西藥即時跳出紅色就醫警語。
-            </div>
-          </div>
-        </div>
-
-        <div class="iter-card" data-reveal>
-          <div class="iter-feedback-side">
-            <span class="iter-source-tag">訪談與留存反思 04｜突破用完即丟</span>
-            <div class="iter-quote">「個人抓完一次重複後半年不會打開，為什麼要一直付月費？」</div>
-          </div>
-          <div class="iter-arrow">&rarr;</div>
-          <div class="iter-action-side">
-            <div class="iter-action-title">改版實作：個人永久免費引流 × 最多 5 人親友共管才收費（NT$ 110/月）</div>
-            <div class="iter-action-desc">
-              結合第一階段 85% 家庭共管焦慮與 70% 付費意願（平均願付 $406/月），將個人單機版設為永久免費（鎖跨帳號動態同步防套利），把訂閱牆精準設在長輩／兒童／伴侶／朋友 5 人共管。
-            </div>
+          <div class="p2-pending-box">
+            <div class="p2-pending-val">-- / 5.0</div>
+            <div class="p2-pending-label">操作順暢度 &amp; 營運偏好</div>
+            <div class="p2-pending-sub">驗收目標 &ge; 4.0 分，同步統計四大零業配方案接受度排序</div>
           </div>
         </div>
       </div>
@@ -1539,90 +1911,125 @@
   </section>
 
   <!-- =========================================================================
-       05. 5-CARD FAMILY CO-MANAGEMENT FAN & CLOSING QR (PDF Page 10)
+       06. FINANCE, OPERATIONS & SHORT / MID / LONG-TERM ROADMAP (30% + 20%)
        ========================================================================= -->
-  <section class="fan-section" id="sec-model">
+  <section class="fin-section" id="sec-finance">
     <div class="container">
-      <div class="fan-header" data-reveal data-stop>
+      <div data-reveal data-stop>
         <span class="spectrum-strip"></span>
-        <div class="eyebrow">CHAPTER 06 · CO-MANAGEMENT MODEL &amp; LIVE DEMO 純 B2C 親友共管與立即體驗</div>
-        <h2 class="display-h2">個人免費引流裂變，親友 5 人共管創造長尾訂閱。</h2>
-        <p class="lead-p">
-          訪談實證願付客群平均願付 <strong>NT$ 406/月</strong>，我們採極具穿透力的親民定價 <strong>NT$ 110/月（年繳 NT$ 1,200，最多 5 人共享、平均每人每月僅 NT$ 20）</strong>，搭配透明導購分潤與非保健品類廣告：
+        <div class="eyebrow">CHAPTER 06 · FINANCE, OPERATIONS &amp; ROADMAP 財務營運規劃與短中長期藍圖</div>
+        <h2 class="display-h2">務實估算成本與人事，第 4 年跨越損益兩平。</h2>
+        <p class="lead-p" style="margin-top: 10px;">
+          為避免新創初期過度樂觀，財務規劃如實計入雲端底消、LINE 推播、新商品標示人工覆核、常態獲客預算與不可預見創業風險準備金（保守務實版，單位：新台幣元）：
         </p>
       </div>
 
-      <!-- 5-Card Scroll-Driven Fan -->
-      <div class="fan-stage" id="fan-stage">
-        <div class="fan-card" data-fan-idx="-2">
-          <div>
-            <span class="fan-role-chip">成員 01 · 年邁長輩 (35%)</span>
-            <h4>爸媽慢箋與電台瓶罐遠端代管</h4>
-          </div>
-          <p>子女遠端幫爸媽掃瓶把關，自動同步 20 秒大字看診卡至爸媽 LINE。</p>
-          <div class="fan-card-foot">高情感剛需・遠端守護</div>
+      <!-- 3 Operational & Financial Rationality Cards -->
+      <div class="fin-ops-grid" data-reveal>
+        <div class="fin-op-card">
+          <div class="fin-op-tag">人事安排與組織擴編</div>
+          <h4>第 1 年 3 人 &rarr; 第 5 年 12 人</h4>
+          <p>初期精實配置 3 人（研發 1、行銷內容 1、營運合規 1），隨付費戶數與資料庫維護需求階梯擴編，避免前期固定人事費用過重。</p>
         </div>
-
-        <div class="fan-card" data-fan-idx="-1">
-          <div>
-            <span class="fan-role-chip">成員 02 · 未成年子女 (20%)</span>
-            <h4>兒童年齡層專屬 DRIs 安全上限</h4>
-          </div>
-          <p>兒童安全上限遠低於成人，防止維他命軟糖與葉黃素果凍吃過量。</p>
-          <div class="fan-card-foot">高焦慮家長藍海客群</div>
+        <div class="fin-op-card">
+          <div class="fin-op-tag">成本、毛利與 CAC 合理性</div>
+          <h4>毛利 58.5% 起步・純行銷 CAC $338–475</h4>
+          <p>初期計入雲端底消、LINE 推播與 Data QA；行銷維持營收 11%–14%（LTV/CAC &gt; 3.5x），另每年提列 20 萬&rarr;130 萬創業風險準備金。</p>
         </div>
-
-        <div class="fan-card is-center" data-fan-idx="0">
-          <div>
-            <span class="fan-role-chip">主帳號 · 免費引流核心</span>
-            <h4>本人永久免費（鎖動態同步防套利）</h4>
-          </div>
-          <p>個人比價與 UL 試算永久 NT$ 0，一鍵輸出靜態健檢圖卡丟家族群組裂變獲客。</p>
-          <div class="fan-card-foot">升級共享：NT$ 1,200 / 年</div>
-        </div>
-
-        <div class="fan-card" data-fan-idx="1">
-          <div>
-            <span class="fan-role-chip">成員 04 · 伴侶配偶 (45%)</span>
-            <h4>防跟風團購與雙人庫存共管</h4>
-          </div>
-          <p>共享伴侶保健櫃，快吃完前低打擾提醒補貨並導引全網公開最低價。</p>
-          <div class="fan-card-foot">第一階段最高佔比場景</div>
-        </div>
-
-        <div class="fan-card" data-fan-idx="2">
-          <div>
-            <span class="fan-role-chip">成員 05 · 室友朋友</span>
-            <h4>好市多／iHerb 湊單合買分攤團</h4>
-          </div>
-          <p>5 位朋友合資年繳 1,200 元，平均一人每月僅 20 元，零阻力揪團訂閱。</p>
-          <div class="fan-card-foot">每人每月僅 NT$ 20</div>
+        <div class="fin-op-card">
+          <div class="fin-op-tag">現金流缺口與兩波段籌資</div>
+          <h4>最高缺口 −473.9 萬・分兩波段到位</h4>
+          <p>① 前兩年零稀釋籌措 330–350 萬（團隊設立資本＋競賽獎金＋U-start/SITI 補助＋青創貸款）；② Y2 底憑 2,000 戶實績引天使／國發基金 170–180 萬。</p>
         </div>
       </div>
 
-      <!-- 3-Track Zero-Sponsored Revenue Summary -->
-      <div class="models-3-grid" data-reveal>
-        <div class="mini-model-card">
-          <div class="mini-model-badge">軌道一（核心訂閱）</div>
-          <h5>親友共享守護方案</h5>
-          <div class="mini-model-price">NT$ 110 / 月・NT$ 1,200 / 年</div>
-          <p>最多 5 人跨帳號共管、分析頁超標警告與看診卡即時同步，搭配低調補貨倒數（日常不亂跳通知），具 3.7 倍願付價格安全邊際。</p>
-        </div>
-        <div class="mini-model-card">
-          <div class="mini-model-badge">軌道二（交易分潤）</div>
-          <h5>透明電商比價導購</h5>
-          <div class="mini-model-price">用戶免費・公開聯盟分潤</div>
-          <p>順應 75% 受訪者「補貨提醒」需求，導引 momo／蝦皮／iHerb 公開最低價，排序絕不受分潤干預。</p>
-        </div>
-        <div class="mini-model-card">
-          <div class="mini-model-badge">軌道三（流量變現）</div>
-          <h5>非保健品類一般廣告</h5>
-          <div class="mini-model-price">用戶免費・嚴格品類隔離</div>
-          <p>全面封鎖保健品與藥廠廣告主，隨「A 牌 vs B 牌公開比較頁」SEO 自然流量穩健變現。</p>
-        </div>
+      <!-- Compact 5-Year Conservative P&L Summary Table -->
+      <div class="fin-table-card" data-reveal data-stop>
+        <table class="fin-table">
+          <thead>
+            <tr>
+              <th>五年保守財務關鍵指標（新台幣元）</th>
+              <th>第 1 年</th>
+              <th>第 2 年</th>
+              <th>第 3 年</th>
+              <th>第 4 年</th>
+              <th>第 5 年</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>親友共享付費戶數（年繳 $1,200）</td>
+              <td>400 戶</td>
+              <td>2,000 戶</td>
+              <td>6,000 戶</td>
+              <td>12,000 戶</td>
+              <td>20,000 戶</td>
+            </tr>
+            <tr>
+              <td>營業收入合計（訂閱＋導購＋隔離廣告）</td>
+              <td>624,000</td>
+              <td>3,240,000</td>
+              <td>9,960,000</td>
+              <td>20,460,000</td>
+              <td>34,680,000</td>
+            </tr>
+            <tr>
+              <td>營業毛利（毛利率隨快取率爬升）</td>
+              <td>365,000 (58.5%)</td>
+              <td>2,203,200 (68.0%)</td>
+              <td>7,420,200 (74.5%)</td>
+              <td>15,958,800 (78.0%)</td>
+              <td>27,917,400 (80.5%)</td>
+            </tr>
+            <tr class="is-hi">
+              <td>營業利益（損失）— 第 4 年正式轉虧為盈</td>
+              <td class="fin-neg">−2,486,680</td>
+              <td class="fin-neg">−2,120,400</td>
+              <td class="fin-neg">−148,600</td>
+              <td class="fin-pos">+3,358,000</td>
+              <td class="fin-pos">+9,575,400</td>
+            </tr>
+            <tr>
+              <td>累計稅後淨利（資金缺口 / 第 5 年完全回本）</td>
+              <td class="fin-neg">−2,484,680</td>
+              <td class="fin-neg">−4,600,080</td>
+              <td class="fin-neg">−4,738,680</td>
+              <td class="fin-neg">−2,036,280</td>
+              <td class="fin-pos">+5,656,040</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
-      <!-- Sincerity Punchline with Scroll-Drawn Spectrum Underline -->
+      <!-- Short / Mid / Long-Term Concrete Roadmap (20% Rubric) -->
+      <div data-reveal data-stop>
+        <div class="eyebrow" style="margin-bottom: 10px;">SHORT / MID / LONG-TERM ROADMAP · 短中長期具體成長目標</div>
+        <div class="roadmap-3-grid">
+          <div class="roadmap-card">
+            <span class="roadmap-horizon">短期｜第 1 年（冷啟動與 SEO 打底）</span>
+            <h4>建置比較頁流量池・首波 400 戶</h4>
+            <p>透過「AI OCR 掃瓶＋用戶回報」補齊百大熱門保健品規格庫，建置「A 牌 vs B 牌」程式化 SEO 比較頁，達成 400 戶親友訂閱與 3,000 筆透明導購。</p>
+          </div>
+          <div class="roadmap-card is-mid">
+            <span class="roadmap-horizon">中期｜第 2–3 年（破圈擴張與流量變現）</span>
+            <h4>突破 6,000 戶・年營收近千萬打平</h4>
+            <p>隨資料庫快取率提升毛利至 74.5%，結合 Google SEM 分眾投放與家族圖卡裂變擴圈，啟動非保健品類隔離廣告與導購放量，第 3 年逼近損益兩平。</p>
+          </div>
+          <div class="roadmap-card is-long">
+            <span class="roadmap-horizon">長期｜第 4–5 年（獲利回本與醫病護城河）</span>
+            <h4>2 萬戶完全回本・介接健康存摺 SDK</h4>
+            <p>第 4 年正式獲利、第 5 年達 20,000 戶（台灣市占仍 &lt; 1%）累計完全回本；並申請介接健保署「健康存摺 SDK（HL7 FHIR）」，自動比對處方西藥交互風險。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       07. CLOSING & LIVE QR (Aligned with PDF Page 10)
+       ========================================================================= -->
+  <section class="closing-section" id="sec-closing">
+    <div class="container">
       <div class="sincere-block" id="sincere-block" data-reveal>
         <p class="sincere-quote">
           市面上有一千個叫你多買一罐的電商，<br/>
@@ -1630,13 +2037,11 @@
         </p>
       </div>
 
-      <!-- Closing Card (Aligned with PDF Page 10) -->
       <div class="qr-closing-card" data-reveal data-stop>
         <div>
           <div class="eyebrow" style="color:var(--amber);">SCAN RIGHT NOW! · 現場掃碼實機體驗</div>
           <h2 class="display-h2" style="margin-bottom: 10px;">Always Make the Optimal Choice.</h2>
           <p class="lead-p" style="font-size: 1.05rem; margin-bottom: 22px;">
-            <strong>THE END · Thank You For Listening</strong><br/>
             MVP 驗證期間免登入全功能免費開放，歡迎掃描右側 QR Code 親自體驗好選保健 PurePick！
           </p>
           <div class="hero-cta-row">
@@ -1662,6 +2067,14 @@
       </div>
     </div>
   </section>
+
+  <!-- Image Zoom Lightbox -->
+  <div class="img-lightbox" id="img-lightbox" onclick="closeLightbox()">
+    <div class="img-lightbox-inner" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="放大預覽" />
+      <div class="img-lightbox-cap" id="lightbox-cap"></div>
+    </div>
+  </div>
 
   <!-- Floating Presenter Step Bar -->
   <div class="presenter-pill" title="台上簡報可用鍵盤 ↑ / ↓ 精準跳段">
@@ -1689,6 +2102,25 @@
         document.exitFullscreen().catch(() => {});
       }
     }
+
+    function openLightbox(src, caption) {
+      const lb = document.getElementById('img-lightbox');
+      const img = document.getElementById('lightbox-img');
+      const cap = document.getElementById('lightbox-cap');
+      if (!lb || !img) return;
+      img.src = src;
+      if (cap) cap.textContent = caption || '';
+      lb.classList.add('is-open');
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById('img-lightbox');
+      if (lb) lb.classList.remove('is-open');
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
 
     /* =========================================================================
        2. HERO 2D PHYSICS FALLING SUPPLEMENT CAPSULES
@@ -2095,25 +2527,28 @@
       progressBar.style.width = (clamp01(scrollY / docH) * 100).toFixed(2) + '%';
 
       scrubBlocks.forEach((block) => {
-        const rect = block.getBoundingClientRect();
-        const progress = clamp01((vh * 0.85 - rect.top) / (rect.height + vh * 0.35));
+        const sec = block.closest('.oneliner-section');
         const spans = block.querySelectorAll('.sw');
-        const activeCount = Math.floor(progress * spans.length + 0.4);
-        spans.forEach((sp, idx) => sp.classList.toggle('on', idx < activeCount));
+        if (sec) {
+          const secRect = sec.getBoundingClientRect();
+          const travel = Math.max(1, (sec.offsetHeight - vh) * 0.82);
+          const progress = clamp01((-secRect.top) / travel);
+          const activeCount = progress <= 0.04 ? 0 : Math.min(spans.length, Math.ceil(progress * spans.length));
+          spans.forEach((sp, idx) => sp.classList.toggle('on', idx < activeCount));
+        } else {
+          const rect = block.getBoundingClientRect();
+          const progress = clamp01((vh * 0.85 - rect.top) / (rect.height + vh * 0.35));
+          const activeCount = Math.floor(progress * spans.length + 0.4);
+          spans.forEach((sp, idx) => sp.classList.toggle('on', idx < activeCount));
+        }
       });
-
-      if (convBox) {
-        const r = convBox.getBoundingClientRect();
-        const p = clamp01((vh * 0.88 - r.top) / (vh * 0.52));
-        convBox.style.setProperty('--apart', (1 - p).toFixed(3));
-      }
 
       let activePhoneIdx = 0;
       let bestDist = Infinity;
-      const targetLine = vh * 0.42;
+      const targetLine = vh * 0.5;
       wayChapters.forEach((ch, idx) => {
         const r = ch.getBoundingClientRect();
-        const dist = Math.abs((r.top + r.height * 0.42) - targetLine);
+        const dist = Math.abs((r.top + r.height * 0.5) - targetLine);
         if (dist < bestDist) { bestDist = dist; activePhoneIdx = idx; }
       });
       wayChapters.forEach((ch, idx) => ch.classList.toggle('is-active', idx === activePhoneIdx));
@@ -2146,7 +2581,7 @@
         drawUnderline.style.setProperty('--draw', draw.toFixed(3));
       }
 
-      const sections = ['sec-oneliner', 'sec-platform', 'sec-mvp', 'sec-phase1', 'sec-iter', 'sec-model'];
+      const sections = ['sec-oneliner', 'sec-platform', 'sec-model', 'sec-phase1', 'sec-phase2', 'sec-finance', 'sec-closing'];
       let currentSec = '';
       for (const id of sections) {
         const el = document.getElementById(id);
@@ -2199,16 +2634,21 @@
         const target = document.getElementById(id);
         if (target) {
           e.preventDefault();
-          const y = id === 'sec-hero' ? 0 : Math.max(0, window.scrollY + target.getBoundingClientRect().top - 78);
+          const pad = (id === 'sec-hero' || id === 'sec-oneliner') ? 0 : 78;
+          const y = id === 'sec-hero' ? 0 : Math.max(0, window.scrollY + target.getBoundingClientRect().top - pad);
           animateScrollTo(y, 460);
         }
       });
     });
 
     function getCurrentStopIndex() {
+      const vh = window.innerHeight;
       let idx = 0;
       stops.forEach((st, i) => {
-        if (st.getBoundingClientRect().top <= 125) idx = i;
+        const threshold = st.classList.contains('way-chapter')
+          ? vh * 0.52
+          : (st.id === 'sec-oneliner' ? 80 : 125);
+        if (st.getBoundingClientRect().top <= threshold) idx = i;
       });
       return idx;
     }
@@ -2219,7 +2659,16 @@
       const target = stops[next];
       if (!target) return;
       const rect = target.getBoundingClientRect();
-      const offset = next === 0 ? 0 : Math.max(0, window.scrollY + rect.top - 88);
+      let offset;
+      if (next === 0) {
+        offset = 0;
+      } else if (target.id === 'sec-oneliner') {
+        offset = Math.max(0, window.scrollY + rect.top);
+      } else if (target.classList.contains('way-chapter')) {
+        offset = Math.max(0, window.scrollY + rect.top - (window.innerHeight - rect.height) / 2);
+      } else {
+        offset = Math.max(0, window.scrollY + rect.top - 88);
+      }
       animateScrollTo(offset, 420);
     };
 

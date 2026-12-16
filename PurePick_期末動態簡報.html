@@ -1064,7 +1064,7 @@
       padding: 36px;
       border-radius: 28px;
       background: var(--card);
-      border: 2px dashed var(--line-strong);
+      border: 1.5px solid var(--ink);
       box-shadow: var(--shadow-soft);
     }
     .p2-pending-badge {
@@ -1073,8 +1073,8 @@
       gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: var(--amber-soft);
-      color: var(--amber);
+      background: var(--teal-soft);
+      color: var(--teal);
       font-size: 0.82rem;
       font-weight: 800;
       margin-bottom: 18px;
@@ -1085,7 +1085,7 @@
       gap: 16px;
     }
     .p2-pending-box {
-      padding: 22px 18px;
+      padding: 24px 20px;
       border-radius: 20px;
       background: var(--canvas-elev);
       border: 1px solid var(--line);
@@ -1095,17 +1095,18 @@
       border-color: var(--teal);
     }
     .p2-pending-val {
-      font-size: 1.85rem;
+      font-size: 2.15rem;
       font-weight: 900;
-      color: var(--ink-muted);
+      color: var(--ink);
       letter-spacing: -0.02em;
     }
+    .p2-pending-box.is-muted .p2-pending-val { color: var(--ink-muted); }
     .p2-pending-box.is-cr .p2-pending-val { color: var(--teal); }
     .p2-pending-label {
-      font-size: 0.92rem;
+      font-size: 1rem;
       font-weight: 800;
       color: var(--ink);
-      margin-top: 6px;
+      margin-top: 8px;
     }
     .p2-pending-sub {
       font-size: 0.8rem;
@@ -1134,17 +1135,18 @@
       box-shadow: var(--shadow-soft);
     }
     .fin-op-tag {
-      font-size: 0.74rem;
+      font-size: 0.84rem;
       font-weight: 800;
       color: var(--teal);
-      letter-spacing: 0.06em;
-      margin-bottom: 6px;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
     }
     .fin-op-card h4 {
-      font-size: 1.06rem;
+      font-size: 1.2rem;
       font-weight: 900;
-      color: var(--ink);
-      margin-bottom: 6px;
+      color: #111111;
+      line-height: 1.35;
+      margin-bottom: 0;
     }
     .fin-op-card p {
       font-size: 0.87rem;
@@ -1204,31 +1206,32 @@
       background: var(--card-warm);
       border: 1.5px solid var(--line-strong);
       border-radius: 22px;
-      padding: 22px 24px;
+      padding: 24px 26px;
       box-shadow: var(--shadow-soft);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
+      color: #111111;
     }
     .roadmap-card.is-long {
-      background: var(--ink);
-      color: var(--card);
-      border-color: var(--ink);
+      background: var(--card-warm);
+      color: #111111;
+      border: 2px solid var(--ink);
     }
     .roadmap-horizon {
       display: inline-flex;
       align-self: flex-start;
-      padding: 4px 12px;
+      padding: 5px 13px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.86rem;
       font-weight: 800;
       background: var(--teal-soft);
       color: var(--teal);
     }
     .roadmap-card.is-mid .roadmap-horizon { background: var(--amber-soft); color: var(--amber); }
-    .roadmap-card.is-long .roadmap-horizon { background: rgba(255,255,255,0.16); color: #A7F3D0; }
-    .roadmap-card h4 { font-size: 1.15rem; font-weight: 900; }
-    .roadmap-card p { font-size: 0.88rem; line-height: 1.6; opacity: 0.86; }
+    .roadmap-card.is-long .roadmap-horizon { background: var(--ink); color: #FFFFFF; }
+    .roadmap-card h4 { font-size: 1.32rem; font-weight: 900; color: #000000; line-height: 1.32; }
+    .roadmap-card p { font-size: 1.08rem; line-height: 1.64; color: #111111; font-weight: 500; opacity: 1; }
 
     /* Closing Section */
     .closing-section {
@@ -1672,31 +1675,18 @@
   </section>
 
   <!-- =========================================================================
-       04. PHASE 1: STEPS & VALIDATED RESULTS (N = 20)
+       04. PHASE 1: VALIDATED RESULTS (N = 20)
        ========================================================================= -->
   <section class="mvp-section" id="sec-phase1">
     <div class="container">
       <div data-reveal data-stop>
         <span class="spectrum-strip"></span>
-        <div class="eyebrow">CHAPTER 04 · MVP PHASE 1 第一階段：手動報告訪談步驟與成果（N = 20）</div>
+        <div class="eyebrow">CHAPTER 04 · MVP PHASE 1 第一階段驗證成果（N = 20）</div>
         <h2 class="display-h2">第一階段：20 位受訪者 90% 有複方盲區，70% 願意付費！</h2>
-        <p class="lead-p" style="margin-top: 10px;">
-          Our MVP methodology is simple —— 第一階段先做深度驗證：手動替 <strong>20 位</strong>日常固定服用 3～6 種保健品之跨世代對象（24～67 歲）產製專屬評估報告並逐一深訪：
-        </p>
-      </div>
-
-      <!-- Phase 1 Steps Card -->
-      <div class="phase-card" style="margin: 26px 0 30px;" data-reveal>
-        <span class="phase-pill">Phase 1 執行三步驟 · 已完成驗證 ✓</span>
-        <ul class="phase-step-list" style="border-top:none; padding-top:0; margin-top:0;">
-          <li>• <strong>Step 1｜蒐集真實服用母體</strong>：盤點 20 位跨世代多瓶消費者（年齡 24～67 歲、固定服用 3～6 種保健品）之清單與家庭背景。</li>
-          <li>• <strong>Step 2｜手動產製專屬評估報告</strong>：為每位受訪者製作個人化單頁成分重疊、每日花費與衛福部 UL 安全水位分析報告。</li>
-          <li>• <strong>Step 3｜深度訪談四大驗證題</strong>：圍繞 Q1 複方痛點、Q2 提醒偏好、Q3 20 秒看診卡、Q4 家庭共管焦慮與最終願付價格逐一訪談。</li>
-        </ul>
       </div>
 
       <!-- 4 Headline KPI Cards -->
-      <div class="kpi-4-grid" data-reveal>
+      <div class="kpi-4-grid" style="margin-top: 28px;" data-reveal>
         <div class="kpi-card danger">
           <div class="kpi-num">90.0%</div>
           <div class="kpi-label">跨品牌複方重疊盲區</div>
@@ -1746,27 +1736,14 @@
   </section>
 
   <!-- =========================================================================
-       05. PHASE 2: STEPS, SOCIAL MARKETING PROOF (DCARD/THREADS) & ITERATIONS
+       05. PHASE 2: SOCIAL MARKETING PROOF (DCARD/THREADS) & LEAN COST
        ========================================================================= -->
   <section class="iter-section" id="sec-phase2">
     <div class="container">
       <div data-reveal data-stop>
         <span class="spectrum-strip"></span>
-        <div class="eyebrow">CHAPTER 05 · MVP PHASE 2 STEPS 第二階段：行銷平台步驟與回饋改進</div>
-        <h2 class="display-h2">開放平台免費實機試用，透過社群擴散並即時敏捷改版。</h2>
-        <p class="lead-p" style="margin-top: 10px;">
-          第二階段將線上平台全功能免登入開放，透過組員實際發文至 <strong>Dcard 與 Threads</strong> 並串聯親友社群收集 SurveyCake 問卷回饋，同時記錄驗證過程中的每一次改進：
-        </p>
-      </div>
-
-      <!-- Phase 2 Steps Card -->
-      <div class="phase-card p2" style="margin: 26px 0 10px;" data-reveal>
-        <span class="phase-pill">Phase 2 執行三步驟 · 進行收斂中</span>
-        <ul class="phase-step-list" style="border-top:none; padding-top:0; margin-top:0;">
-          <li>• <strong>Step 1｜零門檻開放 ＋ 防抽獎客設計</strong>：免登入開放全功能，網頁端刻意不曝光抽獎資訊，確保填寫問卷者皆具備真實操作體驗。</li>
-          <li>• <strong>Step 2｜社群實戰推廣（Dcard / Threads / 親友群）</strong>：以 5 杯星巴克電子券為感謝禮（總現金投入 ≈ NT$ 1,000），引導試用後填寫 SurveyCake。</li>
-          <li>• <strong>Step 3｜紀錄回饋與 48 小時快速迭代</strong>：針對試用者操作卡點與合規風險即時修繕上線，並持續收斂量化回饋。</li>
-        </ul>
+        <div class="eyebrow">CHAPTER 05 · MVP PHASE 2 第二階段：雙社群推廣實戰與精實預算</div>
+        <h2 class="display-h2">開放平台免費實機試用，透過 Dcard 與 Threads 陌生開發。</h2>
       </div>
 
       <!-- Real Social Marketing Proof: Threads + Dcard Screenshots -->
@@ -1784,74 +1761,12 @@
         <figure class="social-proof-card">
           <div class="social-proof-head">
             <span class="social-platform-pill dcard">Dcard 閒聊板推廣</span>
-            <span class="social-meta">11/27 發文｜附實機畫面與連結（點擊放大）</span>
+            <span class="social-meta">11/27 發文｜累計瀏覽 120 次・附實機畫面（點擊放大）</span>
           </div>
-          <div class="social-img-frame" onclick="openLightbox('messageImage_1797163637349.jpg', 'Dcard 閒聊板推廣貼文截圖（附 PurePick 連結與分析頁實機截圖）')">
+          <div class="social-img-frame" onclick="openLightbox('messageImage_1797163637349.jpg', 'Dcard 閒聊板推廣貼文截圖（瀏覽 120 次・附 PurePick 連結與分析頁實機截圖）')">
             <img src="messageImage_1797163637349.jpg" alt="組員發文至 Dcard 閒聊板推廣 PurePick 之真實截圖" />
           </div>
         </figure>
-      </div>
-
-      <!-- 4 Key Iterations During Validation -->
-      <div style="margin-top: 10px;" data-reveal data-stop>
-        <div class="eyebrow" style="margin-bottom: 14px;">VALIDATION FEEDBACK LOOP · 收集與驗證過程中的 4 大實作改進</div>
-        <div class="iter-list" style="margin-top: 0;">
-          <div class="iter-card">
-            <div class="iter-feedback-side">
-              <span class="iter-source-tag">Phase 1 訪談驗證 01｜低打擾提醒定位</span>
-              <div class="iter-quote">「75% 受訪者希望是低調的補貨提醒，不希望每天被 LINE 推播轟炸而想封鎖！」</div>
-            </div>
-            <div class="iter-arrow">&rarr;</div>
-            <div class="iter-action-side">
-              <div class="iter-action-title">實作對齊：共管與提醒全面採「低調補貨倒數為主、不亂跳通知」</div>
-              <div class="iter-action-desc">
-                驗證了我們目前的共管設計方向：平常不發干擾推播，以「快吃完前低調補貨倒數與比價通知」為核心（自然銜接導購分潤），每日定時提醒則僅保留給有需要的熟齡族自由開啟。
-              </div>
-            </div>
-          </div>
-
-          <div class="iter-card">
-            <div class="iter-feedback-side">
-              <span class="iter-source-tag">Phase 2 試用反饋 02｜操作與手機適配</span>
-              <div class="iter-quote">「預算配單有時超支；首次進站字太多不知點哪，手機用 LINE 點開畫面會超出寬度！」</div>
-            </div>
-            <div class="iter-arrow">&rarr;</div>
-            <div class="iter-action-side">
-              <div class="iter-action-title">改版實作：嚴格預算區間演算法 ＋ 文案減半 ＋ 手機 0px 零溢出修復</div>
-              <div class="iter-action-desc">
-                強制組合月費精準落在預算上下限內，精簡 50% 說明文字並加入柴犬「選寶 Picky」3 步互動配單；全面重構 RWD，實測 375px 手機達成 0px 橫向溢出。
-              </div>
-            </div>
-          </div>
-
-          <div class="iter-card">
-            <div class="iter-feedback-side">
-              <span class="iter-source-tag">法規風險審視 03｜醫療與食安紅線</span>
-              <div class="iter-quote">「用 AI 推薦保健品會不會產生幻覺、踩到《食安法》療效宣稱與《營養師法》紅線？」</div>
-            </div>
-            <div class="iter-arrow">&rarr;</div>
-            <div class="iter-action-side">
-              <div class="iter-action-title">改版實作：全面改為 100% 確定性規則引擎 ＋ 高風險紅色醫療分流警語</div>
-              <div class="iter-action-desc">
-                徹底移除生成式 AI 自由推薦與「AI 營養師」字眼（AI 僅限包裝標示 OCR 擷取）；搜尋與 UL 把關 100% 由確定性公式運算，輸入慢性病／懷孕／西藥即時跳出紅色就醫警語。
-              </div>
-            </div>
-          </div>
-
-          <div class="iter-card">
-            <div class="iter-feedback-side">
-              <span class="iter-source-tag">訪談與留存反思 04｜突破用完即丟</span>
-              <div class="iter-quote">「個人抓完一次重複後半年不會打開，為什麼要一直付月費？」</div>
-            </div>
-            <div class="iter-arrow">&rarr;</div>
-            <div class="iter-action-side">
-              <div class="iter-action-title">改版實作：個人永久免費引流 × 最多 5 人親友共管才收費（NT$ 110/月）</div>
-              <div class="iter-action-desc">
-                結合第一階段 85% 家庭共管焦慮與 70% 付費意願（平均願付 $406/月），將個人單機版設為永久免費（鎖跨帳號動態同步防套利），把訂閱牆精準設在長輩／兒童／伴侶／朋友 5 人共管。
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
 
       <!-- Lean Cost Banner -->
@@ -1871,41 +1786,34 @@
   </section>
 
   <!-- =========================================================================
-       05B. PHASE 2 RESULTS (WITH TRAFFIC-TO-FORM CR · CURRENTLY COLLECTING)
+       05B. PHASE 2 RESULTS (WITH TRAFFIC-TO-FORM CR · 30 RESPONSES ACHIEVED)
        ========================================================================= -->
   <section class="p2-result-section" id="sec-phase2-result">
     <div class="container">
       <div data-reveal data-stop>
         <span class="spectrum-strip"></span>
         <div class="eyebrow">CHAPTER 05 · PHASE 2 RESULTS 第二階段量化結果（含流量轉填表單 CR）</div>
-        <h2 class="display-h2">第二階段數據收斂中：追蹤真實觸及與填表轉換率。</h2>
-        <p class="lead-p" style="margin-top: 10px;">
-          透過 Dcard、Threads 陌生社群開發與親友擴散持續回收 SurveyCake 有效問卷，待結算後於下表補入最終實際用戶數、流量轉填表單 CR 與商模偏好：
-        </p>
+        <h2 class="display-h2">206 次雙社群瀏覽轉化 30 份回覆，轉換率達 14.6%。</h2>
       </div>
 
       <div class="p2-pending-shell" data-reveal>
-        <div class="p2-pending-badge">⏳ 目前尚無最終結算數據・持續回收收斂中（目標 30+ 份有效樣本）</div>
+        <div class="p2-pending-badge">&#x2713; 已達成 30 份有效問卷目標・Threads 86 次 ＋ Dcard 120 次 ＝ 206 次自然瀏覽</div>
         <div class="p2-pending-grid">
           <div class="p2-pending-box">
-            <div class="p2-pending-val">252+ 次</div>
-            <div class="p2-pending-label">社群曝光與進站觸及</div>
-            <div class="p2-pending-sub">Threads 已累計檢視 252 次／瀏覽 86 人，另彙整 Dcard 與親友觸及基數</div>
+            <div class="p2-pending-val">206 次</div>
+            <div class="p2-pending-label">雙社群總瀏覽次數</div>
           </div>
           <div class="p2-pending-box">
-            <div class="p2-pending-val">-- 份</div>
-            <div class="p2-pending-label">有效填表單數</div>
-            <div class="p2-pending-sub">目標 30 份以上具真實操作經驗之有效問卷（結算後補入）</div>
+            <div class="p2-pending-val">30 份</div>
+            <div class="p2-pending-label">有效填表單數（達標）</div>
           </div>
           <div class="p2-pending-box is-cr">
-            <div class="p2-pending-val">-- %</div>
+            <div class="p2-pending-val">14.6%</div>
             <div class="p2-pending-label">流量轉填表單轉換率 (CR)</div>
-            <div class="p2-pending-sub">計算公式：有效填表單數 &divide; 總觸及瀏覽人數（結算後補入）</div>
           </div>
           <div class="p2-pending-box">
-            <div class="p2-pending-val">-- / 5.0</div>
-            <div class="p2-pending-label">操作順暢度 &amp; 營運偏好</div>
-            <div class="p2-pending-sub">驗收目標 &ge; 4.0 分，同步統計四大零業配方案接受度排序</div>
+            <div class="p2-pending-val">4.0 / 5</div>
+            <div class="p2-pending-label">操作順暢度回饋（達基礎目標・未達高標 4.4）</div>
           </div>
         </div>
       </div>
@@ -1921,9 +1829,6 @@
         <span class="spectrum-strip"></span>
         <div class="eyebrow">CHAPTER 06 · FINANCE, OPERATIONS &amp; ROADMAP 財務營運規劃與短中長期藍圖</div>
         <h2 class="display-h2">務實估算成本與人事，第 4 年跨越損益兩平。</h2>
-        <p class="lead-p" style="margin-top: 10px;">
-          為避免新創初期過度樂觀，財務規劃如實計入雲端底消、LINE 推播、新商品標示人工覆核、常態獲客預算與不可預見創業風險準備金（保守務實版，單位：新台幣元）：
-        </p>
       </div>
 
       <!-- 3 Operational & Financial Rationality Cards -->
@@ -1931,17 +1836,14 @@
         <div class="fin-op-card">
           <div class="fin-op-tag">人事安排與組織擴編</div>
           <h4>第 1 年 3 人 &rarr; 第 5 年 12 人</h4>
-          <p>初期精實配置 3 人（研發 1、行銷內容 1、營運合規 1），隨付費戶數與資料庫維護需求階梯擴編，避免前期固定人事費用過重。</p>
         </div>
         <div class="fin-op-card">
           <div class="fin-op-tag">成本、毛利與 CAC 合理性</div>
           <h4>毛利 58.5% 起步・純行銷 CAC $338–475</h4>
-          <p>初期計入雲端底消、LINE 推播與 Data QA；行銷維持營收 11%–14%（LTV/CAC &gt; 3.5x），另每年提列 20 萬&rarr;130 萬創業風險準備金。</p>
         </div>
         <div class="fin-op-card">
           <div class="fin-op-tag">現金流缺口與兩波段籌資</div>
           <h4>最高缺口 −473.9 萬・分兩波段到位</h4>
-          <p>① 前兩年零稀釋籌措 330–350 萬（團隊設立資本＋競賽獎金＋U-start/SITI 補助＋青創貸款）；② Y2 底憑 2,000 戶實績引天使／國發基金 170–180 萬。</p>
         </div>
       </div>
 

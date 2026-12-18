@@ -241,17 +241,15 @@
     <nav class="nav-shortcuts">
       <span>快速章節跳轉：</span>
       <a href="#sec-score">1. 綜合效益評分機制</a>
-      <a href="#sec-freepro">2. 免費與付費版 (Pro) 差異</a>
-      <a href="#sec-leads">3. 留名單流程與查看方式</a>
-      <a href="#sec-pitches">4. 評審尖銳問題應答守則</a>
-      <a href="#sec-future-dispenser">5. 未來概念展望 (智慧藥盒願景)</a>
-      <a href="#sec-future-ads">6. 非保健品周邊廣告收益提案</a>
-      <a href="#sec-personas">7. 鎖定 Persona 定案與價值主張</a>
-      <a href="#sec-nhi">8. 未來展望：健保快易通 SDK 自動介接</a>
-      <a href="#sec-early-adopter">9. 早期使用者不在資料庫：手動＋Vertex AI 拍照辨識</a>
-      <a href="#sec-line-reminder">10. 智能時段提醒：LINE 官方帳號推播</a>
-      <a href="#sec-sources">11. 四大核心痛點資料來源 (Evidence &amp; Sources)</a>
-      <a href="#sec-competitors">12. 競品差異化：雷文虎克 / StackSnap / 好食課</a>
+      <a href="#sec-freepro">2. 個人免費 vs. 親友共享訂閱 ($110/月・$1,200/年)</a>
+      <a href="#sec-pitches">3. 合規防線與評審尖銳問題應答</a>
+      <a href="#sec-future-ads">4. 純 B2C 三軌變現與五年保守財務</a>
+      <a href="#sec-personas">5. 鎖定 Persona 與三大親友共管受眾</a>
+      <a href="#sec-nhi">6. 長期護城河：健保快易通 SDK 自動介接</a>
+      <a href="#sec-early-adopter">7. 早期使用者不在資料庫：手動＋Vertex AI OCR</a>
+      <a href="#sec-line-reminder">8. 低打擾補貨提醒與 LINE 官方帳號架構</a>
+      <a href="#sec-sources">9. 四大核心痛點資料來源 (Evidence &amp; Sources)</a>
+      <a href="#sec-competitors">10. 競品差異化：永悅健康 H2U / 雷文虎克 / StackSnap / 好食課</a>
     </nav>
 
     <!-- ==================== 第一單元：綜合效益評分 ==================== -->
@@ -312,140 +310,106 @@
       </div>
     </section>
 
-    <!-- ==================== 第二單元：免費與付費版差異 ==================== -->
+    <!-- ==================== 第二單元：個人免費 vs. 親友共享守護方案 ==================== -->
     <section id="sec-freepro" class="section-card">
-      <h2><span class="sec-num">2</span> 免費版 vs. 付費版 (Pro) 差異與 MVP 驗證邏輯</h2>
+      <h2><span class="sec-num">2</span> 新版商業模式：個人免費引流 vs. 親友共享守護方案（NT$ 110/月・1,200/年）</h2>
 
       <div class="qa-box">
-        <div class="qa-q">Q1：免費版與付費版 (Pro) 具體功能差別在哪裡？</div>
+        <div class="qa-q">Q1：為什麼我們從「個人 Pro 訂閱」演進為「個人版永久免費 × 家人／朋友共管才收費」？具體功能怎麼切分？</div>
         <div class="qa-a">
+          <p>這是團隊經過深度訪談與商業可行性推演後的<strong>關鍵商模升級</strong>：若只針對「個人自己吃」收月費，台灣消費者把手上重複的複方抓出來之後就很容易<strong>「查完即走、願付價格趨近於零」</strong>；但一旦進入<strong>「管長輩、管小孩、伴侶與朋友合買共管」</strong>，因為家人常被推銷買新瓶罐、兒童每日安全上限（UL）遠低於成人，這就從一次性工具變成了<strong>「持續變動、買安心感的高留存剛需」</strong>！</p>
           <table class="data-table">
             <thead>
               <tr>
-                <th>功能模組</th>
-                <th style="width:28%;">免費體驗版 (Free)</th>
-                <th style="width:38%;">精明消費者訂閱版 (Pro, NT$ 99/月)</th>
+                <th>功能與權限維度</th>
+                <th style="width:30%;">個人免費版（Free, NT$ 0）<br /><span style="font-weight:500; font-size:0.8rem;">零門檻獲客與病毒裂變層</span></th>
+                <th style="width:42%;">親友共享守護方案（NT$ 110/月・年繳 NT$ 1,200）<br /><span style="font-weight:500; font-size:0.8rem;">最多支援 5 人共管（平均每人每月僅 NT$ 20）</span></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>跨品牌透明比價庫</strong></td>
-                <td><span class="pill-tag pill-free">完整開放</span> 全品項自由搜尋比價</td>
-                <td><span class="pill-tag pill-pro">完整開放</span> 全品項自由搜尋比價（同免費版，核心差異在下方進階功能）</td>
+                <td><strong>成員檔案數量</strong></td>
+                <td><span class="pill-tag pill-free">限 1 人（僅本人）</span> 無法建立父母、子女或伴侶分頁</td>
+                <td><span class="pill-tag pill-pro">最多 5 位親友</span> 可自由管理父母長輩、學齡兒童、伴侶或合購室友朋友</td>
               </tr>
               <tr>
-                <td><strong>互動表單推薦方案</strong></td>
-                <td><span class="pill-tag pill-free">基礎開放</span> 支援單一目標配方</td>
-                <td><span class="pill-tag pill-pro">完整開放</span> 支援複合目標與預算極致優化</td>
+                <td><strong>跨品牌比價與確定性 UL 試算</strong></td>
+                <td><span class="pill-tag pill-free">本人完整開放</span> 公開標示比價、重疊檢查與衛福部 DRIs 第八版 UL 把關</td>
+                <td><span class="pill-tag pill-pro">全成員開放（含兒童分齡 UL）</span> 同步把關成人、長輩與兒童各年齡層安全上限</td>
               </tr>
               <tr>
-                <td><strong>有興趣清單去冗分析</strong></td>
-                <td><span class="pill-tag pill-free">受限</span> 最多比對 2 款，僅看第 1 項重複</td>
-                <td><span class="pill-tag pill-pro">無上限解鎖</span> 多款跨品牌重疊去冗省錢精算</td>
+                <td><strong>跨帳號動態共管與看診卡同步</strong></td>
+                <td><span class="pill-tag pill-free">嚴格鎖定</span> 僅限本機單人看診卡，無跨帳號同步與遠端代管功能</td>
+                <td><span class="pill-tag pill-pro">核心解鎖</span> 子女遠端更新清單，<strong>即時同步至長輩手機 LINE 大字看診卡</strong></td>
               </tr>
               <tr>
-                <td><strong>成分安全上限 (UL) 監控</strong></td>
-                <td><span class="pill-tag pill-free">局部鎖定</span> 模糊遮罩＋門檻提示</td>
-                <td><span class="pill-tag pill-pro">完整解鎖</span> 衛福部每日安全總量超標即時預警</td>
+                <td><strong>親友新增超標／交互即時告警</strong></td>
+                <td><span class="pill-tag pill-free">無</span></td>
+                <td><span class="pill-tag pill-pro">核心解鎖</span> 家人新掃入重複或超標瓶罐時，主管理者 LINE 立即收到告警</td>
               </tr>
               <tr>
-                <td><strong>時段衝突與藥物避坑</strong></td>
-                <td><span class="pill-tag pill-free">局部鎖定</span> 遮罩提示</td>
-                <td><span class="pill-tag pill-pro">完整解鎖</span> 鈣鐵衝突、空腹隨餐時序提醒</td>
-              </tr>
-              <tr>
-                <td><strong>服用日曆與身體動態日誌</strong></td>
-                <td><span class="pill-tag pill-free">基礎開放</span> 每日服用確認打卡（有吃打勾）</td>
-                <td><span class="pill-tag pill-pro">完整解鎖</span> 精神/排便/睡眠眼部體感日誌、重感冒停藥防護、每週痛點分析與 1-to-1 配方升級推薦</td>
+                <td><strong>結果分享機制（防套利切分）</strong></td>
+                <td><span class="pill-tag pill-free">僅開放靜態摘要圖卡</span> 可匯出「檢出超標／月省 $535」圖片發群組（幫平台拉新客），<strong>鎖死動態清單共享</strong></td>
+                <td><span class="pill-tag pill-pro">動態雙向共享＋家庭補貨統整</span> 跨帳號即時共編清單、統一推算全家補貨比價日</td>
               </tr>
             </tbody>
           </table>
+          <div class="pitch-script">
+            <strong>口試一針見血應對話術：</strong><br />
+            「報告評審，我們發現個人自己查保健品很容易『查完一次就離開』，但台灣子女擔心爸媽被電台或親友推銷亂吃、家長擔心小孩吃軟糖加葉黃素超標，這是有持續焦慮與高變動性的！因此我們讓<strong>個人版永久免費</strong>把流量放到最大，把付費牆精準設在<strong>『最多 5 人親友共享共管（月繳 110 元、年繳 1,200 元）』</strong>——五人分攤一人一個月才 20 元，隨便幫家人抓出半罐重複買的保健品就賺回整年訂閱費！」
+          </div>
         </div>
       </div>
 
       <div class="qa-box">
-        <div class="qa-q">Q2：為什麼平台目前不向使用者真的收錢？這在創業 MVP 計畫中代表什麼？</div>
+        <div class="qa-q">Q2：評審追問：「既然個人版免費，那 5 個朋友或家人各自註冊 1 個免費帳號，互相分享不就逃掉付費了嗎？」</div>
         <div class="qa-a">
-          <p>這是精實創業（Lean Startup）的核心方法論：<strong>付費意願假說驗證（Willingness-to-Pay Validation）</strong>。</p>
+          <div class="pitch-script">
+            <strong>防套利付費牆設計（「鎖動態共管、放靜態裂變」三層防線）：</strong><br />
+            1. <strong>免費版鎖死跨帳號分享與同步：</strong> 免費版只限本人單機記錄，無法邀請或連結他人帳號互看即時藥櫃；我們唯一開放免費分享的是「靜態健檢結果摘要圖（例如：檢出 2 項重疊、月省 $535）」，那是為了讓免費仔丟進家族或朋友群組幫我們免費拉新客，無法拿來當日常共管工具。<br />
+            2. <strong>長輩與小孩根本不會自己註冊維護：</strong> 最核心的付費場景是「子女幫爸媽管」與「爸媽幫小孩管」——長輩不會自己拍成分表建檔，看醫生時卻需要手機 LINE 裡有一張子女遠端幫他同步好的「20 秒大字看診卡」，這個<strong>『遠端代管＋即時同步＋新增超標推播告警』</strong>用免費單機帳號絕對繞不過去！<br />
+            3. <strong>超低分攤門檻消滅套利動機：</strong> 就算是年輕伴侶或朋友合買團購，5 人共享年繳 NT$ 1,200 平均一人一年才 NT$ 240（一天不到 0.7 元），為了一天不到一塊錢去每天手動截圖傳來傳去太麻煩，直接合資訂閱最划算。
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-box">
+        <div class="qa-q">Q3：為什麼現在線上 MVP 網站沒有真的綁信用卡收費，而是全功能開放並導流 SurveyCake 問卷？目前驗證成果如何？</div>
+        <div class="qa-a">
+          <p>我們採取<strong>「先深訪定錨、後社群實機問卷收斂」的兩階段精實驗證（Lean Validation）</strong>，總現金投入控制在約 NT$ 1,000：</p>
           <ul class="step-list">
-            <li><strong>過早串接金流是創業常見陷阱：</strong> 在產品知名度未建立前，要求消費者輸入信用卡，會造成 90% 以上的非理性跳出（Drop-off），導致團隊無法區分究竟是「產品沒價值」還是「單純結帳麻煩」。</li>
-            <li><strong>以「留名單與使用回饋」驗證真實意願：</strong> 我們在用戶遇到 Pro 去冗或狀態日誌門檻時，引導其留下稱呼、信箱並為流程順暢度評分 (1~5分) 以免費開通體驗。若消費者願意留下真實私人電子郵件與回饋換取服務，這就是最強有力的「高價值付費潛力（High Purchase Intent）」證明！</li>
-            <li><strong>Demo 演示操作：</strong> 專題展示時，組員可先展示免費版的上鎖門檻，點擊留名單送出後，系統瞬間解鎖 Pro 權限，向評審證明轉換漏斗的完整性。</li>
+            <li><strong>第一階段（N=20 深訪，已完成）：</strong> 手動替 20 位跨世代多瓶消費者（24～67 歲、固定服用 3～6 種）產製專屬評估報告並逐一深訪，實證 <strong>90.0%（18/20）存在複方重疊盲區</strong>、<strong>70.0%（14/20）明確願意付費</strong>（平均願付月費 <strong>NT$ 406</strong>，為定價 $110 的 3.7 倍安全邊際），且 <strong>75.0%（15/20）偏好低打擾補貨提醒</strong>。</li>
+            <li><strong>第二階段（雙社群實機驗證，已達標）：</strong> 在知名度未建立前過早設信用卡牆會造成高跳出；我們免登入全功能開放實機（網頁端不曝光抽獎品以過濾抽獎客），透過 Threads（86 次瀏覽）與 Dcard（120 次瀏覽）合計 <strong>206 次自然瀏覽</strong>，成功回收 <strong>30 份有效 SurveyCake 回覆（流量轉填表單 CR 14.6%）</strong>，操作順暢度回饋 <strong>4.0 / 5</strong>（達基礎目標、未達高標 4.4）。</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 第三單元：留名單流程與查看方式 ==================== -->
-    <section id="sec-leads" class="section-card">
-      <h2><span class="sec-num">3</span> 留名單機制、資安隱私與如何查看名單</h2>
-
-      <div class="qa-box">
-        <div class="qa-q">Q1：留名單的具體流程是什麼？</div>
-        <div class="qa-a">
-          <p>我們的留名單流程設計追求<strong>「極致零摩擦」</strong>：</p>
-          <ol class="step-list">
-            <li><strong>觸發點與 LINE 實名認證門檻：</strong> 使用者在去冗分析頁點「解鎖 Pro」、在日曆點「解鎖日誌」、或在方案彈窗點「登記回饋開通」時，系統強制檢驗 LINE 實名登入狀態；未登入者必須透過官方 LINE OAuth 登入以杜絕匿名洗榜與組員自我灌水。</li>
-            <li><strong>自動預填與簡短問卷：</strong> 已登入 LINE 的使用者，系統會自動帶入 LINE 實名稱呼；問卷僅需確認稱呼、年齡、電子信箱、評選流程順暢度（1~5 分）及選填使用回饋建議，使用者只需 5 秒即可完成，完全留在站內無外部跳轉！</li>
-            <li><strong>存入資料庫並即刻開通：</strong> 點擊「送出回饋」後，資料透過 API 寫入後台 SQLite 資料庫的 <code>leads</code> 表並綁定 LINE UID，前端立即將用戶提升為 Pro 權限並解除所有去冗精算遮罩與身體動態日誌！</li>
-          </ol>
-        </div>
-      </div>
-
-      <div class="qa-box">
-        <div class="qa-q">Q2：為什麼網頁前台沒有「查看名單」的按鈕？</div>
-        <div class="qa-a">
-          <p><strong>個資保護原則（Privacy by Design）：</strong> 留名單包含真實消費者的稱呼、電子信箱與回饋意見，這屬於敏感個人資料。若在前台網頁放一個按鈕讓任何人都能點開看，會嚴重違反資安常理與個人資料保護精神。因此前台絕對不對外公開名單。</p>
-        </div>
-      </div>
-
-      <div class="qa-box">
-        <div class="qa-q">Q3：團隊自己要看收集到的名單，該如何操作？</div>
-        <div class="qa-a">
-          <p>團隊備有專屬管理通道，操作極為簡便：</p>
-          <div class="pitch-script" style="background:#f0fdf4; border-color:#22c55e; color:#14532d;">
-            <strong>名單匯出三步驟：</strong><br />
-            1. 在專案資料夾中雙擊執行 <code>sync.cmd</code>。<br />
-            2. 在主選單中輸入號碼 <strong><code>7</code></strong>（匯出名單為 Excel 試算表檔案）。<br />
-            3. 系統會自動生成帶有 UTF-8 BOM 的標準 Excel 檔案（<code>PurePick_消費者登記名單_YYYY-MM-DD.csv</code>），並自動為您在 Excel 中彈出開啟，<strong>繁體中文 100% 絕無亂碼</strong>！
-          </div>
-          <p>匯出的 Excel 欄位完整包含：<strong>登記序號、登記時間、消費者稱呼、LINE實名驗證UID、年齡、電子信箱、流程順暢度評分 (1~5分)、來源管道標籤、使用體驗回饋建議</strong>。</p>
-        </div>
-      </div>
-
-      <div class="qa-box">
-        <div class="qa-q">Q4：評審質疑名單會不會是你們組員自己隨便在網頁上填寫灌水的？</div>
-        <div class="qa-a">
-          <div class="pitch-script">
-            <strong>回答關鍵：</strong><br />
-            「報告評審，我們在系統底層架構上設計了 <strong>LINE 官方 OAuth 2.0 實名認證門檻</strong>。所有留下名單與解鎖 Pro 的受測者，後台 API 強制驗證其真實 LINE User ID（UID）與實名授權。前端未登入 LINE 者無法送出名單；後台資料庫與匯出的 Excel 表格中均詳實記錄了對應的真實 LINE UID。這從技術層面徹底杜絕匿名刷榜與組員自我灌水作弊，保證名單 100% 來自真實獨立使用者！」
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 第四單元：評審常見問題應答 ==================== -->
+    <!-- ==================== 第三單元：評審常見問題應答 ==================== -->
     <section id="sec-pitches" class="section-card">
-      <h2><span class="sec-num">4</span> 評審常見挑戰問題應答守則 (Cheat Sheet)</h2>
+      <h2><span class="sec-num">3</span> 法規合規防線與評審尖銳問題應答守則 (Cheat Sheet)</h2>
 
       <div class="qa-box">
-        <div class="qa-q">Q1：你們做保健品比較與日曆，會不會有《醫療法》或違法宣稱療效的法律風險？</div>
+        <div class="qa-q">Q1：你們用系統或 AI 做保健品分析與推薦，會不會踩到《食安法》、《營養師法》或《醫療法》的法律責任？</div>
         <div class="qa-a">
           <div class="pitch-script">
-            <strong>回答關鍵：</strong><br />
-            「報告評審，我們非常重視合規性。首先，本平台在頁尾有嚴格的學術免責聲明：<strong>『本網頁僅供政治大學創創入門課程使用，非正式平台』</strong>。其次，我們不做任何臨床疾病診斷或治療處方，我們的定位是<strong>『生活消費決策輔助軟體』</strong>，所有劑量標準均嚴格引述衛生福利部國民健康署公告之『國人膳食營養素參考攝取量 (DRIs)』與安全上限 (UL)，主打幫消費者『去冗防浪費』而非宣稱療效。」
+            <strong>回答關鍵（已在系統底層完成 100% 合規工程改造）：</strong><br />
+            「報告評審，我們針對台灣四道法規紅線（《食安法》第 28 條不得宣稱醫療效能、《營養師法》第 5 與 12 條、《醫師法》及《醫材法》SaMD）已在平台實作三層硬核技術防線：<br />
+            1. <strong>搜尋推薦與劑量試算 100% 採『確定性規則引擎』：</strong> 我們已移除推薦引擎的生成式 AI 自由發揮，所有配單、去冗與安全檢核全數依據<strong>『產品公開營養標示 × 衛福部 DRIs 第八版上限（UL）』</strong>數學公式運算，強制排除任何超標組合，本質上是公開法規數據的計算機，零 AI 幻覺、絕不宣稱治病療效、也絕不自稱 AI 營養師。<br />
+            2. <strong>高風險醫療關鍵字強制分流：</strong> 只要使用者輸入『高血壓、糖尿病、懷孕、吃抗凝血西藥』等高風險字詞，尋找頁頂部立即彈出醒目紅色分流警語，明確告知保健食品不具醫療效能，並一鍵導引開啟『看診保健卡』將專業判斷交回給真實醫師與藥師。<br />
+            3. <strong>AI 嚴格限縮於包裝標示 OCR 擷取：</strong> Vertex AI 僅負責把圓弧瓶身印製的公開營養標示轉成結構化欄位並交由使用者核對確認，搭配尋找頁常駐『確定性規則試算・0 品牌業配・非醫療診斷』合規標示與頁尾學術免責聲明，合規邊界非常乾淨！」
           </div>
         </div>
       </div>
 
       <div class="qa-box">
-        <div class="qa-q">Q2：市面上已經有 iHerb、屈臣氏、康是美，甚至 Dcard 推薦文，為什麼還需要好選保健？</div>
+        <div class="qa-q">Q2：市面上已經有 iHerb、屈臣氏、momo，甚至健康媒體嚴選電商，為什麼還需要好選保健？</div>
         <div class="qa-a">
           <div class="pitch-script">
-            <strong>回答關鍵：</strong><br />
-            「報告評審，核心差異在於<strong>商業利益的對立面</strong>：<br />
-            • 通路商（iHerb、屈臣氏）與網紅推薦：他們的獲利來自『銷售抽成』，誘因永遠是說服消費者<strong>越買越多、買更高單價的商品</strong>。<br />
-            • 好選保健：我們的商業模式是『獨立消費者訂閱』，我們的算法誘因是<strong>『幫消費者砍掉重複買的多餘產品』</strong>。只要幫用戶省下重複買的一瓶魚油或維他命（省 $1,000+），就遠遠超過訂閱費，我們是站在消費者同一陣線的把關者。」
+            <strong>回答關鍵（商業利益對立面）：</strong><br />
+            「報告評審，核心差異在於<strong>商業立場天生相反</strong>：<br />
+            • 電商通路、藥妝與賣貨型健康媒體：核心 KPI 是客單價與 GMV，誘因永遠是說服消費者<strong>越買越多</strong>，不可能主動勸消費者少買一罐。<br />
+            • 好選保健：我們 100% 不收保健品牌業配廣告費，以<strong>『個人免費引流 × 親友共享共管訂閱（NT$ 110/月、1,200/年）× 公開透明跨通路比價導購』</strong>營運。我們的系統誘因是<strong>幫消費者抓出隱形複方重疊、砍掉冤枉錢</strong>；實測平均每月幫多瓶族省下 NT$ 535（年省逾 $6,400），只要幫家人少買半罐重複品就賺回整年訂閱費！」
           </div>
         </div>
       </div>
@@ -462,89 +426,50 @@
       </div>
 
       <div class="qa-box">
-        <div class="qa-q">Q4：這本質上是個展示型專案、無法做正式商業廣告行銷，你們如何有效證明這不是自嗨，而是有真實市場需求？</div>
+        <div class="qa-q">Q4：你們沒有投大筆商業廣告，如何有效證明這不是團隊自嗨，而是有真實市場需求？</div>
         <div class="qa-a">
-          <p>這正是精實創業（Lean Startup）的核心精髓：<strong>「在零廣告預算下，以最短時間驗證真實付費意願與痛點真偽」</strong>。</p>
+          <p>我們採取精實創業最紮實的<strong>「先深度訪談定錨、後社群實機問卷收斂」兩階段 MVP 實證</strong>，總現金花費控制在約 NT$ 1,000：</p>
           <div class="pitch-script">
-            <strong>回答關鍵（聚焦精準客群 Closed Beta 封測）：</strong><br />
-            「報告評審，我們認為時間有限下，漫無目的去社群洗版（驗證力太弱）或陪同門診（太耗時且樣本太少）都不務實。我們團隊採取最硬核的<strong>『封閉精準客群試用換回饋（Closed Beta Testing）』</strong>：<br />
-            1. <strong>精準打擊真正目標客群：</strong> 我們直接鎖定身邊桌上放 3 罐以上保健品的職場白領、EMBA 校友與慢籤長輩家庭，邀請他們進行 3 分鐘深度實測。<br />
-            2. <strong>可量化的實名驗證 KPI：</strong> 透過後台 LINE 實名驗證機制收集 <strong>30～50 筆</strong>高品質真實受測名單，100% 杜絕組員灌水，實測系統抓出重複成分與花費浪費的命中率，並追蹤流程順暢度評分（驗證目標 4.4 分以上）與留名單轉換率！<br />
-            3. <strong>這證明了：</strong> 即使沒有巨額商業行銷，只要踩中『去冗防浪費』與『門診大字看診卡』這兩個真實痛點，產品自然具備極高的口碑傳播與付費解鎖潛力！」
+            <strong>回答關鍵（兩階段實證數據）：</strong><br />
+            「報告評審，我們沒有靠空泛想像，而是跑完兩階段實證：<br />
+            1. <strong>第一階段（N=20 專屬評估報告交付與深度訪談，已完成）：</strong> 我們替 20 位跨世代多瓶消費者（24～67 歲、固定服用 3～6 種保健品）手動產製單頁報告並逐一深訪——實測高達 <strong>90.0%（18/20）存在跨品牌複方重疊盲區</strong>、<strong>70.0%（14/20）明確願意付費</strong>（平均願付月費 <strong>NT$ 406</strong>，遠高於我們 $110/月定價），且 <strong>75.0%（15/20）偏好低打擾補貨提醒</strong>！<br />
+            2. <strong>第二階段（雙社群免登入實機體驗 ＋ SurveyCake 問卷，已達標）：</strong> 透過 Threads（86 次瀏覽）與 Dcard（120 次瀏覽）零廣告推廣，合計 <strong>206 次自然瀏覽轉化為 30 份有效回覆（流量轉填表單 CR 14.6%）</strong>，操作順暢度回饋 <strong>4.0 / 5</strong>（達基礎目標、未達高標 4.4），完整驗證需求與轉換路徑！」
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 第五單元：未來展望 (軟硬整合輕便智慧藥盒概念願景) ==================== -->
-    <section id="sec-future-dispenser" class="section-card">
-      <h2><span class="sec-num">5</span> 未來概念展望：隨身感測智慧藥盒 (IoT Pillbox 願景)</h2>
-
-      <div class="qa-box">
-        <div class="qa-q">Q1：期末報告最後一頁的「未來展望」，為什麼提出「智慧藥盒」概念？</div>
-        <div class="qa-a">
-          <p>這純粹是團隊針對消費者長期痛點所提出的<strong>「遠期產品願景（Visionary Concept）」</strong>，目前不涉及硬體報價與量產，用以向評審展示團隊對未來生態系的想像力：</p>
-          <ul class="step-list">
-            <li><strong>純軟體解決認知，輕便智慧藥盒解決「無感自動紀錄」：</strong> 純軟體幫消費者抓出重複買、省下冤枉錢；但在日常外出執行上，忘記吃或忘記手動打開手機打卡仍是最大阻力。</li>
-            <li><strong>產品概念發想：</strong> 構想一款<strong>輕便隨身藥盒</strong>，每天出門前先將當天要吃的跨品牌保健品分裝進去；<strong>每個欄位內建高靈敏度微重量感測器（Micro-weight Sensor）</strong>，取出服用即自動偵測重量變化並記錄，回家只要與手機連線、<strong>什麼都不用按就自動同步更新服用日曆</strong>；盒蓋並可結合<strong>微型電動馬達</strong>實現緩啟緩閉，賦予日常吃保健品的尊榮儀式感。</li>
-            <li><strong>明確不做每日藥袋：</strong> 市面上已有現成藥袋分裝服務，且賣單一品牌藥袋會破壞第三方中立性。若未來延伸硬體，跨品牌適用的輕便感測藥盒才是兼顧中立與長遠價值的方向。</li>
-          </ul>
-          <div class="pitch-script">
-            <strong>口試標準應對話術（輕鬆回答、不畫大餅）：</strong><br />
-            「報告評審，智慧藥盒純粹是我們在期末簡報中提出的<strong>遠期願景發想（Concept Vision）</strong>。我們現階段 100% 專注在 Phase 1 的軟體實作與封測驗證；提出輕便微重量感測藥盒是想表達，未來生態系成熟時，能透過『取出即自動感測、回家自動同步』徹底消滅手動打卡摩擦，讓 PurePick 的跨品牌健康管理閉環更完整。」
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 第六單元：非保健食品健康周邊廣告收益提案 ==================== -->
+    <!-- ==================== 第四單元：純 B2C 三軌變現、冷啟動突圍與五年保守財務預測 ==================== -->
     <section id="sec-future-ads" class="section-card">
-      <h2><span class="sec-num">6</span> 非保健食品健康生活周邊廣告收益流提案 (中立性防守)</h2>
+      <h2><span class="sec-num">4</span> 純 B2C 三軌零業配商業模式與五年保守財務預測</h2>
 
       <div class="qa-box">
-        <div class="qa-q">Q1：既然承諾「100% 不收保健食品廠商佣金」，平台要如何開拓第二條高毛利廣告收益？</div>
+        <div class="qa-q">Q1：既然承諾「100% 不收保健食品廠商廣告業配」，平台正式商轉後的完整盈利流（Revenue Streams）有哪些？</div>
         <div class="qa-a">
-          <p><strong>商業倫理與公信力命脈：</strong> 保健食品評測平台若收受魚油或葉黃素廠商的廣告費，算法公信力將蕩然無存。為了解決商業化與中立性的矛盾，我們提出<strong>「非保健食品健康生活周邊生態系廣告（Non-Supplement Lifestyle Ad Stream）」</strong>：</p>
-          <p>我們的核心原則是：<strong>「只推薦能改善相同生活困擾、但非口服保健品的健康硬體與生活周邊」</strong>。這樣既能為消費者提供全方位解決方案，又能在品類上與保健食品廠商形成完全隔離，100% 捍衛比對客觀性！</p>
-        </div>
-      </div>
-
-      <div class="qa-box">
-        <div class="qa-q">Q2：具體的周邊廣告品類矩陣包含哪些？</div>
-        <div class="qa-a">
-          <table class="table-diff" style="margin:0.8rem 0;">
+          <p>我們聚焦於<strong>純 B2C、零實體存貨、保守務實毛利（58.5% 起步，隨資料庫快取率爬升至 80.5%）</strong>的三軌零衝突變現架構（已排除高人力摩擦的醫事媒合與長週期 B2B）：</p>
+          <table class="data-table">
             <thead>
               <tr>
-                <th style="width:24%;">用戶健康困擾面向</th>
-                <th style="width:38%;">對應的非保健食品健康周邊</th>
-                <th style="width:38%;">潛在合作夥伴與品牌範例</th>
+                <th style="width:24%;">盈利軌道</th>
+                <th style="width:24%;">定價／分潤基準</th>
+                <th>運作邏輯與中立性防線</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>晶亮護眼</strong>（螢幕乾澀酸疲）</td>
-                <td>抗眩光防藍光螢幕掛燈、護眼防眩檯燈、熱敷眼罩</td>
-                <td>BenQ ScreenBar、米家螢幕掛燈、飛利浦護眼檯燈</td>
+                <td><strong>軌道一（核心營收）：<br />親友共享守護方案</strong></td>
+                <td><strong>月繳 NT$ 110 / 月<br />年繳 NT$ 1,200 / 年</strong><br />（最多支援 5 人共管）</td>
+                <td>個人單機版永久免費引流；針對「子女管長輩瓶罐、爸媽把關兒童 UL 安全上限、伴侶與朋友合買共管」收取共享訂閱費（平均每人每月僅 NT$ 20），提供跨帳號同步長輩 LINE 看診卡與超標即時推播告警。</td>
               </tr>
               <tr>
-                <td><strong>循環思緒 / 久坐疲勞</strong></td>
-                <td>人體工學工學椅、電動升降辦公桌、腿部循環伸展踏板</td>
-                <td>Herman Miller、Backbone 椎座工學、Funte 升降桌</td>
+                <td><strong>軌道二（交易變現）：<br />透明電商比價導購分潤</strong></td>
+                <td>使用者完全免費<br /><strong>約 NT$ 48 / 筆</strong><br />（平均客單 $1,200 × 4%）</td>
+                <td>當系統算出「替換後更省錢且不重疊」的方案、或觸發吃完前 7 天補貨提醒時，提供 momo、蝦皮、iHerb 等公開通路最低價連結賺取聯盟分潤。<strong>排序 100% 由成分與每日花費公式決定</strong>，絕不為分潤改排名，並嚴守《食安法》28 條不宣稱療效。</td>
               </tr>
               <tr>
-                <td><strong>骨骼睡眠</strong>（淺眠多夢）</td>
-                <td>人體工學舒眠減壓記憶枕、物理白噪音機、深層遮光睡眠眼罩</td>
-                <td>TENDAYS 恬褋仕、10/10 HOPE 白噪音機、Tempur 丹普</td>
-              </tr>
-              <tr>
-                <td><strong>日常體能 / 數據追蹤</strong></td>
-                <td>智慧運動心率手環、醫療級藍牙體脂計</td>
-                <td>Garmin 運動穿戴、Withings 智慧健康秤</td>
-              </tr>
-              <tr>
-                <td><strong>消化排便 / 外食飲食</strong></td>
-                <td>無添加健康低卡生鮮餐盒配送、冷壓鮮凍生機蔬菜箱</td>
-                <td>少點鹽、尼斯生活低卡餐、健康生鮮宅配月訂</td>
+                <td><strong>軌道三（流量變現）：<br />非保健品類一般廣告</strong></td>
+                <td>使用者完全免費<br />依自然流量曝光計價<br />（eCPM 約 NT$ 60）</td>
+                <td>嚴格執行<strong>「品類隔離」</strong>，全面封鎖保健食品與藥廠廣告主，僅置入一般生活、金融、3C 或非口服健康生活硬體周邊（如抗眩光螢幕掛燈 BenQ ScreenBar、減壓記憶枕、人體工學椅），100% 捍衛營養評測公信力！</td>
               </tr>
             </tbody>
           </table>
@@ -552,21 +477,104 @@
       </div>
 
       <div class="qa-box">
-        <div class="qa-q">Q3：情境式置入機制（Contextual Placement）如何運作？評審問起利益衝突時如何回答？</div>
+        <div class="qa-q">Q2：評審靈魂拷問：「剛創業沒有自然流量、也沒有廣告收入時要怎麼度過冷啟動期？你們的獲客成本（CAC）會不會被低估？」</div>
         <div class="qa-a">
           <div class="pitch-script">
-            <strong>回答關鍵（品類獨立性與全人健康論述）：</strong><br />
-            「報告評審，在傳統網路廣告中，使用者只會看到滿版的雜亂橫幅；但在 PurePick，我們採取<strong>『情境式生活建議置入（Contextual Lifestyle Advice）』</strong>：<br />
-            • 例如：當使用者在首頁診斷出『螢幕乾澀酸疲』時，系統除了列出游離型葉黃素的成分比對，還會在健康生活改善指南中附帶：<em>『醫學研究指出，調整工作環境光源、搭配無頻閃抗眩光螢幕掛燈，可顯著降低 40% 眼睛疲勞（本週特約夥伴：BenQ 護眼專案）』</em>。<br />
-            • <strong>中立性答辯重點：</strong> 我們推薦的是螢幕掛燈，而不是特定品牌的葉黃素膠囊！由於硬體掛燈與口服營養品在產業與成分上毫無競爭關係，我們的營養品評測完全由衛福部 DRIs 安全上限與有效成分劑量模型決定，<strong>商業利益與評測公信力在架構上完全脫鉤，既能創造高客單佣金收入，又守住了獨立中立的品牌靈魂！</strong>」
+            <strong>回答關鍵（保守常態行銷編列 × SEO 自然流量與圖卡裂變）：</strong><br />
+            「報告評審，我們採納業師建議，絕不過度樂觀低估獲客成本——第 1 年非保健類廣告收入務實設為 0 元，並於五年內常態編列 <strong>55 萬 → 75 萬 → 135 萬 → 250 萬 → 380 萬</strong>行銷推廣預算（維持營收 11%～14%）：<br />
+            1. <strong>純行銷 CAC 落在 NT$ 338～475（LTV/CAC &gt; 3.5x）：</strong> 單一付費戶生命週期價值（LTV）約 NT$ 3,042，即使計入 30% 年流失替補與常態獲客投放，單位經濟仍非常健康。<br />
+            2. <strong>SEO 公開比較頁 ＋ 靜態摘要圖卡雙引擎降本：</strong> 第 1 年先用百大熱門品『A 牌 vs B 牌』程式化 SEO 比較頁打底，搭配免費版『靜態超標摘要圖卡』在家族與親友群組自然裂變，逐步拉高免費自然流量占比。」
           </div>
+        </div>
+      </div>
+
+      <div class="qa-box">
+        <div class="qa-q">Q3：若評審追問五年保守財務預測、損益兩平時間點，以及「你們學生團隊哪來幾百萬創業資金？」，標準數字與籌資回答是什麼？</div>
+        <div class="qa-a">
+          <p>以下為依<strong>親友共享年繳 NT$ 1,200（月繳 NT$ 110）</strong>並計入雲端底消、LINE 推播、新商品標示人工覆核（Data QA）與每年 20 萬→130 萬創業風險準備金之<strong>保守務實版五年損益速查表</strong>（單位：新台幣元；團隊人數由第 1 年 3 人穩健擴編至第 5 年 12 人）：</p>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>財務指標（保守務實版）</th>
+                <th>第 1 年</th>
+                <th>第 2 年</th>
+                <th>第 3 年</th>
+                <th>第 4 年（損益兩平）</th>
+                <th>第 5 年（完全回本）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>① 親友共享訂閱收入</strong><br /><span style="font-size:0.78rem; color:#64748b;">400 → 20,000 戶 (市占仍&lt;1%)</span></td>
+                <td>480,000</td>
+                <td>2,400,000</td>
+                <td>7,200,000</td>
+                <td>14,400,000</td>
+                <td>24,000,000</td>
+              </tr>
+              <tr>
+                <td><strong>② 透明電商導購分潤</strong><br /><span style="font-size:0.78rem; color:#64748b;">3,000 → 160,000 筆 × $48</span></td>
+                <td>144,000</td>
+                <td>720,000</td>
+                <td>2,160,000</td>
+                <td>4,560,000</td>
+                <td>7,680,000</td>
+              </tr>
+              <tr>
+                <td><strong>③ 非保健類一般廣告</strong></td>
+                <td>0</td>
+                <td>120,000</td>
+                <td>600,000</td>
+                <td>1,500,000</td>
+                <td>3,000,000</td>
+              </tr>
+              <tr>
+                <td><strong>營業收入合計</strong></td>
+                <td><strong>624,000</strong></td>
+                <td><strong>3,240,000</strong></td>
+                <td><strong>9,960,000</strong></td>
+                <td><strong>20,460,000</strong></td>
+                <td><strong>34,680,000</strong></td>
+              </tr>
+              <tr>
+                <td><strong>營業毛利（毛利率）</strong></td>
+                <td>365,000 (58.5%)</td>
+                <td>2,203,200 (68.0%)</td>
+                <td>7,420,200 (74.5%)</td>
+                <td>15,958,800 (78.0%)</td>
+                <td>27,917,400 (80.5%)</td>
+              </tr>
+              <tr>
+                <td><strong>營業利益（損失）</strong></td>
+                <td style="color:#be123c;">−2,486,680</td>
+                <td style="color:#be123c;">−2,120,400</td>
+                <td style="color:#be123c;">−148,600</td>
+                <td style="color:#0e6251; font-weight:800;">+3,358,000</td>
+                <td style="color:#0e6251; font-weight:800;">+9,575,400</td>
+              </tr>
+              <tr>
+                <td><strong>累計稅後淨利（資金缺口）</strong></td>
+                <td style="color:#be123c;">−2,484,680</td>
+                <td style="color:#be123c;">−4,600,080</td>
+                <td style="color:#be123c; font-weight:800;">−4,738,680</td>
+                <td style="color:#be123c;">−2,036,280</td>
+                <td style="color:#0e6251; font-weight:800;">+5,656,040</td>
+              </tr>
+            </tbody>
+          </table>
+          <ul class="step-list">
+            <li><strong>損益兩平與完全回本：</strong> <strong>第 4 年營業利益正式轉正（+335.8 萬）</strong>、<strong>第 5 年累計稅後淨利轉正（+565.6 萬）完全回本</strong>；第 3 年年底累積最大資金缺口為 <strong>−473.9 萬</strong>。</li>
+            <li><strong>大學生團隊寫實的「兩波段籌資」規劃（總備援約 500～530 萬）：</strong>
+              (1) <strong>第一波段（前兩年零稀釋籌措 330～350 萬）：</strong> 團隊設立資本 10～15 萬（每人 2～3 萬驗資）＋校園與全國競賽獎金 15～25 萬（政大創立方、FITI）＋政府無償補助 100～130 萬（教育部 U-start、北市 SITI）＋經濟部青年創業及啟動金貸款 180～200 萬（信保保證＋前 5 年利息補貼）；
+              (2) <strong>第二波段（第 2 年底引進 170～180 萬）：</strong> 憑藉 2,000 戶付費實績與 324 萬營收，引進天使投資人或國發基金創業天使方案，安全跨越第 3 年最高缺口。</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 第七單元：鎖定 Persona 定案、價值主張與動態健康管理 ==================== -->
+    <!-- ==================== 第五單元：鎖定 Persona 定案、價值主張與動態健康管理 ==================== -->
     <section id="sec-personas" class="section-card">
-      <h2><span class="sec-num">7</span> 鎖定目標客群 Persona 定案、手機版 Web App 與看診清單價值主張</h2>
+      <h2><span class="sec-num">5</span> 鎖定目標客群 Persona 定案、手機版 Web App 與看診清單價值主張</h2>
 
       <div class="qa-box">
         <div class="qa-q">Q1：團隊最終鎖定的核心 Persona（灘頭堡客群）是誰？為什麼從電腦端擴充改為手機版 Web App？</div>
@@ -619,16 +627,27 @@
             <li><strong>已購管理頁置頂「告知醫生目前使用的保健品（全螢幕大字看診卡）」</strong>：35~60 歲族群看診拿藥、做完健檢諮詢醫師、或陪同家中長輩看診時，不必再憑記憶背誦家裡吃哪幾罐。打開手機版 Web App 已購管理與日曆頁，第一眼就能展開「全螢幕大字看診卡」，清楚列出每一項保健品的重點成分、毫克數與「門診看診提醒（如：拔牙手術或服用抗凝血藥前請告知醫師；與抗生素或鐵劑請隔開 2 小時）」，還能一鍵透過手機分享到 LINE 給親屬家人備查，體貼長輩與照顧者。（已去除過往左下角重複顯示區域，統一於頂端最醒目位置出示）。</li>
             <li><strong>手機抽屜式操作（Drawer Panel）與頂部連貫資訊</strong>：手機打開分析與日曆頁面時，頂部的已省花費、安全指標與每日花費整合成一體化資訊區塊；點選日曆日期時，直接從右方平滑滑出抽屜選單，單手即可完成吃藥勾選與身心感受記錄，大幅降低滑動疲憊感。</li>
             <li><strong>防呆復原（Undo）彈窗機制</strong>：針對長輩或通勤族單手滑動容易誤觸「移除/剔除」保健品的問題，系統內建 6 秒即時「復原 (Undo)」Toast 彈窗，誤觸時一鍵即時恢復原狀，無痛保護珍貴的使用紀錄。</li>
-            <li><strong>每週健康總結與 1-to-1 配方升級建議（Pro 專屬）</strong>：使用者在日曆記錄過去 7 天的體感（如「眼睛乾酸」或「下午疲倦想睡」），系統每週自動彙整痛點，主動推薦同品類吸收率或性價比更佳的進化商品，點擊一鍵加入去冗試算。</li>
+            <li><strong>每週健康總結與 1-to-1 配方升級建議</strong>：使用者在日曆記錄過去 7 天的體感（如「眼睛乾酸」或「下午疲倦想睡」），系統每週自動彙整痛點，依公開標示比對同品類吸收率或性價比更佳的替換參考，點擊一鍵加入去冗試算。</li>
             <li><strong>生病看診／休養一鍵暫停模式</strong>：看診領取西藥（如感冒藥、抗生素、止痛藥）時，一鍵開啟「生病休養暫停」，不計入缺漏紀錄，以零摩擦方式守護就醫用藥安全。</li>
           </ul>
         </div>
       </div>
+
+      <div class="qa-box">
+        <div class="qa-q">Q5：行銷推廣上，為什麼我們採取「產品底層全包（最多 5 人共享），但廣告素材分眾切開打」？</div>
+        <div class="qa-a">
+          <div class="pitch-script">
+            <strong>成長行銷策略（打開市場天花板 × 精準高轉換素材）：</strong><br />
+            • <strong>產品底層全包：</strong> 方案不死鎖在「銀髮照護」，而是定名為<strong>『親友共享守護方案（NT$ 110/月、1,200/年，最多 5 人）』</strong>，同時吃下三個高價值場景：(A) <strong>三明治子女管長輩</strong>（怕爸媽亂買超標、看診說不清）、(B) <strong>年輕爸媽管學齡兒童</strong>（兒童維他命軟糖＋葉黃素凍＋益生菌極易超過較嚴格的兒童 DRIs 安全上限）、(C) <strong>伴侶／朋友／室友團購合買分攤</strong>（5 人合資一人一年才 $240，自帶社群揪團裂變）。<br />
+            • <strong>廣告溝通分眾：</strong> 投放時絕不用同一支泛泛的廣告講全部人，而是拆成三組獨立痛點素材分頭 A/B 測試，找出最低獲客成本（CAC）與最高付費轉換率的切角集中放大！
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- ==================== 第八單元：未來展望 - 健保快易通（健康存摺 SDK）背景全自動介接 ==================== -->
+    <!-- ==================== 第六單元：長期護城河 - 健保快易通（健康存摺 SDK）背景全自動介接 ==================== -->
     <section id="sec-nhi" class="section-card">
-      <h2><span class="sec-num">8</span> 未來展望：健保快易通（健康存摺 SDK）背景全自動介接與終極護城河</h2>
+      <h2><span class="sec-num">6</span> 長期護城河（Y4–Y5）：健保快易通（健康存摺 SDK）背景全自動介接</h2>
 
       <div class="qa-box">
         <div class="qa-q">Q1：為什麼單純的保健品比價或去冗平台容易被抄襲？什麼是 PurePick 的不可替代性護城河？</div>
@@ -683,22 +702,22 @@
       </div>
 
       <div class="qa-box">
-        <div class="qa-q">Q4：為什麼目前 MVP 刻意「不做」手動匯入健保快易通，而是將其放入未來展望（Phase 2 官方 SDK）？</div>
+        <div class="qa-q">Q4：為什麼目前 MVP 刻意「不做」手動匯入健保快易通，而是將其放入長期藍圖（第 4–5 年官方 SDK）？</div>
         <div class="qa-a">
           <p><strong>產品體驗與客群行為的務實取捨（Deliberate Product Decision）：</strong></p>
           <div class="pitch-script">
             <strong>回答評審的黃金邏輯：</strong><br />
-            1. <strong>白領不是長期吃固定西藥的慢性病患，手動匯入違反人性：</strong> 我們鎖定的高壓螢幕白領（路線一）平時身體健康，就醫多屬<strong>突發性事件（如突然重感冒、發炎、意外就醫）</strong>。若要求用戶在生病難受時，還要手動開啟健保快易通匯出檔案再上傳到網頁，操作摩擦力太高，留存率必定歸零——<strong>「靠手動的健保對接寧可不做，以免成為破壞體驗的冗餘功能」</strong>。<br /><br />
-            2. <strong>MVP 階段（現在）：</strong> 以極致零摩擦的<strong>「日曆一鍵生病休養／重感冒暫停服用模式」</strong>解決白領突發感冒時的用藥安全痛點，確保產品流程輕快流暢。<br /><br />
-            3. <strong>Phase 2（正式商轉／未來展望）：</strong> 健保署官方 SDK 開發者資格需立案公司並通過資安標章（MAS）審查（約 2~4 個月）。團隊將於成立公司後正式介接官方健康存摺 OAuth SDK，實現<strong>「完全無須用戶手動輸入，只要刷健保卡就醫，系統背景全自動偵測處方衝突並啟動保護」</strong>的終極防禦護城河！
+            1. <strong>白領不是長期吃固定西藥的慢性病患，手動匯入違反人性：</strong> 我們鎖定的中壯年高壓工作者平時身體健康，就醫多屬<strong>突發性事件（如突然重感冒、發炎、意外就醫）</strong>。若要求用戶在生病難受時，還要手動開啟健保快易通匯出檔案再上傳到網頁，操作摩擦力太高，留存率必定歸零——<strong>「靠手動的健保對接寧可不做，以免成為破壞體驗的冗餘功能」</strong>。<br /><br />
+            2. <strong>MVP 階段（現在）：</strong> 以極致零摩擦的<strong>「日曆一鍵生病休養／重感冒暫停服用模式」</strong>解決突發感冒時的用藥安全痛點，確保產品流程輕快流暢。<br /><br />
+            3. <strong>長期藍圖（第 4–5 年）：</strong> 健保署官方 SDK 開發者資格需立案公司並通過資安標章（MAS）審查（約 2~4 個月）。團隊將於營運穩定後正式介接官方健康存摺 OAuth SDK，實現<strong>「完全無須用戶手動輸入，只要刷健保卡就醫，系統背景全自動偵測處方衝突並啟動保護」</strong>的終極防禦護城河！
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 第九單元：早期使用者在席保健品不在資料庫之因應策略 ==================== -->
+    <!-- ==================== 第七單元：早期使用者現有保健品不在資料庫之因應策略 ==================== -->
     <section id="sec-early-adopter" class="section-card">
-      <h2><span class="sec-num">9</span> 早期使用者（Early Adopter）現有保健品不在資料庫之解法：手動新增 ＋ Google Cloud Vertex AI 拍照辨識</h2>
+      <h2><span class="sec-num">7</span> 早期使用者（Early Adopter）現有保健品不在資料庫之解法：手動新增 ＋ Google Cloud Vertex AI 拍照辨識</h2>
 
       <div class="qa-box">
         <div class="qa-q">Q1：這個平台的 Early Adopter 必然是已經有在使用保健品的人，如果手邊正在吃的產品不在目前資料庫怎麼辦？</div>
@@ -753,19 +772,17 @@
       </div>
     </section>
 
-    <!-- ==================== 第十單元：智能用藥提醒與 LINE 官方帳號時段推播架構 ==================== -->
+    <!-- ==================== 第八單元：低打擾補貨提醒與 LINE 官方帳號推播架構 ==================== -->
     <section id="sec-line-reminder" class="section-card">
-      <h2><span class="sec-num">10</span> 智能用藥提醒與 LINE 官方帳號時段推播架構 (非騷擾式推播)</h2>
+      <h2><span class="sec-num">8</span> 低打擾補貨提醒與 LINE 官方帳號推播架構 (非騷擾式推播)</h2>
 
       <div class="qa-box">
         <div class="qa-q">Q1：市面上許多吃藥提醒 App 最後都被使用者刪除或關閉通知，PurePick 的 LINE 推播有何本質差別？</div>
         <div class="qa-a">
-          <p>傳統用藥提醒失敗的三大主因是：<strong>「必須額外下載不常用的 App」</strong>、<strong>「無差別定時響鬧造成干擾」</strong>以及<strong>「時段混亂缺乏邏輯」</strong>。PurePick 從第一天起就顛覆此設計：</p>
+          <p>第一階段 N=20 訪談實證高達 <strong>75.0%（15/20）</strong>受訪者表示「不希望每天被 LINE 推播轟炸而想封鎖」，更偏好<strong>快吃完前的低調補貨倒數</strong>。PurePick 因此採行「低打擾優先」設計：</p>
           <ul class="step-list">
-            <li><strong>零下載摩擦（原生 LINE 官方帳號）：</strong> 台灣民眾每日開啟 LINE 頻率最高，我們直接透過 LINE 官方帳號推播，使用者無須在手機額外下載專用 App 即可接收訊息。</li>
-            <li><strong>分時段智能精準推播（按成分特性提醒）：</strong>
-              每款保健品本來就有適合的服用時段。早晨 7:00 僅推播適合早餐前/後服用的品項（如 B 群、魚油、維生素 C）；午間 11:50 提醒午餐時段品項；夜間 21:30 才推播睡前品項（如鈣片、鎂、睡眠益生菌）。<strong>絕不在早上七點無效打擾睡前要吃的商品</strong>，真正做到「在對的時間提醒對的事」。
-            </li>
+            <li><strong>零下載摩擦（原生 LINE 官方帳號）：</strong> 台灣民眾每日開啟 LINE 頻率最高，直接透過 LINE 官方帳號互動，長輩與子女無須額外下載專用 App。</li>
+            <li><strong>低調補貨倒數為主、每日分時提醒為選配：</strong> 預設平常不發干擾推播，僅在「快吃完前 5～7 天」發送低調補貨倒數與公開比價連結（自然銜接導購分潤）；每日早／午／晚分時段一鍵打卡提醒僅保留給有需要的熟齡族自由開啟。</li>
             <li><strong>即時動態連動：</strong> 使用者在日曆開啟「生病休養暫停」或完成打卡後，系統自動智慧靜音對應時段的提醒，避免多重訊息打擾。</li>
           </ul>
         </div>
@@ -784,9 +801,9 @@
       </div>
     </section>
 
-    <!-- ==================== 第十一單元：四大核心痛點之客觀資料來源與研調佐證 ==================== -->
+    <!-- ==================== 第九單元：四大核心痛點之客觀資料來源與研調佐證 ==================== -->
     <section id="sec-sources" class="section-card">
-      <h2><span class="sec-num">11</span> 四大核心痛點之客觀資料來源與研調佐證 (Evidence &amp; Sources)</h2>
+      <h2><span class="sec-num">9</span> 四大核心痛點之客觀資料來源與研調佐證 (Evidence &amp; Sources)</h2>
 
       <div class="qa-box">
         <div class="qa-q">Q1：若評審追問「你們簡報與提案中的四大痛點，具體資料來源與根據是什麼？」，該如何精準引用？</div>
@@ -854,85 +871,88 @@
           </table>
           <div class="pitch-script">
             <strong>口試誠信應對提醒：</strong><br />
-            若評審追問「金錢冗餘支出有沒有外部研調數字？」，請大方回答：「市面通路靠賣越多賺越多，確實沒有外部機構統計消費者重複買了多少錢；但好食課千人調查證實國人一年平均買 6.6 罐、年花 2.4 萬元且 72% 不吃心不安，《康健》2026 調查也顯示通膨體感貧窮讓大家更在意 CP 值。搭配我們親自拆解市售 24 款主流產品成分表發現跨品牌複方重複極為普遍，這也正是我們在封測驗證中要進一步量化蒐集的實證指標！」
+            若評審追問「金錢冗餘支出有沒有外部研調數字？」，請大方回答：「市面通路靠賣越多賺越多，確實沒有外部機構統計消費者重複買了多少錢；但好食課千人調查證實國人一年平均買 6.6 罐、年花 2.4 萬元且 72% 不吃心不安，《康健》2026 調查也顯示通膨體感貧窮讓大家更在意 CP 值。搭配我們親自完成第一階段 20 位受訪者實測（90% 複方重疊盲區、70% 願付、平均願付 NT$ 406/月），已經直接以一手數據驗證了這個痛點！」
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 第十二單元：競品差異化與轉換護城河 ==================== -->
+    <!-- ==================== 第十單元：競品差異化與轉換護城河 ==================== -->
     <section id="sec-competitors" class="section-card">
-      <h2><span class="sec-num">12</span> 競品差異化與轉換護城河：雷文虎克 vs. StackSnap vs. 好食課／營養師團隊</h2>
+      <h2><span class="sec-num">10</span> 競品差異化與轉換護城河：永悅健康 H2U vs. 雷文虎克 vs. StackSnap vs. 好食課</h2>
 
       <div class="qa-box">
-        <div class="qa-q">Q1：除了「便宜」之外，使用者為什麼要從「雷文虎克」、「StackSnap」或「好食課／專業營養師配置服務」轉換到 PurePick？</div>
+        <div class="qa-q">Q1：若評審問「像永悅健康（H2U / 早安健康）這麼大的數位健康集團進來做怎麼辦？」或對比「雷文虎克」、「StackSnap」、「好食課」，我們真正的護城河是什麼？</div>
         <div class="qa-a">
-          <p>這三類競品剛好代表市場上三種不同模式，PurePick 真正的轉換誘因絕不只是便宜，而是<strong>「100% 無業配利益衝突的中立性」、「台灣本土資料庫 × LINE 生態在地化」</strong>與<strong>「下單前 3 秒即時防雷工具」</strong>三個結構性缺口：</p>
+          <p>這四類對象代表市場上四種截然不同的模式，PurePick 真正的轉換護城河是<strong>「100% 零保健品牌業配的商業立場」、「台灣衛福部 DRIs 第八版確定性規則引擎 × LINE 在地生態」</strong>與<strong>「最多 5 人親友跨帳號共管」</strong>：</p>
 
           <ul class="step-list">
-            <li><strong>1. 對比「雷文虎克 (Leeuwenhoek Laboratories)」— 封閉自有品牌檢測 vs. 開放跨品牌防呆：</strong>
-              雷文虎克是台大衍生生技公司，核心為「高階腸道菌叢／代謝體檢測 ＋ 販售自家次世代合生元（如 AKK 菌）＋ 特約診所驗證（心安專案）」。它屬於<strong>低頻、醫療級、自有品牌封閉生態</strong>，無法幫你檢查「好市多善存＋momo 大研魚油＋日本合利他命」之間有無成分重疊；兩者本質上屬於互補而非取代。
+            <li><strong>1. 對比「永悅健康（H2U／早安健康嚴選）」— 賣貨媒體生態系之既得利益衝突 vs. 獨立第三方砍單把關：</strong>
+              永悅健康強在 B2B 企業健檢系統（eXamine / pano）與流量媒體電商（早安健康嚴選、自有與合作保健品牌）。正因它自己賣保健品並收媒體廣告，<strong>商業邏輯是「促進銷售轉換」，存在天然既得利益衝突</strong>——為了不傷害自家電商 GMV 與廣告主，大平台很難站在純中立立場幫消費者跨品牌拆解並勸退「少買一罐」。
             </li>
-            <li><strong>2. 對比「StackSnap」— 歐美英文 App vs. 台灣本土資料庫與 LINE 零下載生態：</strong>
-              StackSnap 是最接近 PurePick 的國外同類掃描去冗 App，但存在三大水土不服：(a) 綁定<strong>美國 NIH DSLD 資料庫</strong>與英文介面，台灣大宗本土品牌（大研、營養師輕食、悠活原力、VITABOX、娘家）與日本藥妝查不到，也不符合台灣<strong>衛福部 DRIs 第八版</strong>標準；(b) 獨立英文 App 對台灣 35～60 歲族群下載與通知門檻高，而 PurePick 採 <strong>免下載 PWA ＋ LINE 官方帳號分時段推播 ＋ 一鍵 LINE 分享看診卡</strong>；(c) StackSnap 偏重「買後盤點」，PurePick 往前延伸到<strong>「買前跨品牌透明比價與去冗試算」</strong>。
+            <li><strong>2. 對比「雷文虎克 (Leeuwenhoek Laboratories)」— 封閉自有品牌檢測 vs. 開放跨品牌防呆：</strong>
+              雷文虎克核心為「高階腸道菌叢檢測 ＋ 販售自家次世代合生元套組」。它屬於<strong>低頻、高單價、自有品牌封閉生態</strong>，無法幫你檢查「好市多善存＋momo 大研魚油＋日本合利他命」之間有無成分重疊；兩者本質上屬於互補而非取代。
             </li>
-            <li><strong>3. 對比「好食課／營養師團隊（如 Cofit）」— B2B 行銷利益衝突與人工預約門檻 vs. 24 小時中立即時工具：</strong>
-              好食課的核心優勢在健康媒體與 <strong>B2B 品牌科學行銷／背書</strong>（服務眾多大型保健品品牌），多數免費諮詢或開團分潤模式也難以擺脫導購利益衝突，正是《康健》2026 調查點出的「信任疲勞」根源；此外人工諮詢需預約與等待，無法在你半夜滑 momo 或站在好市多貨架前 3 秒內給出答案。PurePick <strong>完全不收保健品抽成</strong>，是市場上極少數<strong>敢直接叫你「這罐重複了，不要買！」</strong>的 24 小時隨身計算機。
+            <li><strong>3. 對比「StackSnap」— 歐美英文 App vs. 台灣本土資料庫與 LINE 零下載生態：</strong>
+              StackSnap 綁定<strong>美國 NIH DSLD 資料庫</strong>與英文介面，查無台灣大宗本土品牌（大研、營養師輕食、悠活原力、VITABOX、娘家），也不符台灣<strong>衛福部 DRIs 第八版</strong>標準；PurePick 則採 <strong>免下載 PWA ＋ LINE 分時段推播 ＋ 親友跨裝置同步大字看診卡</strong>。
+            </li>
+            <li><strong>4. 對比「好食課／營養師配置團隊」— B2B 行銷包袱與人工等待 vs. 24 小時確定性即時試算：</strong>
+              好食課核心在健康媒體與 <strong>B2B 品牌科學行銷顧問</strong>，人工諮詢亦無法在消費者半夜網購下單前 3 秒即時給出毫克級加總答案。PurePick <strong>不收保健品牌業配</strong>，24 小時即時算出跨罐重疊並幫全家省錢。
             </li>
           </ul>
 
           <table class="data-table">
             <thead>
               <tr>
-                <th style="width:18%;">比較維度</th>
+                <th style="width:16%;">比較維度</th>
+                <th style="width:20%;">永悅健康 H2U / 早安健康</th>
                 <th style="width:18%;">雷文虎克</th>
                 <th style="width:18%;">StackSnap</th>
-                <th style="width:20%;">好食課 / 營養師團隊</th>
-                <th style="width:26%;">好選保健 PurePick</th>
+                <th style="width:28%;">好選保健 PurePick</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>核心商業模式</strong></td>
-                <td>檢測＋自有品牌套組</td>
-                <td>歐美工具型訂閱 App</td>
-                <td>B2B 品牌行銷 / 人工諮詢</td>
-                <td><strong>消費者訂閱＋無利益衝突中立工具</strong></td>
+                <td>B2B 健檢＋媒體廣告＋嚴選電商賣貨</td>
+                <td>高階檢測＋自有品牌套組</td>
+                <td>歐美個人工具型訂閱 App</td>
+                <td><strong>個人免費 × 親友共享訂閱 ($110/月・$1,200/年) × 透明導購</strong></td>
               </tr>
               <tr>
                 <td><strong>跨台灣品牌去冗</strong></td>
+                <td>❌（主推自家嚴選商城商品）</td>
                 <td>❌（僅自家產品）</td>
                 <td>❌（僅美規英文資料庫）</td>
-                <td>⚠️（人工、受限合作名單）</td>
-                <td><strong>✅ 專為台灣常見品牌與 DRIs 打造</strong></td>
+                <td><strong>✅ 台灣常見品牌 × 衛福部 DRIs 第八版確定性試算</strong></td>
               </tr>
               <tr>
                 <td><strong>中立性（敢叫你別買）</strong></td>
+                <td>❌（賣貨與廣告利益衝突）</td>
                 <td>❌（推銷自家套組）</td>
                 <td>✅</td>
-                <td>⚠️（多數有業配／導購分潤）</td>
-                <td><strong>✅ 100% 不收保健品抽成</strong></td>
+                <td><strong>✅ 100% 拒收保健品牌業配，以砍掉重複為誘因</strong></td>
               </tr>
               <tr>
                 <td><strong>買前 3 秒即時決策</strong></td>
-                <td>❌（需抽血／診所流程）</td>
+                <td>❌（以衛教文章導購為主）</td>
+                <td>❌（需檢體檢測流程）</td>
                 <td>⚠️（偏買後掃描盤點）</td>
-                <td>❌（需預約／等待回覆）</td>
-                <td><strong>✅ 貨架／網購下單前即時試算</strong></td>
+                <td><strong>✅ 貨架／網購下單前即時試算並比對各通路低價</strong></td>
               </tr>
               <tr>
-                <td><strong>台灣日常執行整合</strong></td>
-                <td>診所定期追蹤</td>
-                <td>英文獨立 App 通知</td>
-                <td>單次配置為主</td>
-                <td><strong>✅ 免下載＋LINE 推播＋大字看診卡</strong></td>
+                <td><strong>家庭與親友共管整合</strong></td>
+                <td>個人健檢帳號為主</td>
+                <td>個人診所追蹤</td>
+                <td>個人英文 App</td>
+                <td><strong>✅ 最多 5 位親友共管＋遠端同步長輩 LINE 看診卡</strong></td>
               </tr>
             </tbody>
           </table>
 
           <div class="pitch-script">
             <strong>口試一分鐘金句（直接回應評審競品挑戰）：</strong><br />
-            「報告評審，雷文虎克賣的是『高階檢測與自家套組』、好食課與營養師服務存在『人力成本與 B2B 品牌合作的中立性包袱』、StackSnap 則是『水土不服的美國英文 App』。PurePick 是台灣第一個同時具備<strong>『跨本土品牌中立去冗、下單前 3 秒即時試算、LINE 原生分時段執行』</strong>的隨身決策工具——我們賣的不只是便宜，而是<strong>『零業配偏見的即時安全感』</strong>！」
+            「報告評審，永悅健康與早安健康靠電商賣貨與廣告變現，商業立場不會勸消費者少買一罐；雷文虎克賣的是高階檢測與自家套組；StackSnap 則是查不到台灣品牌的英文 App。PurePick 是台灣唯一以<strong>『100% 確定性衛福部 DRIs 規則引擎』</strong>為底層，並用<strong>『個人免費引流、最多 5 人親友共管收費（年繳 1,200 元）』</strong>解決全家老小多瓶安全與看診溝通的中立管家！」
           </div>
         </div>
       </div>

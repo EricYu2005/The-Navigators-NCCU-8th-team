@@ -396,35 +396,43 @@
     .scrub-paragraph .sw.hl-amber.on { color: var(--amber); }
 
     /* =========================================================================
-       02. PLATFORM 4 PILLARS + STICKY PHONE REEL (Aligned with PDF Page 3)
+       02. PLATFORM 4 PILLARS (LEFT 2x2 GRID + RIGHT LIVE PHONE PREVIEW)
        ========================================================================= */
     .ways-section {
-      padding: 105px 0 115px;
+      padding: 88px 0 96px;
       border-bottom: 1px solid var(--line);
     }
-    .ways-header { margin-bottom: 52px; }
-    .ways-grid {
+    .ways-header { margin-bottom: 28px; }
+    .ways-split {
       display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: clamp(30px, 5vw, 72px);
-      align-items: start;
+      grid-template-columns: minmax(0, 1.38fr) 336px;
+      gap: clamp(24px, 3.6vw, 48px);
+      align-items: center;
     }
     .ways-chapters {
-      display: flex;
-      flex-direction: column;
-      gap: 32vh;
-      padding-top: 14vh;
-      padding-bottom: 34vh;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      align-items: stretch;
     }
     .way-chapter {
-      padding: 32px 32px 34px;
-      border-radius: 26px;
-      background: rgba(250, 248, 253, 0.58);
+      padding: 20px 20px 18px;
+      border-radius: 22px;
+      background: rgba(250, 248, 253, 0.72);
       border: 1.5px solid var(--line);
-      transition: background 300ms ease, border-color 300ms ease, box-shadow 300ms ease, transform 300ms var(--ease);
+      box-shadow: 0 8px 24px rgba(35, 27, 26, 0.04);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: background 220ms ease, border-color 220ms ease, box-shadow 220ms ease, transform 220ms var(--ease);
+    }
+    .way-chapter:hover {
+      background: var(--card);
+      border-color: var(--line-strong);
+      transform: translateY(-2px);
     }
     .way-chapter.is-active {
-      background: var(--card);
+      background: #FFFFFF;
       border-color: var(--ink);
       box-shadow: var(--shadow-card);
       transform: translateY(-3px);
@@ -433,52 +441,55 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      gap: 8px;
+      margin-bottom: 8px;
     }
     .way-pain-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 13px;
+      gap: 5px;
+      padding: 4px 10px;
       border-radius: 999px;
       background: var(--danger-soft);
       color: var(--danger);
-      font-size: 0.84rem;
+      font-size: 0.76rem;
       font-weight: 800;
     }
     .way-step-index {
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       font-weight: 800;
       color: var(--ink-muted);
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
+      flex-shrink: 0;
     }
     .way-title {
-      font-size: clamp(1.42rem, 2.15vw, 1.9rem);
+      font-size: 1.15rem;
       font-weight: 900;
       line-height: 1.28;
-      margin-bottom: 11px;
+      margin-bottom: 8px;
       color: var(--ink);
     }
     .way-desc {
-      font-size: 1rem;
-      line-height: 1.66;
+      font-size: 0.87rem;
+      line-height: 1.54;
       color: var(--ink-soft);
-      margin-bottom: 16px;
+      margin-bottom: 10px;
     }
     .way-bullets {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 5px;
+      margin-bottom: 12px;
     }
     .way-bullets li {
       display: flex;
       align-items: flex-start;
-      gap: 9px;
-      font-size: 0.94rem;
+      gap: 7px;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--ink);
-      line-height: 1.5;
+      line-height: 1.44;
     }
     .way-bullets li::before {
       content: "✓";
@@ -486,21 +497,42 @@
       font-weight: 900;
       flex-shrink: 0;
     }
+    .way-open-cue {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--canvas-elev);
+      border: 1px solid var(--line-strong);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--ink-soft);
+      transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+    }
+    .way-chapter.is-active .way-open-cue {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
 
-    .ways-sticky-col {
-      position: sticky;
-      top: max(76px, calc(50vh - 344px));
+    /* Right-side Live Phone Preview Column */
+    .ways-phone-col {
       display: flex;
       flex-direction: column;
       align-items: center;
+      gap: 12px;
     }
     .phone-shell {
-      width: 332px;
-      height: 664px;
-      border-radius: 44px;
+      width: 312px;
+      height: 620px;
+      border-radius: 42px;
       background: #1C191A;
-      padding: 12px;
-      box-shadow: 0 32px 72px rgba(35, 27, 26, 0.26);
+      padding: 11px;
+      box-shadow: 0 28px 64px rgba(35, 27, 26, 0.24);
       position: relative;
     }
     .phone-notch {
@@ -544,14 +576,14 @@
       display: block;
     }
     .phone-caption-pill {
-      margin-top: 14px;
+      margin-top: 0;
       padding: 7px 16px;
       border-radius: 999px;
       background: var(--card);
       border: 1px solid var(--line);
       font-size: 0.83rem;
       font-weight: 700;
-      color: var(--ink-soft);
+      color: var(--ink);
     }
 
     /* Screen 4: 20s Clinic Card + 5-Person Co-Management UI */
@@ -1337,15 +1369,17 @@
     .presenter-step-label { padding: 0 8px; font-variant-numeric: tabular-nums; }
 
     /* ---------- Responsive ---------- */
+    @media (max-width: 1024px) {
+      .ways-split { grid-template-columns: 1fr; }
+      .ways-phone-col { margin-top: 20px; }
+    }
     @media (max-width: 960px) {
       .nav-chapters { display: none; }
-      .ways-grid, .phase-steps-grid, .kpi-4-grid, .n20-stage,
+      .ways-chapters, .phase-steps-grid, .kpi-4-grid, .n20-stage,
       .cases-board, .iter-list, .models-3-grid, .social-proof-grid,
       .p2-pending-grid, .fin-ops-grid, .roadmap-3-grid, .qr-closing-card {
         grid-template-columns: 1fr;
       }
-      .ways-sticky-col { position: relative; top: 0; margin-top: 24px; }
-      .ways-chapters { gap: 22px; padding-bottom: 0; }
       .iter-arrow { display: none; }
       .fan-stage { height: auto; flex-direction: column; gap: 14px; }
       .fan-card { position: relative; width: 100%; height: auto; transform: none !important; }
@@ -1440,7 +1474,7 @@
   </section>
 
   <!-- =========================================================================
-       02. PLATFORM 4 PILLARS + STICKY PHONE REEL (PDF Page 3)
+       02. PLATFORM 4 PILLARS (LEFT 2x2 GRID + RIGHT LIVE PHONE PREVIEW)
        ========================================================================= -->
   <section class="ways-section" id="sec-platform">
     <div class="container">
@@ -1448,83 +1482,80 @@
         <span class="spectrum-strip"></span>
         <div class="eyebrow">CHAPTER 02 · PLATFORM INTRODUCTION 平台四大痛點與功能亮點</div>
         <h2 class="display-h2">從掃瓶精算到親友共管，四步守住荷包與健康。</h2>
-        <p class="lead-p" style="margin-top: 10px;">
-          左側隨捲動依序展開四大核心功能，右側手機同步展示已上線運行（<code>carenav-nin9.onrender.com</code>）的實機畫面。
-        </p>
       </div>
 
-      <div class="ways-grid">
+      <div class="ways-split" data-reveal>
         <div class="ways-chapters">
           <!-- Pillar 1 -->
-          <article class="way-chapter is-active" data-phone-step="0" data-stop>
-            <span class="spectrum-strip" style="width:64px; margin-bottom:12px;"></span>
+          <article class="way-chapter is-active" data-phone-step="0" role="button" tabindex="0" onclick="selectPlatformCard(0)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPlatformCard(0);}">
             <div class="way-num-row">
               <span class="way-pain-badge">✕ 痛點一：成分重複超標</span>
               <span class="way-step-index">01 / 04</span>
             </div>
             <h3 class="way-title">AI 掃瓶 &times; 安全把關</h3>
             <p class="way-desc">
-              拍照擷取外包裝公開營養標示，底層採 <strong>100% 確定性規則引擎</strong>，依衛福部 DRIs 第八版每日上限（UL）自動加總並攔截過量組合。
+              拍照擷取外包裝公開標示，以 <strong>100% 確定性規則引擎</strong>依衛福部 DRIs 第八版上限（UL）加總把關。
             </p>
             <ul class="way-bullets">
-              <li>解決跨品牌「隱形複方重疊」（如納豆紅麴含 Q10、瑪卡與綜合維他命皆含鋅）。</li>
-              <li>嚴守《食安法》與《營養師法》，偵測慢性病／懷孕／西藥字詞自動跳出紅色就醫警語。</li>
+              <li>抓出跨品牌「隱形複方重疊」（如紅麴含 Q10、瑪卡與善存皆含鋅）。</li>
+              <li>偵測慢性病／懷孕／西藥字詞自動彈出紅色就醫警語。</li>
             </ul>
+            <span class="way-open-cue">顯示實機畫面 01 &rarr;</span>
           </article>
 
           <!-- Pillar 2 -->
-          <article class="way-chapter" data-phone-step="1" data-stop>
-            <span class="spectrum-strip" style="width:64px; margin-bottom:12px;"></span>
+          <article class="way-chapter" data-phone-step="1" role="button" tabindex="0" onclick="selectPlatformCard(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPlatformCard(1);}">
             <div class="way-num-row">
               <span class="way-pain-badge">✕ 痛點二：重複花錢</span>
               <span class="way-step-index">02 / 04</span>
             </div>
             <h3 class="way-title">跨品牌去冗精算引擎</h3>
             <p class="way-desc">
-              交叉比對「已購服藥櫃」與「考慮購買清單」，抓出跨品類重複成分，統一換算每日真實花費（NT$/日）與透明比價。
+              交叉比對「已購藥櫃」與「考慮清單」，抓出跨品類重複成分，換算每日真實花費（NT$/日）與透明比價。
             </p>
             <ul class="way-bullets">
-              <li>紅綠燈標示「推薦保留／重複建議刪」，下單前直接算出每月可省金額。</li>
-              <li>一鍵匯出直式單頁 A4 個人化評估報告（含 DRIs 水位尺與交互提醒）。</li>
+              <li>紅綠燈標示「保留／重複建議刪」，下單前直接算出每月可省金額。</li>
+              <li>一鍵匯出單頁 A4 個人化評估報告（含 DRIs 水位尺）。</li>
             </ul>
+            <span class="way-open-cue">顯示實機畫面 02 &rarr;</span>
           </article>
 
           <!-- Pillar 3 -->
-          <article class="way-chapter" data-phone-step="2" data-stop>
-            <span class="spectrum-strip" style="width:64px; margin-bottom:12px;"></span>
+          <article class="way-chapter" data-phone-step="2" role="button" tabindex="0" onclick="selectPlatformCard(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPlatformCard(2);}">
             <div class="way-num-row">
               <span class="way-pain-badge">✕ 痛點三：生活執行成本</span>
               <span class="way-step-index">03 / 04</span>
             </div>
-            <h3 class="way-title">LINE 智能提醒 &times; 低打擾補貨倒數</h3>
+            <h3 class="way-title">LINE 智能提醒 &times; 低打擾補貨</h3>
             <p class="way-desc">
-              依空腹／隨餐／睡前分流提醒防吸收拮抗，支援生病吃西藥一鍵暫停；並依第一階段訪談回饋，主打「快吃完前低打擾補貨比價通知」。
+              支援生病吃西藥一鍵暫停；依訪談回饋主打「快吃完前低打擾補貨倒數」，免安裝 App 點擊即打卡。
             </p>
             <ul class="way-bullets">
-              <li>滿足不同生活型態：上班族開低打擾補貨倒數（不封鎖），熟齡族開每日定時提醒。</li>
-              <li>結合免安裝 PWA 與 LINE 生態系，點擊即打卡零下載門檻。</li>
+              <li>上班族開低調補貨倒數（不洗版），熟齡族可選開每日定時提醒。</li>
+              <li>結合免下載 PWA 與 LINE 生態系，零門檻上手。</li>
             </ul>
+            <span class="way-open-cue">顯示實機畫面 03 &rarr;</span>
           </article>
 
           <!-- Pillar 4 -->
-          <article class="way-chapter" data-phone-step="3" data-stop>
-            <span class="spectrum-strip" style="width:64px; margin-bottom:12px;"></span>
+          <article class="way-chapter" data-phone-step="3" role="button" tabindex="0" onclick="selectPlatformCard(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPlatformCard(3);}">
             <div class="way-num-row">
-              <span class="way-pain-badge">✕ 痛點四：家人／朋友共管與看診斷層</span>
+              <span class="way-pain-badge">✕ 痛點四：親友共管與看診斷層</span>
               <span class="way-step-index">04 / 04</span>
             </div>
-            <h3 class="way-title">付費共管模式 &times; 20 秒全螢幕看診卡</h3>
+            <h3 class="way-title">付費共管 &times; 20 秒看診卡</h3>
             <p class="way-desc">
-              最多 5 人遠端同步守護長輩與孩童，甚至是伴侶與朋友一起共管湊團購；看診時一鍵展開全螢幕大字看診卡防西藥交互風險。
+              最多 5 人遠端同步守護長輩、孩童與伴侶朋友；看診時一鍵展開全螢幕大字看診卡防西藥交互風險。
             </p>
             <ul class="way-bullets">
-              <li>子女在自己手機維護清單，分析頁即時顯示跨品項超標警告並同步至爸媽 LINE 看診卡；日常僅採低調補貨倒數、不亂跳通知。</li>
-              <li>徹底突破個人工具「查完一次就刪 App」的低留存魔咒。</li>
+              <li>子女維護清單、分析頁顯示超標警告，即時同步至爸媽 LINE 看診卡。</li>
+              <li>徹底突破個人工具「查完一次就離開」的低留存魔咒。</li>
             </ul>
+            <span class="way-open-cue">顯示實機畫面 04 &rarr;</span>
           </article>
         </div>
 
-        <div class="ways-sticky-col">
+        <div class="ways-phone-col">
           <div class="phone-shell">
             <div class="phone-notch"></div>
             <div class="phone-viewport">
@@ -2414,6 +2445,14 @@
       '商轉核心畫面 04｜20 秒大字看診卡 × 最多 5 人親友共管'
     ];
 
+    window.selectPlatformCard = function (idx) {
+      const safeIdx = ((idx % phoneScreens.length) + phoneScreens.length) % phoneScreens.length;
+      wayChapters.forEach((ch, i) => ch.classList.toggle('is-active', i === safeIdx));
+      phoneScreens.forEach((sc, i) => sc.classList.toggle('is-active', i === safeIdx));
+      if (phoneCaption) phoneCaption.textContent = PHONE_CAPTIONS[safeIdx];
+    };
+    window.selectPlatformCard(0);
+
     const revealObs = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) entry.target.classList.add('in');
@@ -2446,18 +2485,6 @@
           spans.forEach((sp, idx) => sp.classList.toggle('on', idx < activeCount));
         }
       });
-
-      let activePhoneIdx = 0;
-      let bestDist = Infinity;
-      const targetLine = vh * 0.5;
-      wayChapters.forEach((ch, idx) => {
-        const r = ch.getBoundingClientRect();
-        const dist = Math.abs((r.top + r.height * 0.5) - targetLine);
-        if (dist < bestDist) { bestDist = dist; activePhoneIdx = idx; }
-      });
-      wayChapters.forEach((ch, idx) => ch.classList.toggle('is-active', idx === activePhoneIdx));
-      phoneScreens.forEach((sc, idx) => sc.classList.toggle('is-active', idx === activePhoneIdx));
-      if (phoneCaption) phoneCaption.textContent = PHONE_CAPTIONS[activePhoneIdx];
 
       parallaxCards.forEach((card) => {
         const speed = parseFloat(card.getAttribute('data-parallax') || '0');

@@ -8237,6 +8237,129 @@ html[data-theme="dark"] .finder-highrisk-btn {
   border-color: rgba(251, 113, 133, 0.5) !important;
 }
 
+/* ==================== 看診卡 Modal 亮／深色完整適配 ==================== */
+.doctor-modal-subtitle {
+  display: block;
+  font-size: 0.8rem;
+  color: #475569;
+  margin-top: 2px;
+}
+
+.doctor-empty-state {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: #4b5563;
+}
+
+.doctor-empty-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.doctor-empty-desc {
+  font-size: 0.88rem;
+  color: #64748b;
+}
+
+html[data-theme="dark"] .doctor-show-card {
+  background: #0F172A;
+  border-color: #14B8A6;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="dark"] .doctor-title-row h3 {
+  color: #F8FAFC;
+}
+
+html[data-theme="dark"] .doctor-inline-tip {
+  background: rgba(245, 158, 11, 0.14);
+  border-left-color: #FBBF24;
+  color: #FDE68A;
+}
+
+html[data-theme="dark"] .doctor-modal-header {
+  background: #0D2426;
+  border-bottom-color: rgba(45, 212, 191, 0.28);
+}
+
+html[data-theme="dark"] .doctor-modal-header h3 {
+  color: #F8FAFC;
+}
+
+html[data-theme="dark"] .doctor-modal-header .icon-svg-lg {
+  stroke: #5EEAD4;
+}
+
+html[data-theme="dark"] .doctor-modal-subtitle {
+  color: #94A3B8;
+}
+
+html[data-theme="dark"] .doctor-patient-bar {
+  background: #1E293B;
+  border-color: #334155;
+  color: #F1F5F9;
+}
+
+html[data-theme="dark"] .doctor-patient-bar strong {
+  color: #5EEAD4;
+}
+
+html[data-theme="dark"] .doctor-general-alert {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(251, 191, 36, 0.42);
+  color: #FEF3C7;
+}
+
+html[data-theme="dark"] .doctor-general-alert strong {
+  color: #FDE68A;
+}
+
+html[data-theme="dark"] .doctor-show-row {
+  background: #1E293B;
+  border-color: #334155;
+}
+
+html[data-theme="dark"] .doctor-show-index {
+  background: #14B8A6;
+  color: #042F2E;
+}
+
+html[data-theme="dark"] .doctor-show-cat {
+  background: rgba(20, 184, 166, 0.2);
+  color: #5EEAD4;
+}
+
+html[data-theme="dark"] .doctor-show-timing {
+  color: #CBD5E1;
+}
+
+html[data-theme="dark"] .doctor-show-name {
+  color: #F8FAFC;
+}
+
+html[data-theme="dark"] .doctor-show-ing {
+  color: #E2E8F0;
+}
+
+html[data-theme="dark"] .doctor-show-ing strong {
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] .doctor-show-note {
+  background: rgba(245, 158, 11, 0.16);
+  color: #FDE68A;
+  border: 1px solid rgba(251, 191, 36, 0.28);
+}
+
+html[data-theme="dark"] .doctor-empty-state {
+  color: #E2E8F0;
+}
+
+html[data-theme="dark"] .doctor-empty-desc {
+  color: #94A3B8;
+}
+
 @media (max-width: 768px) {
   .finder-catalog-compliance-strip,
   .finder-compliance-box {

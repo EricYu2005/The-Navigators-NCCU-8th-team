@@ -3856,9 +3856,9 @@ function openDoctorFullscreenModal() {
 
   if (!state.purchased || state.purchased.length === 0) {
     body.innerHTML = `
-      <div style="text-align:center; padding:2rem 1rem; color:#4b5563;">
-        <p style="font-size:1.05rem; margin-bottom:0.5rem;">目前「已購買清單」尚無正在服用的保健品。</p>
-        <p style="font-size:0.88rem; color:#64748b;">當您的已購買清單有商品時，點擊此按鈕即會自動將清單匯出成大字看診卡。</p>
+      <div class="doctor-empty-state">
+        <p class="doctor-empty-title">目前「已購買清單」尚無正在服用的保健品。</p>
+        <p class="doctor-empty-desc">當您的已購買清單有商品時，點擊此按鈕即會自動將清單匯出成大字看診卡。</p>
       </div>
     `;
   } else {

@@ -16,7 +16,7 @@
   <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
 
-  <link rel="stylesheet" href="style.css?v=4.9.4" />
+  <link rel="stylesheet" href="style.css?v=4.9.5" />
   <script>
     (function () {
       try {
@@ -684,8 +684,8 @@
 
             <button type="button" class="settings-list-row" onclick="openSubscriptionModal()">
               <div class="settings-row-left">
-                <strong>免費體驗版 vs. Pro 精明消費者方案比較</strong>
-                <span>目前全功能免費開放，查看我們預計推出的方案</span>
+                <strong>個人免費版 vs. 親友共享守護方案（NT$ 110/月）</strong>
+                <span>個人功能永久免費，查看最多 5 人親友共管與零業配營運說明</span>
               </div>
               <span class="settings-row-chevron">&rsaquo;</span>
             </button>
@@ -720,7 +720,7 @@
               <li><button type="button" class="footer-link-btn" onclick="switchView('view-finder')">跨品牌透明比價庫</button></li>
               <li><button type="button" class="footer-link-btn" onclick="switchView('view-wishlist')">考慮清單與去冗分析</button></li>
               <li><button type="button" class="footer-link-btn" onclick="switchView('view-calendar')">已購買保健櫃與日曆</button></li>
-              <li><button type="button" class="footer-link-btn" onclick="openSubscriptionModal()">免費版與 Pro 方案說明</button></li>
+              <li><button type="button" class="footer-link-btn" onclick="openSubscriptionModal()">個人免費與親友共享方案</button></li>
             </ul>
           </div>
 
@@ -932,12 +932,12 @@
   <div id="subscription-modal" class="modal-backdrop" style="display:none;">
     <div class="modal-dialog modal-lg">
       <div class="modal-header">
-        <h3>好選保健 預計推出的訂閱方案</h3>
+        <h3>好選保健 純 B2C 零業配方案規劃</h3>
         <button type="button" class="modal-close" onclick="closeSubscriptionModal()">&times;</button>
       </div>
       <div class="modal-body">
         <p class="sub-intro-text">
-          市面上多數保健品推薦文章由品牌廠商贊助置入，只會勸您「越買越多」。好選保健預計透過消費者小額訂閱維持獨立營運，<strong>幫您砍掉多買的一罐重複保健品，省下的錢就超過一整年的訂閱費</strong>。
+          市面上多數保健品推薦與電商通路靠賣貨抽成，只會勸您「越買越多」。好選保健 <strong>100% 不收保健品牌業配</strong>：<strong>個人比價與去冗功能永久免費</strong>，僅在需要跨帳號「最多 5 人親友共管守護」時採小額訂閱，搭配公開透明比價導購與非保健品類隔離廣告維持獨立營運。
         </p>
 
         <!-- 課程專題驗證說明框 -->
@@ -947,31 +947,31 @@
             <span>政大創創課程研究說明（目前全功能免費開放）</span>
           </div>
           <p class="mvp-notice-text">
-            本平台為政大創創入門專題研究模型，現階段<strong>不收取任何費用、免登入即可使用全部功能</strong>。以下為我們<strong>預計</strong>推出的方案內容，歡迎填寫最下方的問卷告訴我們您的想法！
+            本平台為政大創創入門第八組專題研究模型，現階段<strong>不收取任何費用、免登入即可使用全部功能</strong>。以下為我們未來商轉規劃的純 B2C 零業配方案：
           </p>
         </div>
 
         <div class="sub-plans-grid">
           <div class="sub-plan-card">
-            <div class="plan-badge">免費體驗版</div>
-            <div class="plan-price">NT$ 0 <span>/ 永久免費</span></div>
+            <div class="plan-badge">個人免費版 (Free)</div>
+            <div class="plan-price">NT$ 0 <span>/ 永久免費（限本人 1 人）</span></div>
             <ul class="plan-features">
-              <li>跨品牌保健品每日真實花費比價</li>
-              <li>「告知醫生目前使用的保健品」看診卡與分享</li>
-              <li>基礎有興趣清單管理（最多 3 款比對）</li>
-              <li>基礎每日服用確認打卡（有吃打勾）</li>
+              <li>無上限跨品牌每日真實花費透明比價</li>
+              <li>本人跨品牌複方重疊檢查與衛福部 DRIs UL 把關</li>
+              <li>AI 拍照掃瓶建檔與單頁 A4 個人化評估報告</li>
+              <li>本機單人 20 秒大字看診卡、服用日曆與生病暫停</li>
+              <li>低調補貨倒數提醒與靜態健檢摘要圖卡匯出（不含跨帳號同步）</li>
             </ul>
           </div>
           <div class="sub-plan-card featured" id="sub-plan-pro-card">
-            <div class="plan-badge badge-pro">精明消費者訂閱版 (Pro)</div>
-            <div class="plan-price">NT$ 99 <span>/ 月（年繳 NT$ 1,000）</span></div>
+            <div class="plan-badge badge-pro">親友共享守護方案（最多 5 人）</div>
+            <div class="plan-price">NT$ 110 <span>/ 月（年繳 NT$ 1,200・每人每月 NT$ 20）</span></div>
             <ul class="plan-features">
-              <li><strong>無上限跨品牌成分重複檢查與省錢試算</strong></li>
-              <li><strong>目前使用中 vs. 想買商品交叉比對（避免重複買）</strong></li>
-              <li><strong>每日安全劑量把關（避免單一營養素吃過量）</strong></li>
-              <li><strong>身體狀態日誌（精神/排便/睡眠與眼睛感受記錄）</strong></li>
-              <li><strong>生病重感冒停藥備忘與每週健康總結推薦</strong></li>
-              <li><strong>服用時段錯開提醒與專屬評估報告</strong></li>
+              <li><strong>最多 5 位親友獨立檔案</strong>（父母長輩、兒童、伴侶或室友朋友全包）</li>
+              <li><strong>跨帳號遠端代管與即時同步</strong>：子女維護清單，自動同步至爸媽 LINE 大字看診卡</li>
+              <li><strong>分齡安全上限把關</strong>：同步支援成人、長輩與較嚴格的兒童 DRIs 安全上限</li>
+              <li><strong>分析頁跨品項超標警告 ＋ 低調補貨倒數</strong>（日常不亂跳通知洗版）</li>
+              <li><strong>全家庫存統整與公開透明電商最低價比價補貨</strong></li>
             </ul>
             <div id="sub-pro-action-area" style="display:flex; flex-direction:column; gap:0.5rem;"></div>
           </div>
@@ -1183,7 +1183,7 @@
           <svg class="icon-svg-lg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
           <div>
             <h3 style="margin:0; font-size:1.2rem;">告知醫生目前使用的保健品</h3>
-            <span style="font-size:0.8rem; color:#475569;">以下自動輸出您「目前已購買正在服用的保健品」清單，可直接出示給醫師或分享至 LINE</span>
+            <span class="doctor-modal-subtitle">以下自動輸出您「目前已購買正在服用的保健品」清單，可直接出示給醫師或分享至 LINE</span>
           </div>
         </div>
         <button type="button" class="modal-close" onclick="closeDoctorFullscreenModal()">&times;</button>
@@ -1588,6 +1588,6 @@
   <!-- 全域輕量提示 Toast -->
   <div id="toast-container" class="toast-container"></div>
 
-  <script src="app.js?v=4.9.4"></script>
+  <script src="app.js?v=4.9.5"></script>
 </body>
 </html>

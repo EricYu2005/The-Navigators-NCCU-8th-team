@@ -1408,8 +1408,8 @@ app.post('/api/reminders/settings', async (req, res) => {
 
     await dbQuery.run(`
       INSERT INTO user_reminder_settings (
-        line_user_id, display_name, enabled, morning_time, noon_time, evening_time, bedtime_time, updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+        line_user_id, display_name, enabled, morning_time, noon_time, evening_time, bedtime_time, last_sent_slots, updated_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, '{}', CURRENT_TIMESTAMP)
       ON CONFLICT(line_user_id) DO UPDATE SET
         display_name = excluded.display_name,
         enabled = excluded.enabled,
@@ -1417,6 +1417,7 @@ app.post('/api/reminders/settings', async (req, res) => {
         noon_time = excluded.noon_time,
         evening_time = excluded.evening_time,
         bedtime_time = excluded.bedtime_time,
+        last_sent_slots = '{}',
         updated_at = CURRENT_TIMESTAMP
     `, [uid, (displayName || '').trim(), isEnabled, mTime, nTime, eTime, bTime]);
 
@@ -1474,36 +1475,36 @@ app.post('/api/reminders/test', async (req, res) => {
   }
 });
 
-// GitHub Actions 定時排程呼叫端點（強制驗證 REMINDER_CRON_SECRET）
-app.post('/api/cron/send-reminders', async (req, res) => {
+// 共用定時提醒派發函式（供伺服器內建每分鐘排程與外部 /api/cron/send-reminders 共用，具防重入鎖避免重複推播）
+let reminderDispatchRunning = false;
+
+async function dispatchScheduledLineReminders({ appUrl } = {}) {
+  if (!(process.env.LINE_MESSAGING_ACCESS_TOKEN || '').trim()) {
+    return {
+      ok: false,
+      status: 503,
+      message: '伺服器尚未設定 LINE_MESSAGING_ACCESS_TOKEN 環境變數'
+    };
+  }
+
+  if (reminderDispatchRunning) {
+    return {
+      ok: true,
+      skippedOverlap: true,
+      checkedUsers: 0,
+      sentCount: 0,
+      skippedCount: 0,
+      details: []
+    };
+  }
+
+  reminderDispatchRunning = true;
   try {
-    const expectedSecret = (process.env.REMINDER_CRON_SECRET || '').trim();
-    if (!expectedSecret) {
-      return res.status(503).json({
-        success: false,
-        message: '伺服器尚未設定 REMINDER_CRON_SECRET 環境變數'
-      });
-    }
-
-    const authHeader = req.get('authorization') || '';
-    const bearer = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
-    const provided = (req.get('x-cron-secret') || bearer || '').trim();
-
-    if (!provided || provided !== expectedSecret) {
-      return res.status(401).json({ success: false, message: '無效的排程驗證密鑰' });
-    }
-
-    if (!(process.env.LINE_MESSAGING_ACCESS_TOKEN || '').trim()) {
-      return res.status(503).json({
-        success: false,
-        message: '伺服器尚未設定 LINE_MESSAGING_ACCESS_TOKEN 環境變數'
-      });
-    }
-
     const tw = getTaiwanDateTimeParts();
-    const host = req.get('host');
-    const protocol = req.protocol === 'https' || req.get('x-forwarded-proto') === 'https' ? 'https' : 'http';
-    const appUrl = process.env.PUBLIC_APP_URL || `${protocol}://${host}`;
+    const resolvedAppUrl = appUrl
+      || process.env.PUBLIC_APP_URL
+      || process.env.RENDER_EXTERNAL_URL
+      || 'https://carenav-nin9.onrender.com';
 
     const rows = await dbQuery.all(
       'SELECT * FROM user_reminder_settings WHERE enabled = 1'
@@ -1565,7 +1566,7 @@ app.post('/api/cron/send-reminders', async (req, res) => {
         const sentKey = `${tw.dateStr}_${slot.key}`;
         if (cleanedSent[sentKey]) continue;
 
-        // 配合每 10 分鐘 GitHub Actions 排程，允許 0 ~ 25 分鐘容錯視窗，準時觸發且絕不重複發送
+        // 內建每分鐘輪詢＋外部排程容錯（0 ~ 25 分鐘內準時觸發且絕不重複發送）
         const diff = tw.totalMinutes - slotMin;
         if (diff >= 0 && diff <= 25) {
           if (purchased.length === 0) {
@@ -1577,7 +1578,6 @@ app.post('/api/cron/send-reminders', async (req, res) => {
           }
 
           if (pendingItems.length === 0) {
-            // 今日全部保健品皆已吃完打卡，不打擾使用者
             cleanedSent[sentKey] = 'all_taken';
             modifiedSent = true;
             skippedCount += 1;
@@ -1587,7 +1587,6 @@ app.post('/api/cron/send-reminders', async (req, res) => {
 
           const lines = buildSlotSupplementLines(slot.key, pendingItems);
           if (lines.length === 0) {
-            // 該時段無對應要服用的保健品（例如早上 7 點不推睡前品項、睡前不推白天 B 群），靜音跳過並省下推播額度
             cleanedSent[sentKey] = 'no_slot_items';
             modifiedSent = true;
             skippedCount += 1;
@@ -1600,7 +1599,7 @@ app.post('/api/cron/send-reminders', async (req, res) => {
             title: `${slot.label}提醒（${slotTime}）`,
             slotLabel: `${slot.label} ${slotTime}`,
             supplementLines: lines,
-            appUrl
+            appUrl: resolvedAppUrl
           });
 
           if (pushRes.ok) {
@@ -1622,14 +1621,56 @@ app.post('/api/cron/send-reminders', async (req, res) => {
       }
     }
 
-    res.json({
-      success: true,
+    return {
+      ok: true,
       taiwanDate: tw.dateStr,
       taiwanTime: tw.timeStr,
       checkedUsers: rows.length,
       sentCount,
       skippedCount,
       details
+    };
+  } finally {
+    reminderDispatchRunning = false;
+  }
+}
+
+// GitHub Actions / 外部定時排程呼叫端點（強制驗證 REMINDER_CRON_SECRET）
+app.post('/api/cron/send-reminders', async (req, res) => {
+  try {
+    const expectedSecret = (process.env.REMINDER_CRON_SECRET || '').trim();
+    if (!expectedSecret) {
+      return res.status(503).json({
+        success: false,
+        message: '伺服器尚未設定 REMINDER_CRON_SECRET 環境變數'
+      });
+    }
+
+    const authHeader = req.get('authorization') || '';
+    const bearer = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+    const provided = (req.get('x-cron-secret') || bearer || '').trim();
+
+    if (!provided || provided !== expectedSecret) {
+      return res.status(401).json({ success: false, message: '無效的排程驗證密鑰' });
+    }
+
+    const host = req.get('host');
+    const protocol = req.protocol === 'https' || req.get('x-forwarded-proto') === 'https' ? 'https' : 'http';
+    const appUrl = process.env.PUBLIC_APP_URL || `${protocol}://${host}`;
+
+    const result = await dispatchScheduledLineReminders({ appUrl });
+    if (!result.ok) {
+      return res.status(result.status || 500).json({ success: false, message: result.message });
+    }
+
+    res.json({
+      success: true,
+      taiwanDate: result.taiwanDate,
+      taiwanTime: result.taiwanTime,
+      checkedUsers: result.checkedUsers,
+      sentCount: result.sentCount,
+      skippedCount: result.skippedCount,
+      details: result.details
     });
   } catch (error) {
     console.error('排程推播失敗:', error);
@@ -1637,9 +1678,28 @@ app.post('/api/cron/send-reminders', async (req, res) => {
   }
 });
 
+// 啟動伺服器內建 60 秒 LINE 提醒自動排程器（常駐環境誤差 <= 1 分鐘準點推播，不依賴會延遲的外部 GitHub Cron）
+function startInternalReminderScheduler() {
+  const runTick = async () => {
+    if (!(process.env.LINE_MESSAGING_ACCESS_TOKEN || '').trim()) return;
+    try {
+      const result = await dispatchScheduledLineReminders();
+      if (result.ok && result.sentCount > 0) {
+        console.log(`[PurePick 排程推播] ${result.taiwanDate} ${result.taiwanTime} 已準點發送 ${result.sentCount} 則 LINE 提醒`);
+      }
+    } catch (err) {
+      console.error('[PurePick 排程推播] 執行異常:', err.message);
+    }
+  };
+  setTimeout(runTick, 15000);
+  setInterval(runTick, 60 * 1000);
+}
+
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`====================================================`);
   console.log(`[PurePick] 跨品牌保健食品比較與管理平台已啟動`);
   console.log(`[PurePick] 平台網址： http://localhost:${PORT}`);
+  console.log(`[PurePick] 內建 LINE 定時提醒排程器：已啟用（每 60 秒檢查一次）`);
   console.log(`====================================================`);
+  startInternalReminderScheduler();
 });

@@ -8360,6 +8360,89 @@ html[data-theme="dark"] .doctor-empty-desc {
   color: #94A3B8;
 }
 
+/* ==================== 設定頁 LINE 提醒區塊深色模式高對比修正 ==================== */
+html[data-theme="dark"] #reminder-icon-box {
+  background: rgba(16, 185, 129, 0.16) !important;
+  color: #34D399 !important;
+}
+
+html[data-theme="dark"] .reminder-status-pill {
+  background: #1E293B;
+  color: #CBD5E1;
+  border: 1px solid #334155;
+}
+
+html[data-theme="dark"] .reminder-status-pill.is-active {
+  background: rgba(16, 185, 129, 0.22);
+  color: #6EE7B7;
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+html[data-theme="dark"] .reminder-friend-banner {
+  background: rgba(16, 185, 129, 0.12) !important;
+  border-color: rgba(52, 211, 153, 0.35) !important;
+}
+
+html[data-theme="dark"] .reminder-friend-banner strong {
+  color: #6EE7B7 !important;
+}
+
+html[data-theme="dark"] .reminder-friend-banner span {
+  color: #D1FAE5 !important;
+}
+
+html[data-theme="dark"] .reminder-friend-btn {
+  background: #059669 !important;
+  border-color: #10B981 !important;
+  color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .reminder-friend-btn:hover {
+  background: #10B981 !important;
+  color: #042F2E !important;
+}
+
+html[data-theme="dark"] .reminder-master-toggle {
+  background: #131C2E !important;
+  border-color: #334155 !important;
+}
+
+html[data-theme="dark"] .reminder-master-toggle strong {
+  color: #F8FAFC !important;
+}
+
+html[data-theme="dark"] .reminder-master-toggle span {
+  color: #CBD5E1 !important;
+}
+
+html[data-theme="dark"] .reminder-slot-item {
+  background: #131C2E !important;
+  border-color: #334155 !important;
+}
+
+html[data-theme="dark"] .slot-chk-label,
+html[data-theme="dark"] .slot-chk-label span {
+  color: #F1F5F9 !important;
+}
+
+html[data-theme="dark"] .reminder-slot-item input[type="time"] {
+  color-scheme: dark;
+  background: #0F172A !important;
+  border-color: #475569 !important;
+  color: #F8FAFC !important;
+}
+
+html[data-theme="dark"] .reminder-actions-row .btn-outline {
+  color: #E2E8F0 !important;
+  border-color: #475569 !important;
+  background: #1E293B !important;
+}
+
+html[data-theme="dark"] .reminder-actions-row .btn-outline:hover {
+  background: #334155 !important;
+  color: #FFFFFF !important;
+}
+
 @media (max-width: 768px) {
   .finder-catalog-compliance-strip,
   .finder-compliance-box {

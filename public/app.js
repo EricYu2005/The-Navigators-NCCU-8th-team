@@ -233,7 +233,7 @@ function applyThemeMode(mode) {
   document.documentElement.setAttribute('data-theme', effective);
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) {
-    metaTheme.setAttribute('content', effective === 'dark' ? '#0F172A' : '#F7F6F1');
+    metaTheme.setAttribute('content', effective === 'dark' ? '#0F172A' : '#FCFCFA');
   }
   document.querySelectorAll('#theme-selector-grid .theme-option-card').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.themeOpt === mode);

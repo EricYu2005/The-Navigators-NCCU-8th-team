@@ -21,10 +21,10 @@ html {
   --secondary-light: #EBF5FB;
 
   /* Clean Clinical Surfaces */
-  --bg-page: #ECEAE2;
-  --bg-card: #F7F6F1;
-  --bg-subtle: #E5E2D8;
-  --bg-hover: #DFDCD0;
+  --bg-page: #F5F5F3;
+  --bg-card: #FCFCFA;
+  --bg-subtle: #F0F0EC;
+  --bg-hover: #E8E8E2;
   --bg-soft-yellow: #FFFBEB;
   --bg-soft-purple: #E8F8F5;
 
@@ -45,8 +45,8 @@ html {
   --text-placeholder: #374151;
 
   /* Subtle 1px Clinical Borders */
-  --border: #D9D6CA;
-  --border-strong: #C5C1B2;
+  --border: #E5E5E0;
+  --border-strong: #D6D6CE;
 
   /* Depth-Inducing Ambient Shadows & Smooth Transitions */
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
@@ -504,7 +504,7 @@ textarea::placeholder {
   left: 0;
   right: 0;
   z-index: 1500;
-  background: rgba(247, 246, 241, 0.96);
+  background: rgba(252, 252, 250, 0.96);
   backdrop-filter: blur(14px);
   border-top: 1px solid var(--border);
   box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.06);
@@ -6009,7 +6009,7 @@ textarea::placeholder {
 }
 
 .swatch-light {
-  background: #ECEAE2;
+  background: #F5F5F3;
 }
 .swatch-light .swatch-bar {
   height: 6px;
@@ -6020,7 +6020,7 @@ textarea::placeholder {
 .swatch-light .swatch-card-mini {
   height: 20px;
   border-radius: 5px;
-  background: #F7F6F1;
+  background: #FCFCFA;
   border: 1px solid #E5E7EB;
 }
 

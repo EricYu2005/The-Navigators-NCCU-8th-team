@@ -233,7 +233,7 @@ function applyThemeMode(mode) {
   document.documentElement.setAttribute('data-theme', effective);
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) {
-    metaTheme.setAttribute('content', effective === 'dark' ? '#0F172A' : '#FFFFFF');
+    metaTheme.setAttribute('content', effective === 'dark' ? '#0F172A' : '#F7F6F1');
   }
   document.querySelectorAll('#theme-selector-grid .theme-option-card').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.themeOpt === mode);
@@ -1197,7 +1197,7 @@ function renderCatalog() {
   });
 
   if (list.length === 0) {
-    grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:2.5rem; color:#6B7280; background:#F9FAFB; border-radius:1rem;">找不到符合條件的保健食品，可嘗試切換分類或點選下方「＋」新增建檔。</div>`;
+    grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:2.5rem; color:var(--text-muted); background:var(--bg-subtle); border-radius:1rem;">找不到符合條件的保健食品，可嘗試切換分類或點選下方「＋」新增建檔。</div>`;
     return;
   }
 
@@ -1521,7 +1521,7 @@ function renderWishlistView() {
   const redundantIds = new Set((analysis.redundancyAlerts || []).map(a => Number(a.dropProductId)));
   if (state.wishlist.length === 0) {
     itemsContainer.innerHTML = `
-      <div style="text-align:center; padding:2rem 1rem; color:#64748b;">
+      <div style="text-align:center; padding:2rem 1rem; color:var(--text-muted);">
         <p style="margin-bottom:0.85rem;">目前尚未加入考慮商品</p>
         <button type="button" class="btn btn-primary btn-sm" onclick="switchView('view-finder')">前往尋找保健品</button>
       </div>
@@ -1534,7 +1534,7 @@ function renderWishlistView() {
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem;">
             <div>
               <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                <span style="font-size:0.75rem; font-weight:700; color:#64748b;">${item.category}</span>
+                <span style="font-size:0.75rem; font-weight:700; color:var(--text-muted);">${item.category}</span>
                 ${isFlagged
                   ? '<span class="supp-cat-badge" style="background:#ffe4e6;color:#be123c;">重複建議刪</span>'
                   : '<span class="supp-cat-badge" style="background:#dcfce7;color:#15803d;">推薦保留</span>'}
@@ -1543,10 +1543,10 @@ function renderWishlistView() {
             </div>
             <div style="text-align:right; white-space:nowrap;">
               <div style="font-size:0.95rem; font-weight:800; color:#0284c7;">NT$ ${item.monthly_cost} / 月</div>
-              <div style="font-size:0.74rem; color:#64748b;">日 $${Math.round(item.daily_cost)}</div>
+              <div style="font-size:0.74rem; color:var(--text-muted);">日 $${Math.round(item.daily_cost)}</div>
             </div>
           </div>
-          <div style="font-size:0.79rem; color:#475569; margin:0.4rem 0 0.55rem 0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+          <div style="font-size:0.79rem; color:var(--text-muted); margin:0.4rem 0 0.55rem 0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
             ${item.active_summary}
           </div>
           <div style="display:flex; gap:0.45rem; justify-content:flex-end;">
@@ -1594,7 +1594,7 @@ function renderWishlistView() {
       </button>
     </div>
   `).join('') + (!state.isPro && rawAlerts.length > 1 ? `
-    <div style="padding:0.65rem 0.85rem; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; font-size:0.8rem; color:#475569; margin-top:0.4rem;">
+    <div style="padding:0.65rem 0.85rem; background:var(--bg-subtle); border:1px dashed #cbd5e1; border-radius:8px; font-size:0.8rem; color:var(--text-muted); margin-top:0.4rem;">
       免費版顯示第 1 則警告，尚有 <strong>${rawAlerts.length - 1} 則</strong>跨商品重複警告可於 Pro 方案完整檢視。
     </div>
   ` : '');
@@ -1628,7 +1628,7 @@ function renderWishlistView() {
         <div class="dosage-bar-track">
           <div class="dosage-bar-fill ${barClass}" style="width:${widthPct}%;"></div>
         </div>
-        <div style="font-size:0.75rem; color:#64748b;">
+        <div style="font-size:0.75rem; color:var(--text-muted);">
           來源商品：${(d.sources || []).join(' ＋ ')}
         </div>
       </div>
@@ -1672,7 +1672,7 @@ function renderWishlistView() {
       <div style="font-size:0.92rem; font-weight:800; color:#111827; margin-bottom:0.25rem;">
         ${title}
       </div>
-      <p style="font-size:0.79rem; color:#4b5563; max-width:340px; margin-bottom:0.5rem;">
+      <p style="font-size:0.79rem; color:var(--text-muted); max-width:340px; margin-bottom:0.5rem;">
         ${desc}${isUserEntitledToPro() ? '您已具備 Pro 資格，可一鍵直接恢復！' : '點擊填寫回饋問卷，按下即開啟完整功能並清空範例！'}
       </p>
       ${isUserEntitledToPro() ? `
@@ -1744,13 +1744,13 @@ function renderWishlistView() {
 
   const dosageInnerContent = state.isPro ? `
     <div class="dosage-table-wrap">
-      ${dosageHtml || '<p style="font-size:0.84rem;color:#64748b;margin:0;">尚無成分資料</p>'}
+      ${dosageHtml || '<p style="font-size:0.84rem;color:var(--text-muted);margin:0;">尚無成分資料</p>'}
     </div>
   ` : `
     <div class="pro-lock-overlay-wrap">
       <div class="pro-blur-content">
         <div class="dosage-table-wrap">
-          ${dosageHtml || '<p style="font-size:0.84rem;color:#64748b;margin:0;">尚無成分資料</p>'}
+          ${dosageHtml || '<p style="font-size:0.84rem;color:var(--text-muted);margin:0;">尚無成分資料</p>'}
         </div>
       </div>
       ${buildProOverlay('解鎖每日安全劑量把關', '對照每日建議量與安全上限，避免單一營養素吃過量。', 'dosage_lock')}
@@ -1794,7 +1794,7 @@ function renderWishlistView() {
   }
 
   const timingInnerContent = timingList.length === 0 ? `
-    <p style="font-size:0.84rem;color:#64748b;margin:0;">目前清單內商品無明顯吸收互斥，按照各產品建議時段服用即可。</p>
+    <p style="font-size:0.84rem;color:var(--text-muted);margin:0;">目前清單內商品無明顯吸收互斥，按照各產品建議時段服用即可。</p>
   ` : (state.isPro ? timingHtml : `
     <div class="pro-lock-overlay-wrap">
       <div class="pro-blur-content">
@@ -2155,7 +2155,7 @@ function renderWeeklySummary() {
           <svg class="icon-svg-sm" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           <span>每週身體健康總結與 1-to-1 配方升級建議（Pro 專屬）</span>
         </div>
-        <p style="font-size:0.83rem; color:#475569; max-width:540px; margin:0 auto 0.75rem auto; line-height:1.45;">
+        <p style="font-size:0.83rem; color:var(--text-muted); max-width:540px; margin:0 auto 0.75rem auto; line-height:1.45;">
           系統會根據您過去 7 天的身體狀態日誌（如眼乾、疲勞、排便脹氣頻率），自動進行體感痛點複盤，並推薦同品類性價比更高的進化商品！
         </p>
         ${isUserEntitledToPro() ? `
@@ -2375,7 +2375,7 @@ function renderWeeklySummary() {
         </span>
         <span class="weekly-trend-pill">${weeklyCompliancePillText}</span>
       </div>
-      <div style="font-size:0.84rem; color:#475569; line-height:1.5;">
+      <div style="font-size:0.84rem; color:var(--text-muted); line-height:1.5;">
         診斷總結：過去 7 日您記錄的良好體感達標，無顯著疲倦或酸澀異常。您目前服用的保健品組合性價比均衡、無多餘成分超標，請繼續維持目前的服藥節奏！
       </div>
     `;
@@ -2689,7 +2689,7 @@ function renderDailyTrackerPanel() {
 
   if (state.purchased.length === 0) {
     checklistEl.innerHTML = `
-      <div style="padding:1rem; background:#f8fafc; border-radius:8px; color:#64748b; font-size:0.84rem; text-align:center;">
+      <div style="padding:1rem; background:var(--bg-subtle); border-radius:8px; color:var(--text-muted); font-size:0.84rem; text-align:center;">
         您尚未將任何商品加入「已購買清單」。<br/>
         可從比價庫或點擊下方「＋」按鈕新增手邊保健品。
       </div>
@@ -2951,7 +2951,7 @@ function renderPurchasedCabinet() {
 
   if (state.purchased.length === 0) {
     grid.innerHTML = `
-      <div style="grid-column:1/-1; text-align:center; padding:1.5rem; color:#64748b; background:#f8fafc; border-radius:10px;">
+      <div style="grid-column:1/-1; text-align:center; padding:1.5rem; color:var(--text-muted); background:var(--bg-subtle); border-radius:10px;">
         目前尚無已購買服用的保健品。
       </div>
     `;
@@ -4155,7 +4155,7 @@ function renderA4ReportSheet(reportData) {
     return `
       <div class="a4-dri-row">
         <div class="a4-dri-meta">
-          <span><strong>${escapeHtml(d.name)}</strong> ${d.totalAmount} ${escapeHtml(d.unit)} <span style="color:#6B7280;">(建議 ${d.recommended} / UL ${d.ul}${escapeHtml(d.unit)})</span></span>
+          <span><strong>${escapeHtml(d.name)}</strong> ${d.totalAmount} ${escapeHtml(d.unit)} <span style="color:#111827;">(建議 ${d.recommended} / UL ${d.ul}${escapeHtml(d.unit)})</span></span>
           <span style="font-weight:800; color:${statusColor};">${escapeHtml(d.statusLabel)}</span>
         </div>
         <div class="a4-dri-track">
@@ -4164,7 +4164,7 @@ function renderA4ReportSheet(reportData) {
         </div>
       </div>
     `;
-  }).join('') : '<div style="font-size:0.72rem; color:#6B7280;">目前品項尚無可量化之微量營養素標示</div>';
+  }).join('') : '<div style="font-size:0.72rem; color:#111827;">目前品項尚無可量化之微量營養素標示</div>';
 
   // 卡片 3 視覺：早・中・晚最佳吸收時序表（僅列入保留與服用品項）
   const activeStack = [...purchased, ...wishlist.filter(w => !droppedIdSet.has(Number(w.id)))];
@@ -4181,7 +4181,7 @@ function renderA4ReportSheet(reportData) {
 
   const renderSlotItems = (arr) => arr.length > 0
     ? arr.slice(0, 4).map(s => `<span class="a4-slot-chip">• ${escapeHtml(s)}</span>`).join('')
-    : '<span class="a4-slot-chip" style="color:#9CA3AF;">— 無排程品項 —</span>';
+    : '<span class="a4-slot-chip" style="color:#111827;">— 無排程品項 —</span>';
 
   const card3VisualHtml = `
     <div class="a4-slot-grid">
@@ -4218,7 +4218,7 @@ function renderA4ReportSheet(reportData) {
     <div class="a4-doc-badges">
       ${Array.from(docRemindSet).slice(0, 4).map(b => `<span class="a4-doc-badge">${escapeHtml(b)}</span>`).join('')}
     </div>
-    <div style="font-size:0.68rem; color:#4B5563; margin-top:3px;">
+    <div style="font-size:0.68rem; color:#111827; margin-top:3px;">
       <strong>臨床盤點摘要：</strong>目前服用 ${purchased.length} 款 ＋ 考慮購入 ${wishlist.length} 款 → <strong>優化後建議保留 ${activeStack.length} 款</strong>
     </div>
   `;
@@ -4271,7 +4271,7 @@ function renderA4ReportSheet(reportData) {
           <div class="a4-cost-bar-track">
             <div class="a4-cost-bar-fill" style="width:100%; background:#9CA3AF;"></div>
           </div>
-          <span class="a4-cost-val" style="color:#4B5563;">NT$ ${currentTotalMonthly}</span>
+          <span class="a4-cost-val" style="color:#111827;">NT$ ${currentTotalMonthly}</span>
         </div>
         <div class="a4-cost-bar-row">
           <span class="a4-cost-bar-label" style="color:#0E6251;">優化後支出</span>

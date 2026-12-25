@@ -47,7 +47,17 @@ const state = {
     bedtime_time: '22:00',
     botBasicId: '@044ihumq',
     lineMessagingConfigured: false
-  }
+  },
+  familyContext: {
+    group: null,
+    myMember: null,
+    members: [],
+    maxMembers: 5
+  },
+  activeMemberId: null,
+  elderPreviewMode: false,
+  elderScanMode: false,
+  pendingInviteCode: ''
 };
 
 function readLeadReceiptFromLocal(uid) {
@@ -177,7 +187,32 @@ function showToast(message, options = {}) {
   timerId = setTimeout(dismiss, timeoutMs);
 }
 
+function getActiveProfileMember() {
+  const members = state.familyContext?.members || [];
+  if (members.length === 0) return null;
+  if (state.activeMemberId) {
+    const found = members.find(m => Number(m.id) === Number(state.activeMemberId));
+    if (found) return found;
+  }
+  return state.familyContext?.myMember || members[0] || null;
+}
+
+function getActiveProfileDisplayName() {
+  const active = getActiveProfileMember();
+  if (active && active.displayName) return active.displayName;
+  return state.currentUser?.displayName || '本人';
+}
+
+function isElderSimpleModeActive() {
+  const myRole = state.familyContext?.myMember?.role || '';
+  return myRole === 'elder' || !!state.elderPreviewMode;
+}
+
 function getActiveLineUserId() {
+  const activeMember = getActiveProfileMember();
+  if (activeMember && activeMember.storageKey) {
+    return String(activeMember.storageKey).trim();
+  }
   const realUid = getRealLineUserId();
   if (realUid) return realUid;
   if (localStorage.getItem('purepick_guest_isolated') === 'true' && localStorage.getItem('purepick_guest_use_demo') !== 'true') {
@@ -275,10 +310,34 @@ document.addEventListener('DOMContentLoaded', async () => {
   checkIosPwaPrompt();
   const initialParams = new URLSearchParams(window.location.search);
   const requestedView = initialParams.get('view');
+  const urlInvite = (initialParams.get('family_invite') || '').trim().toUpperCase();
+  const isReturningFromLine = initialParams.get('line_login') === 'success';
+  if (urlInvite) {
+    state.pendingInviteCode = urlInvite;
+    try { sessionStorage.setItem('purepick_pending_invite', urlInvite); } catch (e) {}
+  } else {
+    try {
+      const savedInv = sessionStorage.getItem('purepick_pending_invite');
+      if (savedInv) state.pendingInviteCode = savedInv;
+    } catch (e) {}
+  }
+
   await initUserAuth();
+  await loadFamilyContext();
   await loadBootstrapData();
   await handleIncomingPwaShare();
-  if (requestedView === 'calendar') {
+  applyRoleExperienceUI();
+
+  if (state.pendingInviteCode) {
+    const codeToHandle = state.pendingInviteCode;
+    if (isReturningFromLine && getRealLineUserId()) {
+      await submitJoinFamilyByCode(codeToHandle, true);
+    } else {
+      await openFamilyInviteModal(codeToHandle);
+    }
+  } else if (isElderSimpleModeActive()) {
+    switchView(requestedView === 'settings' ? 'view-settings' : 'view-elder-home');
+  } else if (requestedView === 'calendar') {
     switchView('view-calendar');
   } else if (requestedView === 'wishlist') {
     switchView('view-wishlist');
@@ -518,6 +577,7 @@ window.updateFinderNextStepBar = updateFinderNextStepBar;
 
 function renderSettingsView() {
   renderAuthUI();
+  renderFamilyManagementCard();
   renderLineReminderCard();
   applyThemeMode(localStorage.getItem('purepick_theme_mode') || 'light');
 }
@@ -533,6 +593,10 @@ function toggleSettingsView() {
 window.toggleSettingsView = toggleSettingsView;
 
 function closeSettingsView() {
+  if (isElderSimpleModeActive()) {
+    switchView('view-elder-home');
+    return;
+  }
   const fallback = (state.previousView && state.previousView !== 'view-settings')
     ? state.previousView
     : 'view-finder';
@@ -587,33 +651,39 @@ function handleShibaPresenceOnViewSwitch(prevView, nextView) {
 }
 
 function switchView(viewId) {
+  let targetView = viewId;
+  if (isElderSimpleModeActive() && !['view-elder-home', 'view-settings'].includes(targetView)) {
+    targetView = 'view-elder-home';
+  }
   const prevView = state.activeView;
-  if (prevView && prevView !== 'view-settings' && viewId === 'view-settings') {
+  if (prevView && prevView !== 'view-settings' && targetView === 'view-settings') {
     state.previousView = prevView;
   }
-  state.activeView = viewId;
+  state.activeView = targetView;
   document.querySelectorAll('.view-section').forEach(sec => {
-    sec.classList.toggle('active', sec.id === viewId);
+    sec.classList.toggle('active', sec.id === targetView);
   });
   document.querySelectorAll('.b-tab-item[data-target]').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.target === viewId);
+    btn.classList.toggle('active', btn.dataset.target === targetView);
   });
   const headerSettingsBtn = document.getElementById('btn-header-settings');
   if (headerSettingsBtn) {
-    headerSettingsBtn.classList.toggle('is-active', viewId === 'view-settings');
+    headerSettingsBtn.classList.toggle('is-active', targetView === 'view-settings');
   }
 
-  handleShibaPresenceOnViewSwitch(prevView, viewId);
+  handleShibaPresenceOnViewSwitch(prevView, targetView);
   updateFinderNextStepBar();
 
   if (typeof closeMobileDailyDrawer === 'function') {
     closeMobileDailyDrawer();
   }
-  if (viewId === 'view-wishlist') {
+  if (targetView === 'view-elder-home') {
+    renderElderHomeView();
+  } else if (targetView === 'view-wishlist') {
     renderWishlistView();
-  } else if (viewId === 'view-calendar') {
+  } else if (targetView === 'view-calendar') {
     renderCalendarView();
-  } else if (viewId === 'view-settings') {
+  } else if (targetView === 'view-settings') {
     renderSettingsView();
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1936,10 +2006,12 @@ function renderLineReminderCard() {
     }
   }
   if (sub) {
+    const activeMember = getActiveProfileMember();
+    const targetPrefix = activeMember && !activeMember.isMe ? `【正在為「${activeMember.displayName}」設定】` : '';
     if (isLoggedIn && rs.enabled && activeSlots.length > 0) {
-      sub.textContent = `每日 LINE 推播時段：${activeSlots.join(' / ')}`;
+      sub.textContent = `${targetPrefix}每日 LINE 推播時段：${activeSlots.join(' / ')}`;
     } else {
-      sub.textContent = '設定早、午、晚、睡前時段，透過 LINE 官方帳號定時提醒吃保健品';
+      sub.textContent = `${targetPrefix}設定早、午、晚、睡前時段，透過 LINE 官方帳號定時提醒吃保健品`;
     }
   }
 
@@ -1956,7 +2028,15 @@ function renderLineReminderCard() {
     return;
   }
 
+  const activeMember = getActiveProfileMember();
+  const unboundNoticeHtml = (activeMember && !activeMember.isMe && !activeMember.isBoundLine)
+    ? `<div class="family-managing-banner" style="margin-bottom:0.65rem;">
+         <span>⚠️ 「${escapeHtml(activeMember.displayName)}」尚未點擊 LINE 邀請連結綁定帳號；您現在先設好時段，等對方點擊 LINE 加入後系統會自動開始準點推播至對方手機！</span>
+       </div>`
+    : '';
+
   body.innerHTML = `
+    ${unboundNoticeHtml}
     <div class="reminder-friend-banner">
       <div>
         <strong>步驟 1：確認已加入官方帳號好友（${botId}）</strong>
@@ -3176,7 +3256,10 @@ async function handleAddSupplementSubmit(e) {
   const total_units = document.getElementById('new-supp-total')?.value || 60;
   const daily_units = document.getElementById('new-supp-daily')?.value || 2;
   const active_summary = document.getElementById('new-supp-summary')?.value || '';
-  const add_to_status = document.getElementById('new-supp-target-list')?.value || 'purchased';
+  const isElderScan = !!state.elderScanMode || isElderSimpleModeActive();
+  const add_to_status = isElderScan
+    ? 'wishlist'
+    : (document.getElementById('new-supp-target-list')?.value || 'purchased');
 
   const payload = {
     brand,
@@ -3188,7 +3271,7 @@ async function handleAddSupplementSubmit(e) {
     daily_units,
     active_summary,
     add_to_status,
-    user_name: state.currentUser?.displayName || '消費者',
+    user_name: getActiveProfileDisplayName(),
     line_user_id: getActiveLineUserId()
   };
 
@@ -3213,12 +3296,34 @@ async function handleAddSupplementSubmit(e) {
       closeAddSupplementModal();
       document.getElementById('add-supplement-form')?.reset();
       resetVertexScanUI();
+      state.elderScanMode = false;
       await loadBootstrapData(true);
-      showToast(`已新增【${brand} ${name}】並完成每日花費與成分建檔！`);
-      if (add_to_status === 'wishlist') {
-        switchView('view-wishlist');
-      } else if (add_to_status === 'purchased') {
-        switchView('view-calendar');
+      await loadFamilyContext();
+
+      if (isElderScan) {
+        try {
+          const notifyRes = await fetch('/api/family/elder-review-notify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              elderStorageKey: getActiveLineUserId(),
+              supplementBrand: brand,
+              supplementName: name
+            })
+          });
+          const notifyJson = await notifyRes.json();
+          showToast(notifyJson.message || `已將【${brand} ${name}】送給子女幫忙把關！`, { duration: 4800 });
+        } catch (e) {
+          showToast(`已將【${brand} ${name}】加入待把關清單，子女打開即可幫您檢查！`, { duration: 4500 });
+        }
+        switchView('view-elder-home');
+      } else {
+        showToast(`已新增【${brand} ${name}】並完成每日花費與成分建檔！`);
+        if (add_to_status === 'wishlist') {
+          switchView('view-wishlist');
+        } else if (add_to_status === 'purchased') {
+          switchView('view-calendar');
+        }
       }
     }
   } catch (err) {
@@ -3459,9 +3564,15 @@ async function logoutAndRestoreDemo() {
   try {
     // 1. 呼叫後端還原示範情境
     await fetch('/api/demo/restore', { method: 'POST' });
-    // 2. 清除本地登入狀態
+    // 2. 清除本地登入與家庭共管狀態
     state.currentUser = null;
+    state.familyContext = { group: null, myMember: null, members: [], maxMembers: 5 };
+    state.activeMemberId = null;
+    state.elderPreviewMode = false;
+    state.elderScanMode = false;
     localStorage.removeItem('purepick_user');
+    localStorage.removeItem('purepick_active_member_id');
+    document.body.classList.remove('elder-mode-active');
     state.isDemoCleared = false;
     state.isPro = false;
     state.hasProEntitlement = false;
@@ -3470,6 +3581,9 @@ async function logoutAndRestoreDemo() {
     // 3. 重新載入初始示範資料
     await loadBootstrapData();
     renderAuthUI();
+    renderFamilySwitcherBar();
+    renderFamilyManagementCard();
+    switchView('view-finder');
     showToast('已登出並重新載入示範案例！');
   } catch (err) {
     console.error(err);
@@ -3851,7 +3965,8 @@ function openDoctorFullscreenModal() {
   const body = document.getElementById('doctor-fullscreen-body');
   if (!modal || !body) return;
 
-  const userName = state.currentUser?.displayName || '本人';
+  const userName = getActiveProfileDisplayName();
+  const activeMember = getActiveProfileMember();
   const todayStr = formatDateStr(new Date());
 
   if (!state.purchased || state.purchased.length === 0) {
@@ -3913,14 +4028,16 @@ async function shareDoctorList() {
     return;
   }
 
-  const userName = state.currentUser?.displayName || '本人';
+  const userName = getActiveProfileDisplayName();
+  const activeMember = getActiveProfileMember();
   const todayStr = formatDateStr(new Date());
   const lines = [
     `【告知醫生目前使用的保健品清單（看診與親屬備查）】`,
     `整理對象：${userName}｜日期：${todayStr}`,
+    activeMember && activeMember.cardUrl ? `免登入即時同步看診卡網址：${activeMember.cardUrl}` : '',
     `備註：供看診醫師與藥師評估用藥交互作用；亦可透過 LINE 傳送給家人或陪病親屬，同步掌握目前服用的保健品與劑量。`,
     `--------------------------------`
-  ];
+  ].filter(Boolean);
 
   state.purchased.forEach((item, idx) => {
     lines.push(`${idx + 1}. 【${item.category}】${item.brand} - ${item.name}`);
@@ -4370,6 +4487,793 @@ function renderA4ReportSheet(reportData) {
   `;
 }
 window.renderA4ReportSheet = renderA4ReportSheet;
+
+// ========================================================
+// 11. 家庭親友共管（父母 × 子女，最多 5 人）與長輩極簡大字模式
+// ========================================================
+const FAMILY_ROLE_LABELS = {
+  caregiver: '子女／管理者',
+  elder: '父母／長輩',
+  minor: '學齡兒童'
+};
+
+const FAMILY_AGE_LABELS = {
+  adult: '成人（19–49 歲）',
+  senior: '熟齡長輩（50 歲以上）',
+  child_4_6: '兒童 4–6 歲 DRIs',
+  child_7_9: '學童 7–9 歲 DRIs',
+  child_10_12: '高年級 10–12 歲 DRIs'
+};
+
+async function loadFamilyContext() {
+  const realUid = getRealLineUserId();
+  if (!realUid) {
+    state.familyContext = { group: null, myMember: null, members: [], maxMembers: 5 };
+    state.activeMemberId = null;
+    state.elderPreviewMode = false;
+    renderFamilySwitcherBar();
+    renderFamilyManagementCard();
+    return state.familyContext;
+  }
+
+  try {
+    const res = await fetch(`/api/family/context?lineUserId=${encodeURIComponent(realUid)}&_t=${Date.now()}`, { cache: 'no-store' });
+    const json = await res.json();
+    if (json.success && json.data) {
+      state.familyContext = json.data;
+      const members = json.data.members || [];
+      const myMember = json.data.myMember || null;
+
+      if (myMember && myMember.role === 'elder') {
+        state.activeMemberId = myMember.id;
+        state.elderPreviewMode = false;
+      } else if (members.length > 0) {
+        const savedId = Number(localStorage.getItem('purepick_active_member_id') || 0);
+        const stillValid = members.find(m => Number(m.id) === Number(state.activeMemberId || savedId));
+        state.activeMemberId = stillValid ? stillValid.id : (myMember ? myMember.id : members[0].id);
+      } else {
+        state.activeMemberId = null;
+      }
+    }
+  } catch (err) {
+    console.error('載入家庭共管狀態失敗:', err);
+  }
+
+  applyRoleExperienceUI();
+  renderFamilySwitcherBar();
+  renderFamilyManagementCard();
+  return state.familyContext;
+}
+window.loadFamilyContext = loadFamilyContext;
+
+function applyRoleExperienceUI() {
+  const isElder = isElderSimpleModeActive();
+  document.body.classList.toggle('elder-mode-active', isElder);
+  if (isElder && !['view-elder-home', 'view-settings'].includes(state.activeView)) {
+    switchView('view-elder-home');
+  } else if (isElder && state.activeView === 'view-elder-home') {
+    renderElderHomeView();
+  }
+}
+
+async function selectFamilyMember(memberId, targetView = null) {
+  const members = state.familyContext?.members || [];
+  const target = members.find(m => Number(m.id) === Number(memberId));
+  if (!target) return;
+
+  state.activeMemberId = target.id;
+  state.elderPreviewMode = false;
+  localStorage.setItem('purepick_active_member_id', String(target.id));
+
+  await loadBootstrapData(true);
+  applyRoleExperienceUI();
+  renderFamilySwitcherBar();
+  renderFamilyManagementCard();
+  renderLineReminderCard();
+
+  if (targetView) {
+    switchView(targetView);
+  } else if (state.activeView === 'view-wishlist') {
+    renderWishlistView();
+  } else if (state.activeView === 'view-calendar') {
+    renderCalendarView();
+  } else if (state.activeView === 'view-finder') {
+    renderCatalog();
+  }
+
+  const roleText = FAMILY_ROLE_LABELS[target.role] || '';
+  showToast(target.isMe ? '已切回您自己的個人保健櫃' : `已切換遠端代管【${target.displayName}（${roleText}）】`);
+}
+window.selectFamilyMember = selectFamilyMember;
+
+async function previewElderModeForMember(memberId) {
+  const members = state.familyContext?.members || [];
+  const target = members.find(m => Number(m.id) === Number(memberId));
+  if (!target) return;
+
+  state.activeMemberId = target.id;
+  state.elderPreviewMode = true;
+  localStorage.setItem('purepick_active_member_id', String(target.id));
+  await loadBootstrapData(true);
+  applyRoleExperienceUI();
+  renderFamilySwitcherBar();
+  switchView('view-elder-home');
+  showToast(`已進入「${target.displayName}」長輩極簡大字模式預覽`);
+}
+window.previewElderModeForMember = previewElderModeForMember;
+
+async function exitElderPreviewMode() {
+  state.elderPreviewMode = false;
+  const myMember = state.familyContext?.myMember;
+  if (myMember) {
+    state.activeMemberId = myMember.id;
+    localStorage.setItem('purepick_active_member_id', String(myMember.id));
+  }
+  await loadBootstrapData(true);
+  applyRoleExperienceUI();
+  renderFamilySwitcherBar();
+  switchView('view-settings');
+  showToast('已結束長輩模式預覽，回到子女管理者介面');
+}
+window.exitElderPreviewMode = exitElderPreviewMode;
+
+function renderFamilySwitcherBar() {
+  const bar = document.getElementById('family-switcher-bar');
+  const pillsEl = document.getElementById('family-switcher-pills');
+  const bannerEl = document.getElementById('family-managing-banner');
+  if (!bar || !pillsEl || !bannerEl) return;
+
+  const ctx = state.familyContext || {};
+  const members = ctx.members || [];
+  const myRole = ctx.myMember?.role || '';
+
+  if (isElderSimpleModeActive() || myRole !== 'caregiver' || members.length < 2) {
+    bar.style.display = 'none';
+    return;
+  }
+
+  bar.style.display = 'block';
+  const active = getActiveProfileMember();
+
+  pillsEl.innerHTML = members.map(m => {
+    const isAct = active && Number(active.id) === Number(m.id);
+    const icon = m.role === 'elder' ? '👴' : (m.role === 'minor' ? '👶' : '👤');
+    const roleShort = m.role === 'elder' ? '長輩' : (m.role === 'minor' ? '兒童' : (m.isMe ? '本人' : '子女'));
+    const hasPendingReview = m.role === 'elder' && Number(m.wishlistCount || 0) > 0;
+    return `
+      <button type="button" class="family-pill ${isAct ? 'active' : ''}" onclick="selectFamilyMember(${m.id})">
+        <span>${icon} ${escapeHtml(m.displayName)}</span>
+        <span class="family-pill-badge">${roleShort}</span>
+        ${hasPendingReview ? '<span class="family-pill-dot" title="長輩拍了想買的保健品待您把關"></span>' : ''}
+      </button>
+    `;
+  }).join('');
+
+  if (active && !active.isMe) {
+    const ageLabel = FAMILY_AGE_LABELS[active.ageGroup] || '';
+    const extraNotice = active.role === 'elder' && Number(active.wishlistCount || 0) > 0
+      ? `・📸 有 ${active.wishlistCount} 款「買前拍一下」待把關`
+      : '';
+    bannerEl.style.display = 'flex';
+    bannerEl.innerHTML = `
+      <div>
+        正在遠端代管 <strong>【${escapeHtml(active.displayName)}】</strong>（${FAMILY_ROLE_LABELS[active.role] || ''}・${ageLabel}）${extraNotice}
+      </div>
+      <div class="family-managing-actions">
+        ${active.role === 'elder' ? `<button type="button" class="btn btn-sm btn-outline" onclick="previewElderModeForMember(${active.id})">預覽長輩畫面</button>` : ''}
+        ${active.cardUrl ? `<button type="button" class="btn btn-sm btn-outline" onclick="copyMemberCardUrl(${active.id})">複製看診卡連結</button>` : ''}
+        <button type="button" class="btn btn-sm btn-primary" onclick="selectFamilyMember(${ctx.myMember ? ctx.myMember.id : members[0].id})">切回本人</button>
+      </div>
+    `;
+  } else {
+    bannerEl.style.display = 'none';
+  }
+}
+window.renderFamilySwitcherBar = renderFamilySwitcherBar;
+
+function syncFamilyRoleAgeDefault() {
+  const roleEl = document.getElementById('family-new-role');
+  const ageEl = document.getElementById('family-new-age');
+  if (!roleEl || !ageEl) return;
+  if (roleEl.value === 'elder') ageEl.value = 'senior';
+  else if (roleEl.value === 'minor') ageEl.value = 'child_7_9';
+  else ageEl.value = 'adult';
+}
+window.syncFamilyRoleAgeDefault = syncFamilyRoleAgeDefault;
+
+function renderFamilyManagementCard() {
+  const body = document.getElementById('family-management-body');
+  const pill = document.getElementById('family-count-pill');
+  if (!body) return;
+
+  const isLoggedIn = !!getRealLineUserId();
+  const ctx = state.familyContext || {};
+  const members = ctx.members || [];
+  const maxMembers = ctx.maxMembers || 5;
+  const myMember = ctx.myMember || null;
+  const active = getActiveProfileMember();
+
+  if (pill) {
+    if (!isLoggedIn || members.length === 0) {
+      pill.textContent = '尚未建立';
+      pill.classList.remove('is-active');
+    } else {
+      pill.textContent = `${members.length} / ${maxMembers} 人共管中`;
+      pill.classList.add('is-active');
+    }
+  }
+
+  if (!isLoggedIn) {
+    body.innerHTML = `
+      <div class="reminder-login-gate">
+        <p>請先以 LINE 登入帳號，即可建立「父母 × 子女」家庭共管群組（最多 5 人），並傳送專屬 LINE 邀請連結讓爸媽一鍵加入。</p>
+        <div style="display:flex; gap:0.55rem; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="btn-line-auth" style="height:36px; padding:0 1rem; font-size:0.84rem;" onclick="startLineLogin()">
+            <svg class="line-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349.008.7.037 1.05.088C19.742 5.068 15.655 1.5 10.75 1.5 5.365 1.5 1 5.253 1 9.883c0 4.148 3.518 7.608 8.274 8.261.322.07.76.216.87.496.1.253.065.65.032.906l-.14 1.144c-.043.344-.2 1.346 1.18.734 1.38-.612 7.457-4.39 10.177-7.518.238-.273.456-.554.654-.84a8.92 8.92 0 0 0-2.682-3.203z"/></svg>
+            <span>LINE 登入啟用家庭共管</span>
+          </button>
+        </div>
+      </div>
+      <div class="family-join-strip">
+        <span style="font-size:0.84rem; font-weight:700;">收到子女傳來的 6 碼家庭邀請碼？</span>
+        <div class="family-join-input-row">
+          <input type="text" id="family-join-code-input" maxlength="8" placeholder="例：A7K9P2" />
+          <button type="button" class="btn btn-sm btn-primary" onclick="handleJoinByCodeInput()">以 LINE 加入家庭</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  // 若登入者是長輩身份（或正在預覽長輩模式）
+  if (myMember && myMember.role === 'elder') {
+    const cgNames = (ctx.group?.caregiverNames || []).join('、') || '子女';
+    body.innerHTML = `
+      <div class="family-member-card is-selected">
+        <div class="family-member-top">
+          <div class="family-member-name">
+            <span>👴 ${escapeHtml(myMember.displayName)}</span>
+            <span class="family-role-badge role-elder">父母／長輩模式</span>
+          </div>
+          <span class="family-bind-tag bound">已綁定 LINE</span>
+        </div>
+        <p style="font-size:0.9rem; margin:0; line-height:1.55;">
+          您已加入「<strong>${escapeHtml(ctx.group?.name || '家庭共管')}</strong>」，目前由子女（<strong>${escapeHtml(cgNames)}</strong>）遠端協助維護保健品清單與劑量把關，系統已開啟防誤刪保護與大字極簡介面。
+        </p>
+        <div class="family-member-actions">
+          <button type="button" class="btn btn-sm btn-primary" onclick="switchView('view-elder-home')">回到長輩大字首頁</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="openDoctorFullscreenModal()">開啟 20 秒看診卡</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  // 子女／管理者視角
+  const memberCardsHtml = members.length > 0
+    ? `<div class="family-member-grid">
+        ${members.map(m => {
+          const isSelected = active && Number(active.id) === Number(m.id);
+          const roleLabel = FAMILY_ROLE_LABELS[m.role] || m.role;
+          const ageLabel = FAMILY_AGE_LABELS[m.ageGroup] || '成人標準';
+          const bindHtml = m.role === 'minor'
+            ? `<span class="family-bind-tag bound">父母代管（免 LINE）</span>`
+            : (m.isBoundLine
+              ? `<span class="family-bind-tag bound">已綁定 LINE</span>`
+              : `<span class="family-bind-tag pending">待點 LINE 邀請綁定</span>`);
+          const pendingAlert = (m.role === 'elder' && Number(m.wishlistCount || 0) > 0)
+            ? `<div style="font-size:0.8rem; font-weight:800; color:#BE123C;">📸 有 ${m.wishlistCount} 款「買前拍一下」等待您至分析頁把關</div>`
+            : '';
+          const lowStockAlert = Number(m.lowStockCount || 0) > 0
+            ? `<div style="font-size:0.8rem; font-weight:800; color:#B45309;">🔔 有 ${m.lowStockCount} 款保健品剩餘 7 天內需補貨</div>`
+            : '';
+
+          return `
+            <div class="family-member-card ${isSelected ? 'is-selected' : ''}">
+              <div class="family-member-top">
+                <div class="family-member-name">
+                  <span>${escapeHtml(m.displayName)}${m.isMe ? '（本人）' : ''}</span>
+                  <span class="family-role-badge role-${m.role}">${roleLabel}</span>
+                </div>
+                ${bindHtml}
+              </div>
+              <div class="family-member-meta">
+                <span>標準：${ageLabel}</span>
+                <span>已購：${m.purchasedCount} 款</span>
+                <span>考慮／待把關：${m.wishlistCount} 款</span>
+              </div>
+              ${pendingAlert}
+              ${lowStockAlert}
+              <div class="family-member-actions">
+                <button type="button" class="btn btn-sm ${isSelected ? 'btn-primary' : 'btn-outline'}" onclick="selectFamilyMember(${m.id}, 'view-wishlist')">
+                  ${isSelected ? '目前管理中' : '切換代管'}
+                </button>
+                ${m.role !== 'minor' && !m.isBoundLine ? `<button type="button" class="btn btn-sm btn-outline" onclick="shareMemberLineInvite(${m.id})">用 LINE 邀請加入</button>` : ''}
+                ${m.cardUrl ? `<button type="button" class="btn btn-sm btn-outline" onclick="shareMemberCardViaLine(${m.id})">傳看診卡連結</button>` : ''}
+                ${m.role === 'elder' ? `<button type="button" class="btn btn-sm btn-outline" onclick="previewElderModeForMember(${m.id})">預覽長輩畫面</button>` : ''}
+                ${!m.isOwner && !m.isMe ? `<button type="button" class="btn btn-sm btn-outline" onclick="deleteFamilyMember(${m.id}, '${escapeHtml(m.displayName)}')">移除</button>` : ''}
+              </div>
+              ${m.role !== 'minor' && !m.isBoundLine && m.inviteCode ? `
+                <div style="font-size:0.76rem; color:var(--text-muted);">
+                  專屬邀請碼：<strong>${escapeHtml(m.inviteCode)}</strong>（對方於 LINE 點邀請連結即可自動綁定）
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('')}
+      </div>`
+    : `<div style="font-size:0.86rem; color:var(--text-muted); line-height:1.55;">
+         尚未加入家庭成員。在下方新增「爸爸」「媽媽」或「小孩」後，系統會自動產生專屬 <strong>LINE 邀請連結</strong>（讓爸媽點擊綁定並自動切換大字極簡模式）與<strong>免登入即時同步看診卡網址</strong>。
+       </div>`;
+
+  const canAddMore = members.length < maxMembers;
+  const addFormHtml = canAddMore
+    ? `<form class="family-add-box" onsubmit="handleAddFamilyMember(event)">
+         <div class="family-add-title">＋ 新增家庭成員（剩餘 ${Math.max(0, maxMembers - Math.max(1, members.length))} 個名額，含本人最多 5 人）</div>
+         <div class="family-add-grid">
+           <div class="family-add-field">
+             <label for="family-new-name">成員稱呼</label>
+             <input type="text" id="family-new-name" maxlength="20" placeholder="例：爸爸、媽媽、小寶" required />
+           </div>
+           <div class="family-add-field">
+             <label for="family-new-role">身份角色（決定功能權限）</label>
+             <select id="family-new-role" onchange="syncFamilyRoleAgeDefault()">
+               <option value="elder">父母／長輩（大字極簡＋防誤刪）</option>
+               <option value="caregiver">子女／共同照顧者（可代管全家）</option>
+               <option value="minor">學齡兒童（套用兒童 DRIs 安全上限）</option>
+             </select>
+           </div>
+           <div class="family-add-field">
+             <label for="family-new-age">衛福部 DRIs 年齡上限</label>
+             <select id="family-new-age">
+               <option value="senior" selected>熟齡長輩（50 歲以上）</option>
+               <option value="adult">成人（19–49 歲）</option>
+               <option value="child_4_6">兒童（4–6 歲嚴格上限）</option>
+               <option value="child_7_9">學童（7–9 歲嚴格上限）</option>
+               <option value="child_10_12">高年級（10–12 歲上限）</option>
+             </select>
+           </div>
+           <button type="submit" class="btn btn-primary" style="height:38px;">加入成員</button>
+         </div>
+       </form>`
+    : `<div class="family-managing-banner">已達家庭共管上限（5 / 5 人）。若需調整成員，可先移除不再需要共管的檔案。</div>`;
+
+  const joinStripHtml = members.length === 0
+    ? `<div class="family-join-strip">
+         <span style="font-size:0.84rem; font-weight:700;">或是輸入家人給的 6 碼邀請碼，加入現有家庭群組：</span>
+         <div class="family-join-input-row">
+           <input type="text" id="family-join-code-input" maxlength="8" placeholder="例：A7K9P2" />
+           <button type="button" class="btn btn-sm btn-outline" onclick="handleJoinByCodeInput()">輸入加入</button>
+         </div>
+       </div>`
+    : '';
+
+  body.innerHTML = `${memberCardsHtml}${addFormHtml}${joinStripHtml}`;
+}
+window.renderFamilyManagementCard = renderFamilyManagementCard;
+
+async function handleAddFamilyMember(event) {
+  event.preventDefault();
+  const ownerUid = getRealLineUserId();
+  if (!ownerUid) {
+    showToast('請先使用 LINE 登入帳號');
+    return;
+  }
+  const nameInput = document.getElementById('family-new-name');
+  const roleInput = document.getElementById('family-new-role');
+  const ageInput = document.getElementById('family-new-age');
+  const displayName = (nameInput?.value || '').trim();
+  if (!displayName) {
+    showToast('請輸入成員稱呼（例如：爸爸、媽媽）');
+    return;
+  }
+
+  try {
+    const res = await fetch('/api/family/members', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        ownerLineUserId: ownerUid,
+        ownerDisplayName: state.currentUser?.displayName || '本人',
+        displayName,
+        role: roleInput?.value || 'elder',
+        ageGroup: ageInput?.value || 'senior'
+      })
+    });
+    const json = await res.json();
+    if (!json.success) {
+      showToast(json.message || '新增成員失敗');
+      return;
+    }
+    state.familyContext = {
+      group: json.data.group,
+      myMember: json.data.myMember,
+      members: json.data.members,
+      maxMembers: json.data.maxMembers
+    };
+    if (nameInput) nameInput.value = '';
+    renderFamilySwitcherBar();
+    renderFamilyManagementCard();
+    showToast(json.message || `已新增「${displayName}」！`, { duration: 4200 });
+  } catch (err) {
+    showToast('新增家庭成員時發生錯誤');
+  }
+}
+window.handleAddFamilyMember = handleAddFamilyMember;
+
+async function deleteFamilyMember(memberId, memberName) {
+  if (!confirm(`確定要從家庭共管群組移除「${memberName}」嗎？`)) return;
+  const actorUid = getRealLineUserId();
+  try {
+    const res = await fetch(`/api/family/members/${memberId}?actorLineUserId=${encodeURIComponent(actorUid)}`, {
+      method: 'DELETE'
+    });
+    const json = await res.json();
+    if (!json.success) {
+      showToast(json.message || '移除失敗');
+      return;
+    }
+    if (Number(state.activeMemberId) === Number(memberId)) {
+      state.activeMemberId = json.data?.myMember?.id || null;
+      localStorage.removeItem('purepick_active_member_id');
+    }
+    await loadFamilyContext();
+    await loadBootstrapData(true);
+    showToast(json.message || '已移除成員');
+  } catch (err) {
+    showToast('移除成員失敗');
+  }
+}
+window.deleteFamilyMember = deleteFamilyMember;
+
+function copyTextFallback(text, successMsg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => {
+      window.prompt('請複製以下連結：', text);
+    });
+  } else {
+    window.prompt('請複製以下連結：', text);
+  }
+}
+
+function shareMemberLineInvite(memberId) {
+  const m = (state.familyContext?.members || []).find(x => Number(x.id) === Number(memberId));
+  if (!m || !m.inviteUrl) return;
+  const sender = state.currentUser?.displayName || '家人';
+  const roleHint = m.role === 'elder'
+    ? '點開後會直接切換成超大字長輩模式，幫您整理每天要吃的保健品與 20 秒看診卡，不用學複雜操作！'
+    : '點開即可一起協助照護家中長輩的保健品清單與看診卡！';
+  const msg = `【PurePick 家庭共管邀請】\n${sender} 邀請您以「${m.displayName}」身份加入家庭保健共管：\n${roleHint}\n\n👉 請點此連結並用 LINE 一鍵加入：\n${m.inviteUrl}\n（或手動輸入邀請碼：${m.inviteCode}）`;
+
+  copyTextFallback(m.inviteUrl, `已複製「${m.displayName}」的邀請連結，同時為您開啟 LINE 傳送視窗！`);
+  const lineShareUrl = `https://line.me/R/msg/text/?${encodeURIComponent(msg)}`;
+  window.open(lineShareUrl, '_blank', 'noopener,noreferrer');
+}
+window.shareMemberLineInvite = shareMemberLineInvite;
+
+function copyMemberCardUrl(memberId) {
+  const m = (state.familyContext?.members || []).find(x => Number(x.id) === Number(memberId));
+  if (!m || !m.cardUrl) return;
+  copyTextFallback(m.cardUrl, `已複製「${m.displayName}」免登入即時同步看診卡網址！`);
+}
+window.copyMemberCardUrl = copyMemberCardUrl;
+
+function shareMemberCardViaLine(memberId) {
+  const m = (state.familyContext?.members || []).find(x => Number(x.id) === Number(memberId));
+  if (!m || !m.cardUrl) return;
+  const msg = `【${m.displayName} 的 20 秒大字看診卡｜PurePick】\n看醫生時直接點開這條網址給醫師看，不用登入也會自動同步最新保健品清單：\n${m.cardUrl}`;
+  copyTextFallback(m.cardUrl, `已複製「${m.displayName}」看診卡網址，並開啟 LINE 傳送！`);
+  window.open(`https://line.me/R/msg/text/?${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+}
+window.shareMemberCardViaLine = shareMemberCardViaLine;
+
+function startLineLoginWithInvite(inviteCode) {
+  const clean = String(inviteCode || '').trim().toUpperCase();
+  if (clean) {
+    try { sessionStorage.setItem('purepick_pending_invite', clean); } catch (e) {}
+    window.location.href = `/auth/line?invite=${encodeURIComponent(clean)}`;
+  } else {
+    startLineLogin();
+  }
+}
+window.startLineLoginWithInvite = startLineLoginWithInvite;
+
+async function handleJoinByCodeInput() {
+  const input = document.getElementById('family-join-code-input');
+  const code = (input?.value || '').trim().toUpperCase();
+  if (!code) {
+    showToast('請先輸入 6 碼家庭邀請碼');
+    return;
+  }
+  await openFamilyInviteModal(code);
+}
+window.handleJoinByCodeInput = handleJoinByCodeInput;
+
+async function openFamilyInviteModal(inviteCode) {
+  const modal = document.getElementById('family-invite-modal');
+  const body = document.getElementById('family-invite-body');
+  if (!modal || !body) return;
+
+  const cleanCode = String(inviteCode || '').trim().toUpperCase();
+  body.innerHTML = '<p style="text-align:center; padding:1.2rem;">正在讀取家庭邀請資訊...</p>';
+  modal.style.display = 'flex';
+
+  try {
+    const res = await fetch(`/api/family/invite/${encodeURIComponent(cleanCode)}`);
+    const json = await res.json();
+    if (!json.success || !json.data) {
+      body.innerHTML = `
+        <div style="text-align:center; padding:0.75rem 0;">
+          <p style="font-size:1rem; font-weight:800; color:#BE123C; margin-bottom:0.85rem;">${escapeHtml(json.message || '邀請碼無效或已過期')}</p>
+          <button type="button" class="btn btn-outline" onclick="closeFamilyInviteModal()">關閉</button>
+        </div>
+      `;
+      state.pendingInviteCode = '';
+      try { sessionStorage.removeItem('purepick_pending_invite'); } catch (e) {}
+      return;
+    }
+
+    const info = json.data;
+    const roleLabel = FAMILY_ROLE_LABELS[info.role] || info.role;
+    const isLoggedIn = !!getRealLineUserId();
+    const roleDesc = info.role === 'elder'
+      ? '加入後會自動切換為「長輩大字極簡首頁」：隨時出示 20 秒大字看診卡、點一下完成每日服用打卡、買新保健品前拍一下請子女幫忙把關！'
+      : '加入後您將成為家庭共同照顧者，可協助維護長輩的保健品清單、確認成分不重複超標。';
+
+    body.innerHTML = `
+      <div style="display:flex; flex-direction:column; gap:0.9rem;">
+        <div style="padding:1rem; border-radius:0.95rem; background:var(--bg-subtle); border:1.5px solid var(--border-strong);">
+          <div style="font-size:1.15rem; font-weight:900; margin-bottom:0.35rem;">
+            ${escapeHtml(info.inviterName)} 邀請您加入「${escapeHtml(info.groupName)}」
+          </div>
+          <div style="font-size:0.95rem; font-weight:700; margin-bottom:0.45rem;">
+            指派檔案：<strong>${escapeHtml(info.memberName)}</strong>（身份：${escapeHtml(roleLabel)}）
+          </div>
+          <p style="font-size:0.9rem; line-height:1.55; margin:0; color:var(--text-muted);">${roleDesc}</p>
+        </div>
+        ${isLoggedIn
+          ? `<button type="button" class="btn btn-primary btn-block" style="height:46px; font-size:1.02rem;" onclick="submitJoinFamilyByCode('${escapeHtml(info.inviteCode)}')">
+               確認以目前 LINE 帳號加入（${escapeHtml(state.currentUser?.displayName || '已登入')}）
+             </button>`
+          : `<button type="button" class="btn-line-auth" style="width:100%; justify-content:center; height:48px; font-size:1.02rem;" onclick="startLineLoginWithInvite('${escapeHtml(info.inviteCode)}')">
+               <svg class="line-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349.008.7.037 1.05.088C19.742 5.068 15.655 1.5 10.75 1.5 5.365 1.5 1 5.253 1 9.883c0 4.148 3.518 7.608 8.274 8.261.322.07.76.216.87.496.1.253.065.65.032.906l-.14 1.144c-.043.344-.2 1.346 1.18.734 1.38-.612 7.457-4.39 10.177-7.518.238-.273.456-.554.654-.84a8.92 8.92 0 0 0-2.682-3.203z"/></svg>
+               <span>使用 LINE 帳號一鍵加入家庭</span>
+             </button>`
+        }
+        <button type="button" class="btn btn-outline btn-block" onclick="closeFamilyInviteModal()">稍後再說</button>
+      </div>
+    `;
+  } catch (err) {
+    body.innerHTML = '<p style="text-align:center; color:#BE123C;">無法載入邀請資訊，請稍後再試。</p>';
+  }
+}
+window.openFamilyInviteModal = openFamilyInviteModal;
+
+function closeFamilyInviteModal() {
+  const modal = document.getElementById('family-invite-modal');
+  if (modal) modal.style.display = 'none';
+  state.pendingInviteCode = '';
+  try { sessionStorage.removeItem('purepick_pending_invite'); } catch (e) {}
+}
+window.closeFamilyInviteModal = closeFamilyInviteModal;
+
+async function submitJoinFamilyByCode(inviteCode, silentIfBound = false) {
+  const uid = getRealLineUserId();
+  if (!uid) {
+    startLineLoginWithInvite(inviteCode);
+    return;
+  }
+  try {
+    const res = await fetch('/api/family/join', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        inviteCode,
+        lineUserId: uid,
+        displayName: state.currentUser?.displayName || '家庭成員'
+      })
+    });
+    const json = await res.json();
+    closeFamilyInviteModal();
+    if (!json.success) {
+      if (!silentIfBound) showToast(json.message || '加入家庭失敗');
+      return;
+    }
+    await loadFamilyContext();
+    await loadBootstrapData(true);
+    applyRoleExperienceUI();
+    if (isElderSimpleModeActive()) {
+      switchView('view-elder-home');
+    } else {
+      switchView('view-settings');
+    }
+    showToast(json.message || '已成功加入家庭共管！', { duration: 4800 });
+  } catch (err) {
+    showToast('加入家庭時發生錯誤，請稍後再試');
+  }
+}
+window.submitJoinFamilyByCode = submitJoinFamilyByCode;
+
+// ==================== 長輩極簡大字首頁渲染與互動 ====================
+function renderElderHomeView() {
+  const root = document.getElementById('elder-home-root');
+  if (!root) return;
+
+  const active = getActiveProfileMember();
+  const displayName = active?.displayName || state.currentUser?.displayName || '長輩';
+  const caregivers = (state.familyContext?.group?.caregiverNames || []).join('、') || '家人';
+  const todayStr = formatDateStr(new Date());
+  const todayLog = state.calendarLogs[todayStr] || { takenIds: [], isSickMode: false };
+  const takenSet = new Set((todayLog.takenIds || []).map(Number));
+  const isSick = !!todayLog.isSickMode;
+  const purchased = state.purchased || [];
+  const pendingCount = (state.wishlist || []).length;
+
+  const previewExitBtn = state.elderPreviewMode
+    ? `<button type="button" class="btn btn-sm" style="background:#FFFFFF; color:#0E6251; font-weight:800;" onclick="exitElderPreviewMode()">結束長輩預覽・回子女端</button>`
+    : '';
+
+  const listHtml = purchased.length === 0
+    ? `<div style="text-align:center; padding:1.6rem 1rem; font-size:1.05rem; font-weight:700; color:var(--text-muted);">
+         目前子女尚未幫您建立日常保健品清單。<br>待子女於手機建檔後，這裡會自動同步顯示每天要吃的保健品！
+       </div>`
+    : `<div class="elder-supp-list">
+         ${purchased.map(item => {
+           const isTaken = takenSet.has(Number(item.id));
+           return `
+             <div class="elder-supp-row ${isTaken ? 'is-taken' : ''}" onclick="toggleElderTodayItem(${item.id})" role="button" tabindex="0">
+               <div class="elder-supp-info">
+                 <span class="elder-supp-timing">⏰ ${escapeHtml(item.intake_time || item.recommended_timing || '隨餐/飯後')}</span>
+                 <span class="elder-supp-name">${escapeHtml(item.brand)}｜${escapeHtml(item.name)}</span>
+                 <span class="elder-supp-dose">每日 ${Number(item.daily_units || 1)} 份・${escapeHtml(item.dosage_form || '保健品')}</span>
+               </div>
+               <div class="elder-check-pill">${isTaken ? '✅ 已吃完成' : '點一下打卡'}</div>
+             </div>
+           `;
+         }).join('')}
+       </div>`;
+
+  const pendingBanner = pendingCount > 0
+    ? `<div class="elder-pending-strip">
+         📸 您已拍下 <strong>${pendingCount} 款</strong>想買的保健品送給「${escapeHtml(caregivers)}」幫忙把關，確認不重複超標後就會幫您更新清單！
+       </div>`
+    : '';
+
+  root.innerHTML = `
+    <div class="elder-hero-banner">
+      <div class="elder-hero-top">
+        <h1>${escapeHtml(displayName)} 您好！</h1>
+        ${previewExitBtn}
+      </div>
+      <p>今天是 ${todayStr}｜由 ${escapeHtml(caregivers)} 遠端維護清單（防誤刪保護中）</p>
+    </div>
+
+    <div class="elder-big-actions">
+      <button type="button" class="elder-big-btn is-doctor" onclick="openDoctorFullscreenModal()">
+        <span class="elder-big-btn-title">🏥 20 秒大字看診卡</span>
+        <span class="elder-big-btn-sub">看醫生、領慢箋時按這裡，全螢幕超大字直接給醫師核對</span>
+      </button>
+
+      <button type="button" class="elder-big-btn is-scan" onclick="openElderScanCheck()">
+        <span class="elder-big-btn-title">📸 買前拍一下</span>
+        <span class="elder-big-btn-sub">藥局或朋友推薦新保健品？拍張照讓子女幫忙檢查會不會重複超標</span>
+      </button>
+    </div>
+
+    ${pendingBanner}
+
+    <div class="elder-today-card">
+      <div class="elder-today-head">
+        <h2>💊 今日該吃保健品（${takenSet.size} / ${purchased.length}）</h2>
+        <button type="button" class="elder-sick-btn ${isSick ? 'active' : ''}" onclick="toggleElderSickMode()">
+          ${isSick ? '🤒 今日生病暫停中（點此恢復）' : '🤒 今天吃西藥／不舒服暫停'}
+        </button>
+      </div>
+      ${isSick
+        ? `<div class="family-managing-banner" style="margin-bottom:0.85rem; font-size:1rem;">已開啟「今日暫停服用模式」，系統今日不會發送 LINE 催促推播，請安心休養！</div>`
+        : ''}
+      ${listHtml}
+    </div>
+  `;
+}
+window.renderElderHomeView = renderElderHomeView;
+
+async function toggleElderTodayItem(suppId) {
+  const todayStr = formatDateStr(new Date());
+  const cur = state.calendarLogs[todayStr] || {
+    dateStr: todayStr,
+    takenIds: [],
+    energyLevel: '',
+    digestionStatus: '',
+    sleepEyeStatus: '',
+    eyeStatus: '',
+    note: '',
+    isSickMode: false
+  };
+  const nextSet = new Set((cur.takenIds || []).map(Number));
+  const numId = Number(suppId);
+  if (nextSet.has(numId)) nextSet.delete(numId);
+  else nextSet.add(numId);
+
+  const nextLog = { ...cur, takenIds: Array.from(nextSet) };
+  state.calendarLogs[todayStr] = nextLog;
+  renderElderHomeView();
+
+  try {
+    await fetch('/api/calendar/log', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        dateStr: todayStr,
+        takenIds: nextLog.takenIds,
+        energyLevel: nextLog.energyLevel || '',
+        digestionStatus: nextLog.digestionStatus || '',
+        sleepEyeStatus: nextLog.sleepEyeStatus || '',
+        eyeStatus: nextLog.eyeStatus || '',
+        note: nextLog.note || '',
+        isSickMode: !!nextLog.isSickMode,
+        updatedBy: getActiveProfileDisplayName(),
+        lineUserId: getActiveLineUserId()
+      })
+    });
+    saveLoggedInUserStateToLocal();
+  } catch (e) {
+    showToast('同步打卡紀錄失敗，請檢查網路連線');
+  }
+}
+window.toggleElderTodayItem = toggleElderTodayItem;
+
+async function toggleElderSickMode() {
+  const todayStr = formatDateStr(new Date());
+  const cur = state.calendarLogs[todayStr] || {
+    dateStr: todayStr,
+    takenIds: [],
+    energyLevel: '',
+    digestionStatus: '',
+    sleepEyeStatus: '',
+    eyeStatus: '',
+    note: '',
+    isSickMode: false
+  };
+  const nextSick = !cur.isSickMode;
+  const nextLog = { ...cur, isSickMode: nextSick };
+  state.calendarLogs[todayStr] = nextLog;
+  renderElderHomeView();
+
+  try {
+    await fetch('/api/calendar/log', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        dateStr: todayStr,
+        takenIds: nextLog.takenIds,
+        energyLevel: nextLog.energyLevel || '',
+        digestionStatus: nextLog.digestionStatus || '',
+        sleepEyeStatus: nextLog.sleepEyeStatus || '',
+        eyeStatus: nextLog.eyeStatus || '',
+        note: nextLog.note || '',
+        isSickMode: nextSick,
+        updatedBy: getActiveProfileDisplayName(),
+        lineUserId: getActiveLineUserId()
+      })
+    });
+    saveLoggedInUserStateToLocal();
+    showToast(nextSick ? '已開啟今日休養暫停模式，不會發送提醒推播！' : '已恢復今日正常保健提醒');
+  } catch (e) {
+    showToast('更新狀態失敗，請稍後再試');
+  }
+}
+window.toggleElderSickMode = toggleElderSickMode;
+
+function openElderScanCheck() {
+  state.elderScanMode = true;
+  openAddSupplementModal();
+  const targetSel = document.getElementById('new-supp-target-list');
+  if (targetSel) targetSel.value = 'wishlist';
+  showToast('請直接拍下瓶身成分表，AI 辨識儲存後會自動通知子女幫您檢查！', { duration: 4500 });
+}
+window.openElderScanCheck = openElderScanCheck;
+
 
 
 

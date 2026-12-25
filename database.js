@@ -721,6 +721,34 @@ function initDatabase() {
         last_sent_slots TEXT DEFAULT '{}',
         updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
       )
+    `);
+
+    // 7. 家庭親友共管群組表 (父母 × 子女共管，最多 5 位成員)
+    db.run(`
+      CREATE TABLE IF NOT EXISTS family_groups (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL DEFAULT '我的家庭共管',
+        owner_line_user_id TEXT NOT NULL,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+      )
+    `);
+
+    // 8. 家庭親友共管成員表 (支援 LINE 邀請綁定、角色權限分流與免登入唯讀看診卡短網址)
+    db.run(`
+      CREATE TABLE IF NOT EXISTS family_members (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        group_id INTEGER NOT NULL,
+        display_name TEXT NOT NULL,
+        role TEXT NOT NULL DEFAULT 'elder', -- 'caregiver' (子女/管理者) | 'elder' (父母/長輩) | 'minor' (學齡兒童)
+        age_group TEXT NOT NULL DEFAULT 'adult', -- 'adult' | 'senior' | 'child_4_6' | 'child_7_9' | 'child_10_12'
+        storage_key TEXT NOT NULL UNIQUE,
+        line_user_id TEXT DEFAULT '',
+        invite_code TEXT UNIQUE,
+        share_token TEXT UNIQUE,
+        bound_at DATETIME,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (group_id) REFERENCES family_groups(id) ON DELETE CASCADE
+      )
     `, () => {
       seedSupplementCatalog();
     });

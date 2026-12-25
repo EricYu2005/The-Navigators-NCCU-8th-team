@@ -7,6 +7,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
+const crypto = require('crypto');
 const { dbQuery, clearUserPersonalData, restoreDemoData } = require('./database');
 const { evaluateFinderSolution, evaluateWishlistPortfolio } = require('./supplementEngine');
 const { isVertexAiConfigured, analyzeSupplementImage, generateA4InterviewReport } = require('./vertexAiService');
@@ -423,7 +424,8 @@ app.get('/api/bootstrap', async (req, res) => {
 
     const { wishlist, purchased } = await getUserLists(lineUserId);
     const calendarLogs = await getUserCalendarLogs(lineUserId);
-    const wishlistAnalysis = await evaluateWishlistPortfolio({ wishlist, purchased });
+    const ageGroup = await getProfileAgeGroup(lineUserId);
+    const wishlistAnalysis = await evaluateWishlistPortfolio({ wishlist, purchased, ageGroup });
     const reminderSettings = await getUserReminderSettings(lineUserId);
 
     // 檢查該 LINE 會員是否已在資料庫登記過回饋並具備 Pro 資格
@@ -729,7 +731,8 @@ app.post('/api/user-supplements', async (req, res) => {
     }
 
     const { wishlist, purchased } = await getUserLists(uid);
-    const wishlistAnalysis = await evaluateWishlistPortfolio({ wishlist, purchased });
+    const ageGroup = await getProfileAgeGroup(uid);
+    const wishlistAnalysis = await evaluateWishlistPortfolio({ wishlist, purchased, ageGroup });
 
     res.json({
       success: true,
@@ -759,7 +762,8 @@ app.delete('/api/user-supplements/:supplementId', async (req, res) => {
     }
 
     const { wishlist, purchased } = await getUserLists(uid);
-    const wishlistAnalysis = await evaluateWishlistPortfolio({ wishlist, purchased });
+    const ageGroup = await getProfileAgeGroup(uid);
+    const wishlistAnalysis = await evaluateWishlistPortfolio({ wishlist, purchased, ageGroup });
 
     res.json({
       success: true,
@@ -926,7 +930,8 @@ app.get('/api/wishlist/analyze', async (req, res) => {
   try {
     const uid = normalizeLineUserId(req.query.lineUserId);
     const { wishlist, purchased } = await getUserLists(uid);
-    const wishlistAnalysis = await evaluateWishlistPortfolio({ wishlist, purchased });
+    const ageGroup = await getProfileAgeGroup(uid);
+    const wishlistAnalysis = await evaluateWishlistPortfolio({ wishlist, purchased, ageGroup });
     res.json({ success: true, data: wishlistAnalysis });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
@@ -1049,7 +1054,8 @@ app.post('/api/demo/clear', async (req, res) => {
     const uid = normalizeLineUserId(req.body?.lineUserId);
     await clearUserPersonalData(uid);
     const { wishlist, purchased } = await getUserLists(uid);
-    const wishlistAnalysis = await evaluateWishlistPortfolio({ wishlist, purchased });
+    const ageGroup = await getProfileAgeGroup(uid);
+    const wishlistAnalysis = await evaluateWishlistPortfolio({ wishlist, purchased, ageGroup });
     res.json({
       success: true,
       data: { wishlist, purchased, calendarLogs: {}, wishlistAnalysis }
@@ -1098,14 +1104,16 @@ app.get('/auth/line', (req, res) => {
   const host = req.get('host');
   const protocol = req.protocol === 'https' || req.get('x-forwarded-proto') === 'https' ? 'https' : 'http';
   const callbackUrl = process.env.LINE_CALLBACK_URL || `${protocol}://${host}/auth/line/callback`;
-  const state = Math.random().toString(36).substring(2, 15);
+  const inviteCode = String(req.query.invite || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+  const nonce = Math.random().toString(36).substring(2, 12);
+  const state = inviteCode ? `${nonce}_inv_${inviteCode}` : nonce;
 
-  const authUrl = `https://access.line.me/oauth2/v2.1/authorize?response_type=code&client_id=${channelId}&redirect_uri=${encodeURIComponent(callbackUrl)}&state=${state}&scope=profile%20openid&bot_prompt=normal`;
+  const authUrl = `https://access.line.me/oauth2/v2.1/authorize?response_type=code&client_id=${channelId}&redirect_uri=${encodeURIComponent(callbackUrl)}&state=${encodeURIComponent(state)}&scope=profile%20openid&bot_prompt=normal`;
   res.redirect(authUrl);
 });
 
 app.get('/auth/line/callback', async (req, res) => {
-  const { code, error, error_description } = req.query;
+  const { code, state: oauthState, error, error_description } = req.query;
 
   if (error) {
     return res.redirect(`/?auth_error=${encodeURIComponent(error_description || error)}`);
@@ -1160,7 +1168,14 @@ app.get('/auth/line/callback', async (req, res) => {
       );
     }
 
-    res.redirect(`/?line_login=success&name=${encodeURIComponent(profile.displayName || 'LINE 用戶')}&pic=${encodeURIComponent(profile.pictureUrl || '')}&uid=${encodeURIComponent(profile.userId)}&pro=${isProUser}`);
+    let inviteParam = '';
+    const stateStr = String(oauthState || '');
+    const invMatch = stateStr.match(/_inv_([A-Z0-9]{4,12})$/);
+    if (invMatch && invMatch[1]) {
+      inviteParam = `&family_invite=${encodeURIComponent(invMatch[1])}`;
+    }
+
+    res.redirect(`/?line_login=success&name=${encodeURIComponent(profile.displayName || 'LINE 用戶')}&pic=${encodeURIComponent(profile.pictureUrl || '')}&uid=${encodeURIComponent(profile.userId)}&pro=${isProUser}${inviteParam}`);
   } catch (err) {
     res.redirect(`/?auth_error=${encodeURIComponent(err.message)}`);
   }
@@ -1328,7 +1343,8 @@ app.post('/api/purchased/quick-import', async (req, res) => {
     }
 
     const { wishlist, purchased } = await getUserLists(uid);
-    const wishlistAnalysis = await evaluateWishlistPortfolio({ wishlist, purchased });
+    const ageGroup = await getProfileAgeGroup(uid);
+    const wishlistAnalysis = await evaluateWishlistPortfolio({ wishlist, purchased, ageGroup });
 
     res.json({
       success: true,
@@ -1523,7 +1539,7 @@ async function dispatchScheduledLineReminders({ appUrl } = {}) {
 
     for (const row of rows) {
       const uid = normalizeLineUserId(row.line_user_id);
-      if (!uid) continue;
+      if (!uid || uid.startsWith('fam_') || uid.startsWith('guest_')) continue;
 
       let lastSent = {};
       try { lastSent = JSON.parse(row.last_sent_slots || '{}'); } catch (e) {}
@@ -1675,6 +1691,587 @@ app.post('/api/cron/send-reminders', async (req, res) => {
   } catch (error) {
     console.error('排程推播失敗:', error);
     res.status(500).json({ success: false, message: error.message });
+  }
+});
+
+// ========================================================
+// 10. 家庭親友共管（父母 × 子女，上限 5 人）與免登入即時同步看診卡
+// ========================================================
+const MAX_FAMILY_MEMBERS = 5;
+const VALID_FAMILY_ROLES = new Set(['caregiver', 'elder', 'minor']);
+const VALID_AGE_GROUPS = new Set(['adult', 'senior', 'child_4_6', 'child_7_9', 'child_10_12']);
+
+function resolveAppOrigin(req) {
+  if (process.env.PUBLIC_APP_URL) return process.env.PUBLIC_APP_URL.replace(/\/$/, '');
+  const host = req.get('host');
+  const protocol = req.protocol === 'https' || req.get('x-forwarded-proto') === 'https' ? 'https' : 'http';
+  return `${protocol}://${host}`;
+}
+
+function generateInviteCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let out = '';
+  const bytes = crypto.randomBytes(6);
+  for (let i = 0; i < 6; i++) out += chars[bytes[i] % chars.length];
+  return out;
+}
+
+function generateShareToken() {
+  return crypto.randomBytes(12).toString('hex');
+}
+
+function escapeHtmlServer(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+async function getProfileAgeGroup(storageKey = '') {
+  const key = normalizeLineUserId(storageKey);
+  if (!key) return 'adult';
+  const row = await dbQuery.get(
+    'SELECT age_group FROM family_members WHERE storage_key = ? OR line_user_id = ? LIMIT 1',
+    [key, key]
+  );
+  return (row && VALID_AGE_GROUPS.has(row.age_group)) ? row.age_group : 'adult';
+}
+
+async function migrateProfileStorageKey(oldKey, newKey, displayName = '') {
+  if (!oldKey || !newKey || oldKey === newKey) return;
+
+  // 1. 遷移保健品清單（避免重複同品項同狀態）
+  const oldSupps = await dbQuery.all('SELECT * FROM user_supplements WHERE line_user_id = ?', [oldKey]);
+  for (const r of oldSupps) {
+    const exists = await dbQuery.get(
+      'SELECT id FROM user_supplements WHERE line_user_id = ? AND supplement_id = ? AND status = ? LIMIT 1',
+      [newKey, r.supplement_id, r.status]
+    );
+    if (exists) {
+      await dbQuery.run('DELETE FROM user_supplements WHERE id = ?', [r.id]);
+    } else {
+      await dbQuery.run(
+        'UPDATE user_supplements SET line_user_id = ?, user_name = ? WHERE id = ?',
+        [newKey, displayName || r.user_name || '家庭成員', r.id]
+      );
+    }
+  }
+
+  // 2. 遷移日曆打卡紀錄（保留新帳號已有的日期紀錄，其餘直接承接）
+  const oldLogs = await dbQuery.all('SELECT * FROM user_calendar_logs WHERE line_user_id = ?', [oldKey]);
+  for (const l of oldLogs) {
+    const exists = await dbQuery.get(
+      'SELECT id FROM user_calendar_logs WHERE line_user_id = ? AND date_str = ? LIMIT 1',
+      [newKey, l.date_str]
+    );
+    if (!exists) {
+      await dbQuery.run(
+        'UPDATE user_calendar_logs SET line_user_id = ? WHERE id = ?',
+        [newKey, l.id]
+      );
+    } else {
+      await dbQuery.run('DELETE FROM user_calendar_logs WHERE id = ?', [l.id]);
+    }
+  }
+
+  // 3. 遷移子女預先幫長輩設好的 LINE 每日提醒設定
+  const oldRem = await dbQuery.get('SELECT * FROM user_reminder_settings WHERE line_user_id = ? LIMIT 1', [oldKey]);
+  if (oldRem) {
+    const newRem = await dbQuery.get('SELECT * FROM user_reminder_settings WHERE line_user_id = ? LIMIT 1', [newKey]);
+    if (!newRem) {
+      await dbQuery.run(
+        'UPDATE user_reminder_settings SET line_user_id = ?, display_name = ?, last_sent_slots = \'{}\', updated_at = CURRENT_TIMESTAMP WHERE line_user_id = ?',
+        [newKey, displayName || oldRem.display_name || '', oldKey]
+      );
+    } else {
+      await dbQuery.run('DELETE FROM user_reminder_settings WHERE line_user_id = ?', [oldKey]);
+    }
+  }
+}
+
+async function getFamilyContextForUser(actorLineUserId, appOrigin) {
+  const actorUid = normalizeLineUserId(actorLineUserId);
+  if (!actorUid) {
+    return { group: null, myMember: null, members: [], maxMembers: MAX_FAMILY_MEMBERS };
+  }
+
+  let myMember = await dbQuery.get(
+    'SELECT * FROM family_members WHERE line_user_id = ? OR storage_key = ? ORDER BY id ASC LIMIT 1',
+    [actorUid, actorUid]
+  );
+
+  if (!myMember) {
+    const ownedGroup = await dbQuery.get(
+      'SELECT * FROM family_groups WHERE owner_line_user_id = ? ORDER BY id ASC LIMIT 1',
+      [actorUid]
+    );
+    if (!ownedGroup) {
+      return { group: null, myMember: null, members: [], maxMembers: MAX_FAMILY_MEMBERS };
+    }
+    myMember = await dbQuery.get(
+      'SELECT * FROM family_members WHERE group_id = ? ORDER BY id ASC LIMIT 1',
+      [ownedGroup.id]
+    );
+  }
+
+  const group = await dbQuery.get('SELECT * FROM family_groups WHERE id = ? LIMIT 1', [myMember.group_id]);
+  if (!group) {
+    return { group: null, myMember: null, members: [], maxMembers: MAX_FAMILY_MEMBERS };
+  }
+
+  const rawMembers = await dbQuery.all(
+    'SELECT * FROM family_members WHERE group_id = ? ORDER BY id ASC',
+    [group.id]
+  );
+
+  const members = [];
+  for (const m of rawMembers) {
+    const { wishlist, purchased } = await getUserLists(m.storage_key);
+    const lowStockCount = purchased.filter(p => Number(p.remaining_days) > 0 && Number(p.remaining_days) <= 7).length;
+    const isBoundLine = !!(m.line_user_id && !m.line_user_id.startsWith('fam_') && !m.line_user_id.startsWith('guest_'));
+    const isMe = m.line_user_id === actorUid || m.storage_key === actorUid;
+
+    members.push({
+      id: m.id,
+      groupId: m.group_id,
+      displayName: m.display_name,
+      role: m.role,
+      ageGroup: m.age_group || 'adult',
+      storageKey: m.storage_key,
+      lineUserId: m.line_user_id || '',
+      isBoundLine,
+      isMe,
+      isOwner: group.owner_line_user_id === m.line_user_id,
+      inviteCode: m.invite_code || '',
+      inviteUrl: m.invite_code ? `${appOrigin}/?family_invite=${encodeURIComponent(m.invite_code)}` : '',
+      shareToken: m.share_token || '',
+      cardUrl: m.share_token ? `${appOrigin}/card/${encodeURIComponent(m.share_token)}` : '',
+      purchasedCount: purchased.length,
+      wishlistCount: wishlist.length,
+      lowStockCount,
+      boundAt: m.bound_at || null
+    });
+  }
+
+  const resolvedMe = members.find(m => m.isMe) || members[0] || null;
+  const caregivers = members.filter(m => m.role === 'caregiver');
+
+  return {
+    group: {
+      id: group.id,
+      name: group.name,
+      ownerLineUserId: group.owner_line_user_id,
+      caregiverNames: caregivers.map(c => c.displayName)
+    },
+    myMember: resolvedMe,
+    members,
+    maxMembers: MAX_FAMILY_MEMBERS
+  };
+}
+
+// 10.1 取得登入者家庭共管狀態與成員列表
+app.get('/api/family/context', async (req, res) => {
+  try {
+    const actorUid = normalizeLineUserId(req.query.lineUserId);
+    const ctx = await getFamilyContextForUser(actorUid, resolveAppOrigin(req));
+    res.json({ success: true, data: ctx });
+  } catch (error) {
+    console.error('取得家庭共管狀態失敗:', error);
+    res.status(500).json({ success: false, message: error.message });
+  }
+});
+
+// 10.2 子女（管理者）新增家庭成員（上限 5 人，自動產生 LINE 邀請連結與免登入看診卡網址）
+app.post('/api/family/members', async (req, res) => {
+  try {
+    const { ownerLineUserId, ownerDisplayName, displayName, role, ageGroup, groupName } = req.body;
+    const ownerUid = normalizeLineUserId(ownerLineUserId);
+    if (!ownerUid) {
+      return res.status(401).json({ success: false, message: '請先登入 LINE 帳號後再建立家庭共管成員' });
+    }
+
+    const cleanName = String(displayName || '').trim().slice(0, 20);
+    if (!cleanName) {
+      return res.status(400).json({ success: false, message: '請輸入成員稱呼（例如：爸爸、媽媽、小寶）' });
+    }
+
+    const cleanRole = VALID_FAMILY_ROLES.has(role) ? role : 'elder';
+    const defaultAge = cleanRole === 'elder' ? 'senior' : (cleanRole === 'minor' ? 'child_7_9' : 'adult');
+    const cleanAge = VALID_AGE_GROUPS.has(ageGroup) ? ageGroup : defaultAge;
+
+    // 確認或自動建立家庭群組
+    let existingMe = await dbQuery.get(
+      'SELECT * FROM family_members WHERE line_user_id = ? OR storage_key = ? LIMIT 1',
+      [ownerUid, ownerUid]
+    );
+
+    let groupId;
+    if (existingMe) {
+      if (existingMe.role !== 'caregiver') {
+        return res.status(403).json({ success: false, message: '僅子女／管理者身份可新增或移除家庭成員' });
+      }
+      groupId = existingMe.group_id;
+    } else {
+      const ownerNameClean = String(ownerDisplayName || '本人').trim().slice(0, 20) || '本人';
+      const gRes = await dbQuery.run(
+        'INSERT INTO family_groups (name, owner_line_user_id) VALUES (?, ?)',
+        [(groupName || `${ownerNameClean}的家庭共管`).trim().slice(0, 30), ownerUid]
+      );
+      groupId = gRes.id;
+      await dbQuery.run(`
+        INSERT INTO family_members (group_id, display_name, role, age_group, storage_key, line_user_id, invite_code, share_token, bound_at)
+        VALUES (?, ?, 'caregiver', 'adult', ?, ?, ?, ?, CURRENT_TIMESTAMP)
+      `, [groupId, ownerNameClean, ownerUid, generateInviteCode(), generateShareToken()]);
+    }
+
+    const currentMembers = await dbQuery.all('SELECT id FROM family_members WHERE group_id = ?', [groupId]);
+    if (currentMembers.length >= MAX_FAMILY_MEMBERS) {
+      return res.status(400).json({
+        success: false,
+        message: `每個家庭共管群組最多支援 ${MAX_FAMILY_MEMBERS} 位成員（含本人）`
+      });
+    }
+
+    const inviteCode = generateInviteCode();
+    const shareToken = generateShareToken();
+    const storageKey = `fam_${groupId}_${crypto.randomBytes(5).toString('hex')}`;
+
+    const ins = await dbQuery.run(`
+      INSERT INTO family_members (group_id, display_name, role, age_group, storage_key, line_user_id, invite_code, share_token)
+      VALUES (?, ?, ?, ?, ?, '', ?, ?)
+    `, [groupId, cleanName, cleanRole, cleanAge, storageKey, inviteCode, shareToken]);
+
+    const ctx = await getFamilyContextForUser(ownerUid, resolveAppOrigin(req));
+    const createdMember = ctx.members.find(m => m.id === ins.id) || null;
+    res.json({
+      success: true,
+      message: `已新增「${cleanName}」！可立即開始代管清單，或把 LINE 邀請連結傳給對方綁定。`,
+      data: { ...ctx, createdMember }
+    });
+  } catch (error) {
+    console.error('新增家庭成員失敗:', error);
+    res.status(500).json({ success: false, message: error.message });
+  }
+});
+
+// 10.3 更新成員稱呼／身份／年齡層
+app.patch('/api/family/members/:id', async (req, res) => {
+  try {
+    const memberId = parseInt(req.params.id, 10);
+    const { actorLineUserId, displayName, role, ageGroup } = req.body;
+    const actorUid = normalizeLineUserId(actorLineUserId);
+    if (!actorUid) return res.status(401).json({ success: false, message: '請先登入 LINE 帳號' });
+
+    const actor = await dbQuery.get(
+      'SELECT * FROM family_members WHERE line_user_id = ? OR storage_key = ? LIMIT 1',
+      [actorUid, actorUid]
+    );
+    if (!actor || actor.role !== 'caregiver') {
+      return res.status(403).json({ success: false, message: '僅子女／管理者可修改成員設定' });
+    }
+
+    const target = await dbQuery.get('SELECT * FROM family_members WHERE id = ? AND group_id = ? LIMIT 1', [memberId, actor.group_id]);
+    if (!target) return res.status(404).json({ success: false, message: '找不到該家庭成員' });
+
+    const group = await dbQuery.get('SELECT * FROM family_groups WHERE id = ? LIMIT 1', [actor.group_id]);
+    const nextName = String(displayName || target.display_name).trim().slice(0, 20) || target.display_name;
+    let nextRole = VALID_FAMILY_ROLES.has(role) ? role : target.role;
+    if (group && target.line_user_id === group.owner_line_user_id) {
+      nextRole = 'caregiver'; // 群組建立者固定保有管理者權限
+    }
+    const nextAge = VALID_AGE_GROUPS.has(ageGroup) ? ageGroup : target.age_group;
+
+    await dbQuery.run(
+      'UPDATE family_members SET display_name = ?, role = ?, age_group = ? WHERE id = ?',
+      [nextName, nextRole, nextAge, memberId]
+    );
+
+    const ctx = await getFamilyContextForUser(actorUid, resolveAppOrigin(req));
+    res.json({ success: true, message: `已更新「${nextName}」的身分與年齡標準`, data: ctx });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+});
+
+// 10.4 移除家庭成員（不可移除群組建立者本人）
+app.delete('/api/family/members/:id', async (req, res) => {
+  try {
+    const memberId = parseInt(req.params.id, 10);
+    const actorUid = normalizeLineUserId(req.query.actorLineUserId);
+    if (!actorUid) return res.status(401).json({ success: false, message: '請先登入 LINE 帳號' });
+
+    const actor = await dbQuery.get(
+      'SELECT * FROM family_members WHERE line_user_id = ? OR storage_key = ? LIMIT 1',
+      [actorUid, actorUid]
+    );
+    if (!actor || actor.role !== 'caregiver') {
+      return res.status(403).json({ success: false, message: '僅子女／管理者可移除家庭成員' });
+    }
+
+    const target = await dbQuery.get('SELECT * FROM family_members WHERE id = ? AND group_id = ? LIMIT 1', [memberId, actor.group_id]);
+    if (!target) return res.status(404).json({ success: false, message: '找不到該成員' });
+
+    const group = await dbQuery.get('SELECT * FROM family_groups WHERE id = ? LIMIT 1', [actor.group_id]);
+    if (group && target.line_user_id === group.owner_line_user_id) {
+      return res.status(400).json({ success: false, message: '無法移除家庭群組建立者本人' });
+    }
+
+    await dbQuery.run('DELETE FROM family_members WHERE id = ?', [memberId]);
+    const ctx = await getFamilyContextForUser(actorUid, resolveAppOrigin(req));
+    res.json({ success: true, message: `已移除「${target.display_name}」`, data: ctx });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+});
+
+// 10.5 預覽邀請碼資訊（供長輩／子女點擊 LINE 連結時顯示歡迎卡片）
+app.get('/api/family/invite/:code', async (req, res) => {
+  try {
+    const code = String(req.params.code || '').trim().toUpperCase();
+    if (!code) return res.status(400).json({ success: false, message: '無效的邀請碼' });
+
+    const member = await dbQuery.get('SELECT * FROM family_members WHERE UPPER(invite_code) = ? LIMIT 1', [code]);
+    if (!member) {
+      return res.status(404).json({ success: false, message: '找不到此邀請碼或連結已失效，請請家人重新分享' });
+    }
+
+    const group = await dbQuery.get('SELECT * FROM family_groups WHERE id = ? LIMIT 1', [member.group_id]);
+    const owner = group
+      ? await dbQuery.get('SELECT display_name FROM family_members WHERE group_id = ? AND line_user_id = ? LIMIT 1', [group.id, group.owner_line_user_id])
+      : null;
+
+    res.json({
+      success: true,
+      data: {
+        inviteCode: member.invite_code,
+        groupName: group ? group.name : '家庭共管群組',
+        inviterName: owner ? owner.display_name : '家人',
+        memberName: member.display_name,
+        role: member.role,
+        ageGroup: member.age_group,
+        alreadyBound: !!(member.line_user_id && !member.line_user_id.startsWith('fam_'))
+      }
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+});
+
+// 10.6 使用 LINE 帳號綁定加入家庭成員（自動遷移子女預先建置的清單、日曆與提醒至長輩真實 LINE）
+app.post('/api/family/join', async (req, res) => {
+  try {
+    const { inviteCode, lineUserId, displayName } = req.body;
+    const code = String(inviteCode || '').trim().toUpperCase();
+    const uid = normalizeLineUserId(lineUserId);
+
+    if (!uid) {
+      return res.status(401).json({ success: false, message: '請先使用 LINE 帳號登入再加入家庭共管' });
+    }
+    if (!code) {
+      return res.status(400).json({ success: false, message: '請輸入 6 碼家庭邀請碼' });
+    }
+
+    const member = await dbQuery.get('SELECT * FROM family_members WHERE UPPER(invite_code) = ? LIMIT 1', [code]);
+    if (!member) {
+      return res.status(404).json({ success: false, message: '邀請碼無效，請確認後再試' });
+    }
+    if (member.line_user_id && member.line_user_id !== uid) {
+      return res.status(409).json({ success: false, message: `「${member.display_name}」檔案已綁定其他 LINE 帳號，請請管理者另增成員` });
+    }
+
+    const alreadyInGroup = await dbQuery.get(
+      'SELECT * FROM family_members WHERE line_user_id = ? AND id != ? LIMIT 1',
+      [uid, member.id]
+    );
+    if (alreadyInGroup) {
+      return res.status(409).json({
+        success: false,
+        message: `您的 LINE 帳號目前已綁定在「${alreadyInGroup.display_name}」檔案中，無法重複綁定同一帳號`
+      });
+    }
+
+    const oldStorageKey = member.storage_key;
+    await migrateProfileStorageKey(oldStorageKey, uid, member.display_name || displayName);
+
+    await dbQuery.run(
+      'UPDATE family_members SET line_user_id = ?, storage_key = ?, bound_at = CURRENT_TIMESTAMP WHERE id = ?',
+      [uid, uid, member.id]
+    );
+
+    const ctx = await getFamilyContextForUser(uid, resolveAppOrigin(req));
+    res.json({
+      success: true,
+      message: member.role === 'elder'
+        ? `歡迎加入！已為您切換為「${member.display_name}」長輩大字專屬模式，子女維護的清單與看診卡已即時同步。`
+        : `歡迎加入「${ctx.group?.name || '家庭共管'}」，您現在可共同協助照護家中長輩的保健清單！`,
+      data: ctx
+    });
+  } catch (error) {
+    console.error('加入家庭共管失敗:', error);
+    res.status(500).json({ success: false, message: error.message });
+  }
+});
+
+// 10.7 長輩「買前拍一下」通知子女把關（透過 LINE Messaging API 低調通知群組內子女管理者）
+app.post('/api/family/elder-review-notify', async (req, res) => {
+  try {
+    const { elderStorageKey, supplementBrand, supplementName } = req.body;
+    const key = normalizeLineUserId(elderStorageKey);
+    if (!key) return res.json({ success: true, notified: 0 });
+
+    const elder = await dbQuery.get(
+      'SELECT * FROM family_members WHERE storage_key = ? OR line_user_id = ? LIMIT 1',
+      [key, key]
+    );
+    if (!elder) return res.json({ success: true, notified: 0 });
+
+    const caregivers = await dbQuery.all(
+      "SELECT * FROM family_members WHERE group_id = ? AND role = 'caregiver' AND line_user_id != ''",
+      [elder.group_id]
+    );
+
+    const appUrl = resolveAppOrigin(req);
+    let notified = 0;
+    if ((process.env.LINE_MESSAGING_ACCESS_TOKEN || '').trim()) {
+      for (const cg of caregivers) {
+        if (!cg.line_user_id || cg.line_user_id.startsWith('fam_') || cg.line_user_id.startsWith('guest_')) continue;
+        const pushRes = await sendLinePushCard({
+          to: cg.line_user_id,
+          title: `📸 ${elder.display_name} 拍了一款想買的保健品，請幫忙把關！`,
+          slotLabel: '買前防雷把關通知',
+          supplementLines: [
+            `待確認品項：${supplementBrand || ''} ${supplementName || '新掃描保健品'}`.trim(),
+            `請打開 PurePick 切換至「${elder.display_name}」的分析頁，檢查是否與現有瓶罐重疊或超標。`
+          ],
+          appUrl: `${appUrl}/?view=wishlist`
+        });
+        if (pushRes.ok) notified++;
+      }
+    }
+
+    res.json({ success: true, notified, message: notified > 0 ? '已透過 LINE 通知子女幫忙把關！' : '已加入待把關清單，子女打開 PurePick 即可看見並幫您確認！' });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+});
+
+// 10.8 免登入・即時同步長輩專屬大字看診卡獨立網頁（可傳到爸媽 LINE 置頂）
+function getServerDoctorNote(item) {
+  const cat = String(item.category || '');
+  const text = `${item.name || ''} ${item.active_summary || ''}`;
+  if (cat.includes('魚油') || /魚油|Omega|EPA|DHA|納豆|紅麴|銀杏/i.test(text)) {
+    return '⚠️ 含魚油／活血成分：若需手術、拔牙或服用抗凝血藥／降血脂藥（Statin），請務必詢問醫師是否先停用。';
+  }
+  if (cat.includes('鈣') || /鈣|鎂|鐵|鋅/i.test(text)) {
+    return '⚠️ 含礦物質：若同時服用甲狀腺素、特定抗生素或骨鬆藥物，請與醫師確認是否需間隔 2 小時以上。';
+  }
+  if (cat.includes('B群') || /B群|維生素B/i.test(text)) {
+    return 'ℹ️ 屬水溶性維生素，尿液偏黃屬正常現象；若服用特殊慢箋請確認是否重複補充。';
+  }
+  return 'ℹ️ 供看診醫師／藥師核對日常保健劑量與處方藥交互作用。';
+}
+
+app.get('/card/:shareToken', async (req, res) => {
+  try {
+    const token = String(req.params.shareToken || '').trim();
+    if (!token) return res.status(404).send('找不到此看診卡連結');
+
+    const member = await dbQuery.get('SELECT * FROM family_members WHERE share_token = ? LIMIT 1', [token]);
+    if (!member) {
+      return res.status(404).send('<!DOCTYPE html><html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>看診卡連結無效</title></head><body style="font-family:sans-serif;padding:2rem;text-align:center;"><h2>此看診卡連結已失效</h2><p>請請家人從 PurePick 設定頁重新分享最新看診卡連結。</p></body></html>');
+    }
+
+    const { purchased } = await getUserLists(member.storage_key);
+    const tw = getTaiwanDateTimeParts();
+
+    const rowsHtml = purchased.length === 0
+      ? `<div class="empty-box">目前尚無登錄正在服用的保健品。<br>家人於 PurePick 更新清單後，此頁面會自動即時同步。</div>`
+      : purchased.map((item, idx) => `
+          <div class="card-row">
+            <div class="idx">${idx + 1}</div>
+            <div class="info">
+              <div class="meta">
+                <span class="cat">${escapeHtmlServer(item.category)}</span>
+                <span class="timing">${escapeHtmlServer(item.intake_time || item.recommended_timing || '隨餐/飯後')}｜每日 ${Number(item.daily_units || 1)} 份</span>
+              </div>
+              <div class="name">${escapeHtmlServer(item.brand)}｜${escapeHtmlServer(item.name)}</div>
+              <div class="ing"><strong>主要成分：</strong>${escapeHtmlServer(item.active_summary)}</div>
+              <div class="note">${escapeHtmlServer(getServerDoctorNote(item))}</div>
+            </div>
+          </div>
+        `).join('');
+
+    const html = `<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtmlServer(member.display_name)} 的 20 秒大字看診卡｜好選保健 PurePick</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #F5F5F3; color: #111827; padding: 16px; line-height: 1.55;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .hero {
+      background: #111827; color: #FFFFFF; border-radius: 18px; padding: 20px 22px; margin-bottom: 14px;
+    }
+    .hero-tag { font-size: 13px; color: #5EEAD4; font-weight: 700; letter-spacing: 0.04em; margin-bottom: 6px; }
+    .hero h1 { font-size: 26px; font-weight: 900; margin-bottom: 8px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 15px; color: #E2E8F0; }
+    .alert {
+      background: #FEF3C7; border: 2px solid #F59E0B; color: #78350F;
+      border-radius: 14px; padding: 14px 16px; font-size: 16px; font-weight: 700; margin-bottom: 14px;
+    }
+    .card-row {
+      display: flex; gap: 14px; background: #FFFFFF; border: 1.5px solid #D6D6CE;
+      border-radius: 16px; padding: 16px; margin-bottom: 12px;
+    }
+    .idx {
+      width: 36px; height: 36px; border-radius: 50%; background: #1ABC9C; color: #FFFFFF;
+      font-weight: 900; font-size: 18px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .info { flex: 1; min-width: 0; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
+    .cat { background: #E8F8F5; color: #0E6251; padding: 2px 10px; border-radius: 99px; font-size: 14px; font-weight: 800; }
+    .timing { font-size: 14px; font-weight: 700; color: #111827; }
+    .name { font-size: 20px; font-weight: 900; color: #111827; margin-bottom: 6px; }
+    .ing { font-size: 16px; color: #111827; margin-bottom: 8px; }
+    .note { background: #FFF1F2; color: #9F1239; border-radius: 10px; padding: 8px 12px; font-size: 14px; font-weight: 700; }
+    .empty-box { background: #FFFFFF; border: 1.5px dashed #C5C1B2; border-radius: 16px; padding: 32px 20px; text-align: center; font-size: 17px; font-weight: 700; }
+    .footer-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 16px; font-size: 13px; color: #374151; flex-wrap: wrap; }
+    .btn-print { background: #1ABC9C; color: #FFFFFF; border: none; border-radius: 10px; padding: 10px 18px; font-size: 16px; font-weight: 800; cursor: pointer; }
+    @media print { .btn-print { display: none; } body { background: #FFFFFF; padding: 0; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-tag">好選保健 PurePick｜免登入即時同步看診卡</div>
+      <h1>${escapeHtmlServer(member.display_name)} 的日常保健品清單</h1>
+      <div class="hero-meta">
+        <span>共 <strong>${purchased.length}</strong> 款固定服用</span>
+        <span>同步日期：${tw.dateStr} ${tw.timeStr}</span>
+      </div>
+    </div>
+    <div class="alert">
+      致看診醫師與藥師：以下為病患日常固定服用之保健品與劑量（由家人即時維護同步）。若開立慢箋、抗凝血藥、降血脂藥或抗生素，請協助確認是否需錯開或暫停。
+    </div>
+    ${rowsHtml}
+    <div class="footer-bar">
+      <span>此頁面為唯讀即時同步版本，重新整理即取得家人最新更新。</span>
+      <button type="button" class="btn-print" onclick="window.print()">列印 / 存成 PDF</button>
+    </div>
+  </div>
+</body>
+</html>`;
+    res.set('Cache-Control', 'no-store');
+    res.send(html);
+  } catch (error) {
+    res.status(500).send('載入看診卡失敗：' + escapeHtmlServer(error.message));
   }
 });
 

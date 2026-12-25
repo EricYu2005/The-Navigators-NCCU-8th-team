@@ -552,43 +552,132 @@ async function evaluateFinderSolution({ freeText, goals, diet, formPref, budgetT
   };
 }
 
+// 依台灣衛福部《國人膳食營養素參考攝取量》第八版（DRIs）建立不同年齡層安全上限（UL）覆寫表
+const AGE_GROUP_DRI_PROFILES = {
+  adult: { label: '成人（19–49 歲）', ulOverrides: {} },
+  senior: { label: '熟齡長輩（50 歲以上）', ulOverrides: { vitamin_d: { recommended: 600, ul: 2000 }, calcium: { recommended: 1000, ul: 2500 } } },
+  child_4_6: {
+    label: '學齡前兒童（4–6 歲）',
+    ulOverrides: {
+      calcium: { recommended: 600, ul: 2000 },
+      magnesium: { recommended: 120, ul: 350 },
+      vitamin_d: { recommended: 400, ul: 1000 },
+      vitamin_c: { recommended: 50, ul: 650 },
+      zinc: { recommended: 5, ul: 13 },
+      iron: { recommended: 10, ul: 40 },
+      lutein: { recommended: 6, ul: 15 },
+      omega3: { recommended: 500, ul: 1500 }
+    }
+  },
+  child_7_9: {
+    label: '國小學童（7–9 歲）',
+    ulOverrides: {
+      calcium: { recommended: 800, ul: 2500 },
+      magnesium: { recommended: 170, ul: 450 },
+      vitamin_d: { recommended: 400, ul: 1000 },
+      vitamin_c: { recommended: 60, ul: 1200 },
+      zinc: { recommended: 8, ul: 17 },
+      iron: { recommended: 10, ul: 40 },
+      lutein: { recommended: 6, ul: 20 },
+      omega3: { recommended: 600, ul: 2000 }
+    }
+  },
+  child_10_12: {
+    label: '國小高年級（10–12 歲）',
+    ulOverrides: {
+      calcium: { recommended: 1000, ul: 2500 },
+      magnesium: { recommended: 230, ul: 600 },
+      vitamin_d: { recommended: 400, ul: 2000 },
+      vitamin_c: { recommended: 80, ul: 1800 },
+      zinc: { recommended: 10, ul: 22 },
+      iron: { recommended: 15, ul: 40 },
+      lutein: { recommended: 10, ul: 24 },
+      omega3: { recommended: 800, ul: 2500 }
+    }
+  }
+};
+
+function applyAgeGroupDriOverrides(dosageChecks = [], ageGroup = 'adult') {
+  const profile = AGE_GROUP_DRI_PROFILES[ageGroup] || AGE_GROUP_DRI_PROFILES.adult;
+  const overrides = profile.ulOverrides || {};
+  if (Object.keys(overrides).length === 0) {
+    return { dosageChecks, ageGroupLabel: profile.label };
+  }
+  const adjusted = (dosageChecks || []).map((d) => {
+    const ov = overrides[d.nutrientKey || d.key];
+    if (!ov) return d;
+    const ul = ov.ul || d.ul;
+    const rec = ov.recommended || d.recommended;
+    const total = Number(d.totalAmount || 0);
+    const pctUl = ul > 0 ? Math.round((total / ul) * 1000) / 10 : d.percentOfUl;
+    const pctRec = rec > 0 ? Math.round((total / rec) * 100) : d.percentOfRecommended;
+    let status = d.status;
+    let statusLabel = d.statusLabel;
+    let advice = d.advice;
+    if (total > ul) {
+      status = 'exceed_ul';
+      statusLabel = '超過安全上限';
+      advice = `已超過「${profile.label}」衛福部 DRIs 每日上限攝取量（UL ${ul}${d.unit}），建議立即減量或停用重複品項，避免兒童／長輩攝取過量！`;
+    } else if (total >= rec) {
+      status = 'optimal';
+      statusLabel = '足量達標';
+      advice = `符合「${profile.label}」每日建議量且低於安全上限（UL ${ul}${d.unit}）。`;
+    }
+    return {
+      ...d,
+      ul,
+      recommended: rec,
+      percentOfUl: pctUl,
+      percentOfRecommended: pctRec,
+      status,
+      statusLabel,
+      advice
+    };
+  });
+  return { dosageChecks: adjusted, ageGroupLabel: profile.label };
+}
+
 /**
  * 整合分析二：【管理 - 有興趣清單】確定性重疊去冗與 DRIs/UL 劑量試算
  * （嚴格不交由生成式 AI 自由評斷，確保劑量與省錢金額 100% 忠於確定性規則公式）
  */
-async function evaluateWishlistPortfolio({ wishlist, purchased }) {
+async function evaluateWishlistPortfolio({ wishlist, purchased, ageGroup = 'adult' }) {
   const pyResult = await runPythonAnalyzer({
     mode: 'wishlist',
     wishlist,
     purchased
   });
 
+  const { dosageChecks: adjustedChecks, ageGroupLabel } = applyAgeGroupDriOverrides(pyResult.dosageChecks || [], ageGroup);
+  const finalResult = { ...pyResult, dosageChecks: adjustedChecks, ageGroup, ageGroupLabel };
+
   const complianceNotice = buildComplianceNotice('');
 
   if (wishlist.length === 0 && purchased.length === 0) {
     return {
-      ...pyResult,
+      ...finalResult,
       complianceNotice,
-      overallVerdict: '目前尚未加入考慮購買商品。請先至「尋找」挑選商品，系統將依公開營養標示與衛福部 DRIs 第八版 UL 為您比對重複與試算開銷。'
+      overallVerdict: `目前尚未加入考慮購買商品（適用標準：${ageGroupLabel}）。請先至「尋找」挑選商品，系統將依公開營養標示與衛福部 DRIs 第八版 UL 為您比對重複與試算開銷。`
     };
   }
 
-  const exceedCount = (pyResult.dosageChecks || []).filter(d => d.status === 'exceed_ul').length;
+  const exceedCount = (adjustedChecks || []).filter(d => d.status === 'exceed_ul').length;
+  const ageTag = ageGroup && ageGroup !== 'adult' ? `【${ageGroupLabel}標準】` : '';
   let deterministicVerdict = '';
-  if (exceedCount > 0 && (pyResult.redundancyAlerts || []).length > 0) {
-    deterministicVerdict = `規則試算發現 ${pyResult.redundancyAlerts.length} 處成分重疊，且有 ${exceedCount} 項營養素超過衛福部 DRIs 第八版 UL 上限；依下方標示精簡後每月約可省 NT$ ${pyResult.potentialMonthlySavings}。`;
+  if (exceedCount > 0 && (finalResult.redundancyAlerts || []).length > 0) {
+    deterministicVerdict = `${ageTag}規則試算發現 ${finalResult.redundancyAlerts.length} 處成分重疊，且有 ${exceedCount} 項營養素超過衛福部 DRIs 第八版 UL 上限；依下方標示精簡後每月約可省 NT$ ${finalResult.potentialMonthlySavings}。`;
   } else if (exceedCount > 0) {
-    deterministicVerdict = `規則試算發現 ${exceedCount} 項營養素加總超過衛福部 DRIs 第八版每日上限（UL），請核對下方標示並調整每日份數或諮詢醫師／藥師。`;
-  } else if ((pyResult.redundancyAlerts || []).length > 0) {
-    deterministicVerdict = `規則比對發現共有 ${pyResult.redundancyAlerts.length} 處成分重疊，依下方標示剔除重複商品後，每月約可省下 NT$ ${pyResult.potentialMonthlySavings}。`;
+    deterministicVerdict = `${ageTag}規則試算發現 ${exceedCount} 項營養素加總超過衛福部 DRIs 第八版每日上限（UL），請核對下方標示並調整每日份數或諮詢醫師／藥師。`;
+  } else if ((finalResult.redundancyAlerts || []).length > 0) {
+    deterministicVerdict = `${ageTag}規則比對發現共有 ${finalResult.redundancyAlerts.length} 處成分重疊，依下方標示剔除重複商品後，每月約可省下 NT$ ${finalResult.potentialMonthlySavings}。`;
   } else if (wishlist.length > 0) {
-    deterministicVerdict = `目前挑選的 ${wishlist.length} 款商品經公開標示試算無品類重複，主要營養素皆低於衛福部 UL 上限，每月預計花費 NT$ ${pyResult.wishlistMonthlyCost}。`;
+    deterministicVerdict = `${ageTag}目前挑選的 ${wishlist.length} 款商品經公開標示試算無品類重複，主要營養素皆低於衛福部 UL 上限，每月預計花費 NT$ ${finalResult.wishlistMonthlyCost}。`;
   } else {
-    deterministicVerdict = `目前服用中共 ${purchased.length} 款商品。加入新商品時系統將自動依公開標示比對重複並試算開銷。`;
+    deterministicVerdict = `${ageTag}目前服用中共 ${purchased.length} 款商品。加入新商品時系統將自動依公開標示比對重複並試算開銷。`;
   }
 
   return {
-    ...pyResult,
+    ...finalResult,
     complianceNotice,
     overallVerdict: deterministicVerdict
   };

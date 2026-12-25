@@ -16,7 +16,7 @@
   <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
 
-  <link rel="stylesheet" href="style.css?v=4.9.9" />
+  <link rel="stylesheet" href="style.css?v=5.0.0" />
   <script>
     (function () {
       try {
@@ -107,8 +107,23 @@
     </div>
   </header>
 
+  <!-- ==================== 家庭共管成員切換列（子女管理者具 2 位以上成員時顯示） ==================== -->
+  <div id="family-switcher-bar" class="family-switcher-bar" style="display:none;">
+    <div class="family-switcher-inner">
+      <div class="family-switcher-pills" id="family-switcher-pills"></div>
+      <div class="family-managing-banner" id="family-managing-banner" style="display:none;"></div>
+    </div>
+  </div>
+
   <!-- ==================== 主內容容器 ==================== -->
   <main class="page-container">
+
+    <!-- =========================================================================
+         長輩專屬極簡大字模式（Elder Simple Mode：登入身份為長輩，或子女預覽時顯示）
+         ========================================================================= -->
+    <section id="view-elder-home" class="view-section">
+      <div id="elder-home-root" class="elder-home-shell"></div>
+    </section>
 
     <!-- =========================================================================
          功能一：【尋找】人性化互動表單 ＋ 跨品牌保健品比較
@@ -576,6 +591,28 @@
                 </button>
               </div>
             </div>
+          </div>
+        </div>
+
+        <!-- 區塊 1.5：家庭親友共管（父母 × 子女，上限 5 人，支援 LINE 邀請綁定與不同角色權限） -->
+        <div class="card settings-group-card settings-span-full" id="family-management-card">
+          <div class="card-title-bar">
+            <div style="display:flex; align-items:center; gap:0.55rem;">
+              <span class="settings-sec-icon" id="family-sec-icon" style="background:#FEF3C7; color:#B45309;">
+                <svg class="icon-svg" viewBox="0 0 24 24" style="stroke:currentColor;"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+              <div>
+                <h3 style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+                  <span>家庭親友共管（父母 × 子女）</span>
+                  <span class="family-count-pill" id="family-count-pill">尚未建立</span>
+                </h3>
+                <p class="card-sub-hint">透過 LINE 邀請爸爸、媽媽或家人加入（最多 5 人），依身份自動切換「子女遠端代管」或「長輩大字極簡模式」</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="family-management-body" class="family-management-body">
+            <!-- 由 app.js renderFamilyManagementCard() 動態渲染 -->
           </div>
         </div>
 
@@ -1585,9 +1622,23 @@
     </button>
   </div>
 
+  <!-- 家庭共管 LINE 邀請加入歡迎彈窗 -->
+  <div id="family-invite-modal" class="modal-backdrop" style="display:none;" onclick="if(event.target===this) closeFamilyInviteModal()">
+    <div class="modal-dialog family-invite-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="family-invite-title">邀請加入 PurePick 家庭共管</h3>
+          <p class="modal-sub" id="family-invite-sub">一鍵以 LINE 綁定，立即同步保健清單與大字看診卡</p>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeFamilyInviteModal()" aria-label="關閉">&times;</button>
+      </div>
+      <div class="modal-body" id="family-invite-body"></div>
+    </div>
+  </div>
+
   <!-- 全域輕量提示 Toast -->
   <div id="toast-container" class="toast-container"></div>
 
-  <script src="app.js?v=4.9.9"></script>
+  <script src="app.js?v=5.0.0"></script>
 </body>
 </html>
